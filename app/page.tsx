@@ -14,6 +14,7 @@ import {
   ShieldCheck,
 } from 'lucide-react'
 import { Reveal } from '@/components/reveal'
+import { ScrollStory } from '@/components/scroll-story'
 
 const email = 'avar.szilveszter@gmail.com'
 
@@ -168,15 +169,7 @@ export default function Page() {
         <p className="scroll-note"><span /> GÖRGESS A RÉSZLETEKÉRT</p>
       </section>
 
-      <section className="statement section-shell">
-        <Reveal>
-          <p className="section-kicker">EGY PARTNER. TELJES RENDSZER.</p>
-          <h2>A kódtól a kábelig.<br /><span>Minden réteg összehangolva.</span></h2>
-        </Reveal>
-        <Reveal direction="right" delay={120} className="statement-copy">
-          <p>Nem különálló eszközökben gondolkodunk. Olyan teljes rendszereket építünk, ahol a szoftver, a hálózat és a biztonság egymást erősíti.</p>
-        </Reveal>
-      </section>
+      <ScrollStory />
 
       <section className="capability-rail" aria-label="Kompetenciák">
         {['SOFTWARE', 'NETWORK', 'SECURITY', 'REMOTE OPERATIONS'].map((item, index) => (
