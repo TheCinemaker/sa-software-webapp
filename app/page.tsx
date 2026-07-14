@@ -15,6 +15,7 @@ import {
 } from 'lucide-react'
 import { Reveal } from '@/components/reveal'
 import { ScrollStory } from '@/components/scroll-story'
+import { SystemStack } from '@/components/system-stack'
 
 const email = 'avar.szilveszter@gmail.com'
 
@@ -176,6 +177,8 @@ export default function Page() {
           <div key={item}><span>0{index + 1}</span>{item}</div>
         ))}
       </section>
+
+      <SystemStack />
 
       <section id="services" className="services section-shell" aria-labelledby="services-title">
         <Reveal>
