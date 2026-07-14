@@ -1,23 +1,275 @@
+import Image from 'next/image'
+import {
+  ArrowDown,
+  ArrowUpRight,
+  Blocks,
+  Cable,
+  Camera,
+  Check,
+  CloudCog,
+  Code2,
+  Hotel,
+  House,
+  Radio,
+  ShieldCheck,
+} from 'lucide-react'
+import { Reveal } from '@/components/reveal'
+
+const email = 'avar.szilveszter@gmail.com'
+
+const services = [
+  {
+    number: '01',
+    icon: Code2,
+    title: 'Egyedi szoftverfejlesztés',
+    text: 'Az üzleti folyamataidra szabott webes rendszerek, automatizációk és digitális megoldások — a koncepciótól a stabil üzemeltetésig.',
+    tags: ['Webalkalmazások', 'Integrációk', 'Automatizáció'],
+    visual: 'code',
+  },
+  {
+    number: '02',
+    icon: Cable,
+    title: 'Strukturált hálózat',
+    text: 'Komplett réz- és optikai hálózatok tervezése, kábelezése és átadása. Átlátható, mérhető infrastruktúra, amelyre hosszú távon lehet építeni.',
+    tags: ['Tervezés', 'Kábelezés', 'Rack rendszerek'],
+    visual: 'network',
+  },
+  {
+    number: '03',
+    icon: Radio,
+    title: 'Professzionális Wi-Fi',
+    text: 'Egyenletes lefedettség szállodában, apartmanházban vagy családi házban. Megfelelő kapacitás, stabil roaming és központi felügyelet.',
+    tags: ['Site survey', 'Roaming', 'Központi kezelés'],
+    visual: 'wifi',
+  },
+  {
+    number: '04',
+    icon: Camera,
+    title: 'Kamera és biztonság',
+    text: 'Megbízható IP-kamerarendszerek, távoli eléréssel és átgondolt rögzítéssel. Pontosan ott figyel, ahol valóban szükség van rá.',
+    tags: ['IP kamerák', 'Rögzítés', 'Távoli elérés'],
+    visual: 'camera',
+  },
+]
+
+const process = [
+  ['01', 'Felmérés', 'Megismerjük az épületet, az igényeket és a meglévő rendszereket.'],
+  ['02', 'Tervezés', 'Egyetlen átlátható tervben hangoljuk össze a fizikai és digitális rétegeket.'],
+  ['03', 'Kivitelezés', 'Precíz telepítés, dokumentált hálózat és tiszta, átadható rendszer.'],
+  ['04', 'Felügyelet', 'Remote monitoring, karbantartás és gyors beavatkozás, amikor szükséges.'],
+]
+
+function BrandMark() {
+  return (
+    <span className="brand-mark" aria-hidden="true">
+      <span>S</span>
+      <span>A</span>
+    </span>
+  )
+}
+
+function ServiceVisual({ type }: { type: string }) {
+  if (type === 'code') {
+    return (
+      <div className="code-window" aria-hidden="true">
+        <div className="window-bar"><i /><i /><i /><span>system.deploy</span></div>
+        <div className="code-lines">
+          <p><b>01</b><span className="code-blue">const</span> infrastructure = {'{'}</p>
+          <p><b>02</b>&nbsp;&nbsp;status: <span className="code-blue">&apos;online&apos;</span>,</p>
+          <p><b>03</b>&nbsp;&nbsp;monitoring: <span className="code-blue">true</span>,</p>
+          <p><b>04</b>&nbsp;&nbsp;uptime: <span className="code-blue">&apos;continuous&apos;</span></p>
+          <p><b>05</b>{'}'}</p>
+        </div>
+        <div className="system-status"><span />All systems operational</div>
+      </div>
+    )
+  }
+
+  if (type === 'network') {
+    return (
+      <div className="network-map" aria-hidden="true">
+        <span className="node node-a"><Hotel /></span>
+        <span className="node node-b"><Radio /></span>
+        <span className="node node-c"><CloudCog /></span>
+        <span className="node node-d"><ShieldCheck /></span>
+        <i className="line line-a" /><i className="line line-b" /><i className="line line-c" />
+        <span className="network-label">CORE / 10G</span>
+      </div>
+    )
+  }
+
+  if (type === 'wifi') {
+    return (
+      <div className="signal-stage" aria-hidden="true">
+        <span className="signal-ring ring-one" /><span className="signal-ring ring-two" /><span className="signal-ring ring-three" />
+        <span className="access-point"><Radio /></span>
+        <span className="signal-label top">FLOOR 03 · 98%</span>
+        <span className="signal-label bottom">SEAMLESS ROAMING</span>
+      </div>
+    )
+  }
+
+  return (
+    <div className="camera-stage" aria-hidden="true">
+      <div className="viewfinder"><span /><span /><span /><span /><Camera /></div>
+      <p>CAM 04 · ONLINE</p><small>REMOTE VIEW / SECURE</small>
+    </div>
+  )
+}
+
 export default function Page() {
   return (
-    <main className="relative flex min-h-screen items-center justify-center bg-[color:light-dark(#fff,#000)] text-[color:light-dark(#000,#fff)]">
-      <svg
-        aria-hidden="true"
-        className="size-20"
-        fill="none"
-        viewBox="0 0 20 20"
-        xmlns="http://www.w3.org/2000/svg"
-        stroke="currentColor"
-        strokeWidth="0.5"
-      >
-        <path
-          d="M14.2 14.2H17V6.9375C17 4.76288 15.2371 3 13.0625 3H5.8V5.8M14.2 14.2V7.79063L7.79062 14.2H14.2ZM14.2 14.2V17H6.9375C4.76288 17 3 15.2371 3 13.0625V5.8H5.8M5.8 5.8V12.2313L12.2313 5.8H5.8Z"
-          strokeLinejoin="round"
+    <main className="overflow-clip">
+      <header className="site-header">
+        <a href="#top" className="brand" aria-label="SA Software and Network Solutions főoldal">
+          <BrandMark />
+          <span className="brand-name">SA <span>Software & Network Solutions</span></span>
+        </a>
+        <nav className="desktop-nav" aria-label="Fő navigáció">
+          <a href="#services">Szolgáltatások</a>
+          <a href="#solutions">Megoldások</a>
+          <a href="#process">Folyamat</a>
+        </nav>
+        <a className="header-contact" href={`mailto:${email}`}>
+          Kapcsolat <ArrowUpRight aria-hidden="true" />
+        </a>
+      </header>
+
+      <section id="top" className="hero" aria-labelledby="hero-title">
+        <Image
+          src="/sa-infrastructure-hero.png"
+          alt="Modern szállodai és hálózati infrastruktúra filmszerű környezetben"
+          fill
+          priority
+          loading="eager"
+          sizes="100vw"
+          className="hero-image"
         />
-      </svg>
-      <p className="absolute left-1/2 top-[calc(50%+56px)] -translate-x-1/2 whitespace-nowrap text-sm font-medium text-muted-foreground">
-        Your v0 generation will show here.
-      </p>
+        <div className="hero-shade" aria-hidden="true" />
+        <div className="hero-grid" aria-hidden="true" />
+        <div className="hero-content">
+          <p className="eyebrow hero-enter"><span /> SOFTWARE · NETWORK · SECURITY</p>
+          <h1 id="hero-title" className="hero-title hero-enter hero-enter-delay">
+            Rendszerek,<br />amelyek <em>működnek.</em>
+          </h1>
+          <p className="hero-copy hero-enter hero-enter-delay-2">
+            Digitális megoldások és komplett infrastruktúra egy kézben. Szoftvert fejlesztünk, hálózatot építünk, és távolról is vigyázunk rá.
+          </p>
+          <div className="hero-actions hero-enter hero-enter-delay-3">
+            <a className="primary-link" href="#services">Fedezd fel a megoldásokat <ArrowDown aria-hidden="true" /></a>
+            <a className="text-link" href={`mailto:${email}`}>Beszéljünk a projektről <ArrowUpRight aria-hidden="true" /></a>
+          </div>
+        </div>
+        <div className="hero-metrics hero-enter hero-enter-delay-3" aria-label="Fő kompetenciák">
+          <div><span>01</span><strong>Tervezés</strong></div>
+          <div><span>02</span><strong>Kivitelezés</strong></div>
+          <div><span>03</span><strong>Üzemeltetés</strong></div>
+        </div>
+        <p className="scroll-note"><span /> GÖRGESS A RÉSZLETEKÉRT</p>
+      </section>
+
+      <section className="statement section-shell">
+        <Reveal>
+          <p className="section-kicker">EGY PARTNER. TELJES RENDSZER.</p>
+          <h2>A kódtól a kábelig.<br /><span>Minden réteg összehangolva.</span></h2>
+        </Reveal>
+        <Reveal direction="right" delay={120} className="statement-copy">
+          <p>Nem különálló eszközökben gondolkodunk. Olyan teljes rendszereket építünk, ahol a szoftver, a hálózat és a biztonság egymást erősíti.</p>
+        </Reveal>
+      </section>
+
+      <section className="capability-rail" aria-label="Kompetenciák">
+        {['SOFTWARE', 'NETWORK', 'SECURITY', 'REMOTE OPERATIONS'].map((item, index) => (
+          <div key={item}><span>0{index + 1}</span>{item}</div>
+        ))}
+      </section>
+
+      <section id="services" className="services section-shell" aria-labelledby="services-title">
+        <Reveal>
+          <p className="section-kicker">KOMPETENCIÁK</p>
+          <div className="section-heading-row">
+            <h2 id="services-title">A háttérben minden<br />pontosan dolgozik.</h2>
+            <p>Teljes körű technológiai kivitelezés és üzemeltetés, egyetlen felelős partnerrel.</p>
+          </div>
+        </Reveal>
+        <div className="service-list">
+          {services.map((service, index) => {
+            const Icon = service.icon
+            return (
+              <article className="service-row" key={service.number}>
+                <Reveal direction={index % 2 ? 'right' : 'left'} className="service-visual-wrap">
+                  <ServiceVisual type={service.visual} />
+                </Reveal>
+                <Reveal direction={index % 2 ? 'left' : 'right'} delay={100} className="service-content">
+                  <div className="service-number">{service.number} <Icon aria-hidden="true" /></div>
+                  <h3>{service.title}</h3>
+                  <p>{service.text}</p>
+                  <ul>{service.tags.map((tag) => <li key={tag}><Check aria-hidden="true" />{tag}</li>)}</ul>
+                </Reveal>
+              </article>
+            )
+          })}
+        </div>
+      </section>
+
+      <section id="solutions" className="solutions" aria-labelledby="solutions-title">
+        <div className="solutions-image" aria-hidden="true">
+          <Image src="/sa-infrastructure-hero.png" alt="" fill sizes="50vw" className="object-cover" />
+        </div>
+        <div className="solutions-content">
+          <Reveal direction="right">
+            <p className="section-kicker">BÁRMILYEN LÉPTÉKBEN</p>
+            <h2 id="solutions-title">Az épület működéséhez tervezve.</h2>
+            <p className="solutions-lead">A vendégélménytől az otthoni biztonságig: a háttérben ugyanaz a stabil, átgondolt infrastruktúra dolgozik.</p>
+          </Reveal>
+          <div className="property-list">
+            <Reveal delay={50}><div><Hotel aria-hidden="true" /><span><strong>Szállodák</strong><small>Nagy terhelés, teljes lefedettség, központi felügyelet.</small></span><ArrowUpRight aria-hidden="true" /></div></Reveal>
+            <Reveal delay={100}><div><Blocks aria-hidden="true" /><span><strong>Apartmanházak</strong><small>Skálázható hálózat és elkülönített, biztonságos hozzáférés.</small></span><ArrowUpRight aria-hidden="true" /></div></Reveal>
+            <Reveal delay={150}><div><House aria-hidden="true" /><span><strong>Családi házak</strong><small>Diszkrét technológia, stabil Wi-Fi és intelligens védelem.</small></span><ArrowUpRight aria-hidden="true" /></div></Reveal>
+          </div>
+        </div>
+      </section>
+
+      <section id="process" className="process section-shell" aria-labelledby="process-title">
+        <Reveal>
+          <p className="section-kicker">A MUNKAMÓDSZERÜNK</p>
+          <h2 id="process-title">A stabil rendszer<br />nem a véletlen műve.</h2>
+        </Reveal>
+        <div className="process-grid">
+          {process.map(([number, title, text], index) => (
+            <Reveal delay={index * 80} key={number} className="process-step">
+              <span>{number}</span><i aria-hidden="true" /><h3>{title}</h3><p>{text}</p>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      <section className="remote section-shell">
+        <Reveal direction="left" className="remote-panel">
+          <div className="remote-radar" aria-hidden="true"><span /><i /><b /></div>
+          <div>
+            <p className="section-kicker">REMOTE OPERATIONS</p>
+            <h2>Ott vagyunk,<br />akkor is, ha nem látsz minket.</h2>
+            <p>Folyamatos távoli felügyelet és gyors hibaelhárítás. A rendszered állapotát nem akkor ismerjük meg, amikor már leállt.</p>
+            <span className="live-status"><i /> RENDSZERFELÜGYELET ELÉRHETŐ</span>
+          </div>
+        </Reveal>
+      </section>
+
+      <section id="contact" className="contact section-shell">
+        <Reveal>
+          <p className="section-kicker">KÖVETKEZŐ LÉPÉS</p>
+          <h2>Építsünk egy rendszert,<br /><em>amire számíthatsz.</em></h2>
+          <p>Írd meg röviden, min dolgozol. Megnézzük, hogyan tudjuk stabilabbá, gyorsabbá és biztonságosabbá tenni.</p>
+          <a className="contact-link" href={`mailto:${email}`}>{email}<ArrowUpRight aria-hidden="true" /></a>
+        </Reveal>
+      </section>
+
+      <footer className="footer section-shell">
+        <a href="#top" className="footer-brand"><BrandMark /><span><strong>SA</strong> Software and Network Solutions</span></a>
+        <p>Szoftver · Hálózat · Biztonság · Üzemeltetés</p>
+        <a href="#top">Vissza az elejére <ArrowUpRight aria-hidden="true" /></a>
+      </footer>
     </main>
   )
 }
