@@ -54,6 +54,69 @@ const services = [
   },
 ]
 
+const portfolioProjects = [
+  {
+    number: '01',
+    category: 'SZÁLLODA & RESORT',
+    title: 'Boutique Hotel & Resort Hálózati Infrastruktúra',
+    client: '42 szoba, wellness és konferenciaközpont · Balatonfüred',
+    specs: [
+      '10G SFP+ optikai gerincvonal az épületszintek és part között',
+      '38 db Ubiquiti UniFi 6 Pro és Mesh hozzáférési pont',
+      'Elszeparált VLAN-ok: Vendég, PMS, Beléptetés, Kamerák, VoIP',
+      'Redundáns dual-WAN automatikus failover (Optika + 5G backup)',
+    ],
+    metric: '99.99%',
+    metricLabel: 'Szezoni rendelkezésre állás',
+    tags: ['Ubiquiti UniFi', '10G Optika', 'VLAN 802.1Q', 'Wi-Fi 6'],
+  },
+  {
+    number: '02',
+    category: 'LOGISZTIKA & IPAR',
+    title: 'Logisztikai Raktárkezelő & Komissiózó Rendszer',
+    client: 'Középvállalati disztribútor (4 raktárcsarnok, 12 000 m²) · Győr / Bp',
+    specs: [
+      'Egyedi webes komissiózó felület ipari vonalkódolvasókra',
+      'Valós idejű WebSocket raktárkészlet és lokációkövetés',
+      'Automatikus GLS / DPD / MPL címkenyomtatás és ERP szinkron',
+      'Offline-tűrő PWA architektúra gyengébb térerőjű zónákhoz',
+    ],
+    metric: '-45%',
+    metricLabel: 'Rendelés-feldolgozási idő',
+    tags: ['Next.js', 'TypeScript', 'PostgreSQL', 'Docker', 'REST / WS'],
+  },
+  {
+    number: '03',
+    category: 'SMART VILLA & PRÉMIUM INGATLAN',
+    title: '4K AI Kamera & Hálózati Ökoszisztéma',
+    client: 'Prémium magáningatlan (650 m² villa + park) · Budapest, II. kerület',
+    specs: [
+      'Rejtett strukturált rack szekrény, falba simuló Wi-Fi pontok',
+      '14 db 4K ColorVu éjjellátó kamera személy- és járműfelismeréssel',
+      'Helyi titkosított NVR RAID rögzítés külső havidíjak nélkül',
+      'Biztonságos WireGuard VPN távoli elérés mobilról és laptopról',
+    ],
+    metric: '14 db',
+    metricLabel: '4K ColorVu AI kamera 0/24 védelemmel',
+    tags: ['4K AI CCTV', 'UniFi Network', 'PoE+ Switch', 'WireGuard VPN'],
+  },
+  {
+    number: '04',
+    category: 'APARTMANHÁZ',
+    title: 'Okoszár & Vendég Wi-Fi Automatizációs Rendszer',
+    client: 'Apartman üzemeltető cég (18 különálló lakás) · Siófok',
+    specs: [
+      'Airbnb & Booking.com API foglalási naptár szinkronizáció',
+      'Dinamikus belépési PIN kód generálás TTLock okoszárakhoz',
+      'Automatikus SMS & e-mail kiküldés vendég Wi-Fi hozzáféréssel',
+      'Központi kontroller felhős távoli hibaelhárítással',
+    ],
+    metric: '100%',
+    metricLabel: 'Emberi beavatkozásmentes check-in',
+    tags: ['Cloud Functions', 'TTLock API', 'UniFi Cloud', 'Naptárszinkron'],
+  },
+]
+
 const process = [
   ['01', 'Felmérés', 'Megismerjük az épületet, az igényeket és a meglévő rendszereket.'],
   ['02', 'Tervezés', 'Egyetlen átlátható tervben hangoljuk össze a fizikai és digitális rétegeket.'],
@@ -129,6 +192,7 @@ export default function Page() {
         </a>
         <nav className="desktop-nav" aria-label="Fő navigáció">
           <a href="#services">Szolgáltatások</a>
+          <a href="#portfolio">Portfólió</a>
           <a href="#solutions">Megoldások</a>
           <a href="#process">Folyamat</a>
         </nav>
@@ -205,6 +269,44 @@ export default function Page() {
               </article>
             )
           })}
+        </div>
+      </section>
+
+      <section id="portfolio" className="portfolio section-shell" aria-labelledby="portfolio-title">
+        <Reveal>
+          <p className="section-kicker">REFERENCIÁK</p>
+          <div className="section-heading-row">
+            <h2 id="portfolio-title">Megvalósult rendszerek,<br />amelyek működnek.</h2>
+            <p>Valós referencia-projektek szállodákban, apartmanházakban és ipari környezetben.</p>
+          </div>
+        </Reveal>
+        <div className="portfolio-grid">
+          {portfolioProjects.map((project, index) => (
+            <Reveal key={project.number} delay={index * 80} className="portfolio-card">
+              <div>
+                <div className="portfolio-meta">
+                  <span>{project.number} / {project.category}</span>
+                  <ArrowUpRight aria-hidden="true" />
+                </div>
+                <h3>{project.title}</h3>
+                <p className="portfolio-client">{project.client}</p>
+                <div className="portfolio-specs">
+                  {project.specs.map((spec, sIdx) => (
+                    <div key={sIdx}><i /><span>{spec}</span></div>
+                  ))}
+                </div>
+              </div>
+              <div className="portfolio-bottom">
+                <div className="portfolio-metric">
+                  <strong>{project.metric}</strong>
+                  <span>{project.metricLabel}</span>
+                </div>
+                <div className="portfolio-tags">
+                  {project.tags.map((t) => <span key={t}>{t}</span>)}
+                </div>
+              </div>
+            </Reveal>
+          ))}
         </div>
       </section>
 
