@@ -21,7 +21,7 @@ export type PriceItem = {
 }
 export type QuoteLine = { key: string; kind: 'labor' | 'material' | 'other'; name: string; unit: string; qty: number; price: number }
 export type QuoteData = {
-  lines: QuoteLine[]; surcharge: string; km: number; travelHours: number; taxNote: string; notes: string
+  lines: QuoteLine[]; discount?: number; surcharge: string; km: number; travelHours: number; taxNote: string; notes: string
   client: { name: string; company: string; address: string; taxNumber: string; email: string }
 }
 export type Quote = {

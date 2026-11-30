@@ -1,9 +1,9 @@
 'use client'
 
 import { useState } from 'react'
-import { company } from '@/lib/company'
 import { calculate, DEFAULT_TAX_NOTE, money, nextQuoteNumber, priceOf, RATES, SURCHARGES } from '@/lib/crm/quote'
 import { QUOTE_STATUSES, type Currency, type Quote, type QuoteData, type QuoteLine } from '@/lib/crm/types'
+import { QuoteSheet } from './quote-sheet'
 import { day, Field, Panel, Table, useAdmin } from './ui'
 
 export function Quotes() {
@@ -17,6 +17,12 @@ export function Quotes() {
 }
 
 const num = (value: number) => value.toLocaleString('hu-HU')
+function printAs(name: string) {
+  const title = document.title
+  document.title = name
+  window.addEventListener('afterprint', () => (document.title = title), { once: true })
+  window.print()
+}
 const emptyClient = { name: '', company: '', address: '', taxNumber: '', email: '' }
 
 export function QuoteEditor({ id, contactId }: { id?: string; contactId?: string }) {
@@ -35,7 +41,7 @@ export function QuoteEditor({ id, contactId }: { id?: string; contactId?: string
     valid_until: existing?.valid_until ?? new Date(Date.now() + 30 * 86_400_000).toISOString().slice(0, 10),
   }))
   const [data, setData] = useState<QuoteData>(() => existing?.data ?? {
-    lines: [], surcharge: 'normal', km: 0, travelHours: 0, taxNote: DEFAULT_TAX_NOTE.HUF, notes: '', client: clientOf(contactId),
+    lines: [], discount: 0, surcharge: 'normal', km: 0, travelHours: 0, taxNote: DEFAULT_TAX_NOTE.HUF, notes: '', client: clientOf(contactId),
   })
   const [query, setQuery] = useState('')
   const [saved, setSaved] = useState(false)
@@ -82,7 +88,7 @@ export function QuoteEditor({ id, contactId }: { id?: string; contactId?: string
         <Panel title={existing ? existing.number : 'Új árajánlat'} actions={
           <div className="a-actions">
             <button type="button" className="a-primary" onClick={save}>{saved ? 'Mentve ✓' : 'Mentés'}</button>
-            <button type="button" onClick={() => window.print()} disabled={!existing}>Nyomtatás / PDF</button>
+            <button type="button" onClick={() => printAs([existing?.number, data.client.company || data.client.name].filter(Boolean).join(' - '))} disabled={!existing}>Nyomtatás / PDF</button>
             {existing && <button type="button" className="a-danger" onClick={async () => {
               if (window.confirm(`Törlöd: ${existing.number}?`) && (await run(() => store.remove('quotes', existing.id)))) go('#ajanlatok')
             }}>Törlés</button>}
@@ -159,6 +165,9 @@ export function QuoteEditor({ id, contactId }: { id?: string; contactId?: string
             </Field>
             <Field label={`Kiszállás, oda-vissza km (${money(RATES[currency].km, currency)}/km)`}><input type="number" min="0" step="any" value={data.km} onChange={(e) => change({ km: Number(e.target.value) })} /></Field>
             <Field label={`Utazási idő, óra (${money(RATES[currency].travelHour, currency)}/óra)`}><input type="number" min="0" step="any" value={data.travelHours} onChange={(e) => change({ travelHours: Number(e.target.value) })} /></Field>
+            <Field label="Kedvezmény a teljes összegre (%)">
+              <input type="number" min="0" max="100" step="any" value={data.discount ?? 0} onChange={(e) => change({ discount: Number(e.target.value) })} />
+            </Field>
             <Field label="Adózási megjegyzés" wide>
               <input value={data.taxNote} onChange={(e) => change({ taxNote: e.target.value })} placeholder="Határon átnyúló ügyletnél egyeztesd a könyvelővel" />
             </Field>
@@ -170,33 +179,8 @@ export function QuoteEditor({ id, contactId }: { id?: string; contactId?: string
       </div>
 
       {/* nyomtatható ajánlat */}
-      <article className="sheet">
-        <header>
-          <div><b>SA</b><p><strong>{company.brand}</strong><br />{company.owner} egyéni vállalkozó<br />{company.zip} {company.city}, {company.street}<br />Adószám: {company.taxNumber}<br />{company.phoneDisplay} · {company.email}</p></div>
-          <div><h1>Árajánlat</h1><p>{existing?.number ?? 'mentés előtt'}<br />Kelt: {day(existing?.created_at ?? new Date().toISOString())}<br />Érvényes: {day(head.valid_until)}</p></div>
-        </header>
-        <section>
-          <h2>Megrendelő</h2>
-          <p>{[data.client.name, data.client.company, data.client.address, data.client.taxNumber && `Adószám: ${data.client.taxNumber}`, data.client.email].filter(Boolean).map((line) => <span key={String(line)}>{line}<br /></span>)}</p>
-          <h2>{head.title || 'Árajánlat'}</h2>
-        </section>
-        <table>
-          <thead><tr><th>Megnevezés</th><th>Mennyiség</th><th>Egységár</th><th>Összeg</th></tr></thead>
-          <tbody>
-            {result.lines.map((l) => <tr key={l.key}><td>{l.name}</td><td>{num(l.billed)} {l.unit}</td><td>{money(l.price, currency)}</td><td>{money(l.amount, currency)}</td></tr>)}
-            {result.surcharge > 0 && <tr><td colSpan={3}>Felár a munkadíjra: {SURCHARGES.find((s) => s.id === data.surcharge)?.label} (+{result.percent}%)</td><td>{money(result.surcharge, currency)}</td></tr>}
-            {result.travelKm > 0 && <tr><td>Kiszállási díj</td><td>{num(data.km)} km</td><td>{money(RATES[currency].km, currency)}</td><td>{money(result.travelKm, currency)}</td></tr>}
-            {result.travelTime > 0 && <tr><td>Utazási idő</td><td>{num(data.travelHours)} óra</td><td>{money(RATES[currency].travelHour, currency)}</td><td>{money(result.travelTime, currency)}</td></tr>}
-          </tbody>
-          <tfoot><tr><th colSpan={3}>Végösszeg</th><th>{money(result.total, currency)}</th></tr></tfoot>
-        </table>
-        {data.taxNote && <p>{data.taxNote}</p>}
-        {data.notes && <p className="sheet-notes">{data.notes}</p>}
-        <p className="sheet-terms">
-          Az anyag-, eszköz- és licencköltségek csak a külön feltüntetett tételeket tartalmazzák. Óradíjas munka elszámolása megkezdett 30 perces egységekben, legalább 1 óra.
-          A méteráras és darabáras tételek a ténylegesen elvégzett és elfogadott mennyiség szerint számolandók el. A módosuló műszaki tartalom és az utólag kért változtatások új kalkulációt igényelnek.
-        </p>
-      </article>
+      <QuoteSheet number={existing?.number ?? 'mentés előtt'} date={existing?.created_at ?? new Date().toISOString()}
+        validUntil={head.valid_until} title={head.title} currency={currency} data={data} />
     </div>
   )
 }

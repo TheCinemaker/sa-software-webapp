@@ -50,9 +50,13 @@ export function calculate(data: QuoteData, currency: Currency) {
   const surcharge = round((labor * percent) / 100, currency)
   const travelKm = round(Math.max(0, data.km) * RATES[currency].km, currency)
   const travelTime = round(Math.max(0, data.travelHours) * RATES[currency].travelHour, currency)
-  const total = round(labor + surcharge + material + other + travelKm + travelTime, currency)
+  const subtotal = round(labor + surcharge + material + other + travelKm + travelTime, currency)
+  // a kedvezmény a teljes részösszegre vonatkozik, 0 és 100% között
+  const discount = Math.min(100, Math.max(0, data.discount ?? 0))
+  const discountAmount = round((subtotal * discount) / 100, currency)
+  const total = round(subtotal - discountAmount, currency)
 
-  return { lines: priced, labor, material, other, percent, surcharge, travelKm, travelTime, total }
+  return { lines: priced, labor, material, other, percent, surcharge, travelKm, travelTime, subtotal, discount, discountAmount, total }
 }
 
 export function nextQuoteNumber(existing: string[], year = new Date().getFullYear()) {

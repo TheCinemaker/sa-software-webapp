@@ -1,0 +1,75 @@
+/* A4-es árajánlat: a méretek mm-ben és pt-ben, hogy a képernyő és a PDF egyezzen. */
+.q-wrap { max-width: 100%; overflow-x: auto; }
+.q-sheet { --ink: #17122a; --grey: #6a6580; --rule: #e3dfef; --tint: #f5f3fc; --brand: #4a1fd1; --edge: 15mm;
+  display: flex; flex-direction: column; width: 210mm; min-height: 296mm; margin: 0; background: #fff; color: var(--ink);
+  font-family: var(--body); font-size: 9.2pt; line-height: 1.5; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.q-sheet h1, .q-sheet h2, .q-sheet p, .q-sheet dl, .q-sheet dd, .q-sheet ul { margin: 0; padding: 0; }
+.q-sheet h2 { margin-bottom: 1.5mm; font-family: var(--mono); font-size: 6.8pt; font-weight: 600; letter-spacing: .14em; line-height: 1.4; text-transform: uppercase; color: var(--brand); }
+
+.q-head { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 8mm; padding: 6mm var(--edge) 6.4mm;
+  background: radial-gradient(70% 160% at 85% 0%, #35149c 0%, transparent 70%), #0d0820; color: #fff; }
+.q-head::after { content: ''; position: absolute; inset: auto 0 0; height: 1.4mm; background: linear-gradient(90deg, #9d7bff, #46d3ff 55%, #e25bff); }
+.q-brand { display: flex; align-items: center; gap: 4mm; }
+.q-brand b { display: grid; place-items: center; width: 13mm; height: 13mm; background: linear-gradient(135deg, #9d7bff, #4a1fd1); font-family: var(--display); font-size: 15pt; font-weight: 800; }
+.q-brand strong { display: block; font-family: var(--display); font-size: 12pt; font-weight: 700; letter-spacing: -.01em; }
+.q-brand span { display: block; font-family: var(--mono); font-size: 7pt; letter-spacing: .1em; text-transform: uppercase; color: #b9aeea; }
+.q-title { text-align: right; }
+.q-title span { display: block; font-family: var(--mono); font-size: 7.5pt; letter-spacing: .34em; text-transform: uppercase; color: #46d3ff; }
+.q-title strong { display: block; font-family: var(--display); font-size: 19pt; font-weight: 700; line-height: 1.25; letter-spacing: -.02em; white-space: nowrap; }
+.q-sheet .q-title p { font-size: 7.6pt; color: #b9aeea; }
+.q-title p b { color: #fff; font-weight: 700; }
+
+.q-body { display: flex; flex: 1; flex-direction: column; gap: 3.2mm; padding: 4.5mm var(--edge) 3mm; }
+.q-parties { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; }
+.q-parties section { min-width: 0; padding-left: 4mm; border-left: .8mm solid var(--rule); overflow-wrap: anywhere; }
+.q-parties section:last-child { border-color: var(--brand); }
+.q-parties strong { display: block; font-family: var(--display); font-size: 10.5pt; }
+.q-parties p { line-height: 1.38; color: #3f3957; }
+.q-subject span { font-family: var(--mono); font-size: 6.8pt; letter-spacing: .14em; text-transform: uppercase; color: var(--grey); }
+.q-subject h1 { font-family: var(--display); font-size: 15pt; font-weight: 700; line-height: 1.2; letter-spacing: -.025em; }
+
+.q-sheet table.q-items { width: 100%; border-collapse: collapse; }
+.q-sheet .q-items th, .q-sheet .q-items td { padding: 1.35mm 2mm; border: 0; border-bottom: 1px solid var(--rule); color: var(--ink); text-align: right; vertical-align: top; text-transform: none; letter-spacing: 0; }
+.q-sheet .q-items thead th { padding-block: 2mm; border-bottom: .6mm solid var(--ink); font-family: var(--mono); font-size: 6.5pt; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--grey); white-space: nowrap; }
+.q-sheet .q-items th:nth-child(-n+2), .q-sheet .q-items td:nth-child(-n+2) { text-align: left; }
+.q-sheet .q-items td:nth-child(n+3) { white-space: nowrap; }
+.q-sheet .q-items .q-group th { padding: 2mm 2mm .7mm; border-bottom: 1px solid var(--rule); font-family: var(--mono); font-size: 6.8pt; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--brand); text-align: left; }
+.q-index { width: 8mm; font-family: var(--mono); font-size: 7.5pt; color: var(--grey) !important; }
+.q-name { width: 100%; font-weight: 600; overflow-wrap: anywhere; }
+.q-amount { font-weight: 700; }
+
+.q-sum { display: grid; grid-template-columns: 1fr 78mm; align-items: start; gap: 8mm; break-inside: avoid; }
+.q-tax { display: flex; min-width: 0; flex-direction: column; gap: 2.5mm; color: #3f3957; }
+.q-notes { padding: 3mm 4mm; background: var(--tint); }
+.q-notes p { white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink); }
+.q-totals dl div { display: flex; justify-content: space-between; gap: 4mm; padding: .55mm 4mm; }
+.q-totals dt { color: var(--grey); }
+.q-totals dd { font-weight: 600; white-space: nowrap; }
+.q-totals .q-line { margin-top: 1mm; border-top: 1px solid var(--rule); }
+.q-totals .q-discount dt, .q-totals .q-discount dd { color: var(--brand); font-weight: 700; }
+.q-sheet .q-total { display: flex; align-items: center; justify-content: space-between; gap: 4mm; margin-top: 2mm; padding: 2mm 4mm; background: var(--brand); color: #fff; }
+.q-total span { font-family: var(--mono); font-size: 7.5pt; letter-spacing: .2em; text-transform: uppercase; }
+.q-total strong { font-family: var(--display); font-size: 18pt; letter-spacing: -.02em; white-space: nowrap; }
+
+.q-closing { display: flex; flex-direction: column; gap: 3.5mm; margin-top: auto; break-inside: avoid; }
+.q-terms { padding-top: 3mm; border-top: 1px solid var(--rule); }
+.q-terms ul { columns: 2; column-gap: 8mm; font-size: 7pt; line-height: 1.4; color: var(--grey); }
+.q-terms li { margin: 0 0 .5mm; padding-left: 3mm; text-indent: -3mm; break-inside: avoid; }
+.q-terms li::before { content: '■'; display: inline-block; width: 3mm; text-indent: 0; font-size: 4.5pt; vertical-align: middle; color: var(--brand); }
+.q-sign { display: grid; grid-template-columns: 1fr 1fr; gap: 20mm; }
+.q-sign i { display: block; height: 6.5mm; border-bottom: 1px solid var(--ink); }
+.q-sign span { display: block; margin-top: 1.5mm; font-weight: 700; }
+.q-sign small { color: var(--grey); font-size: 7.5pt; }
+
+.q-foot { display: flex; justify-content: space-between; gap: 6mm; padding: 2.8mm var(--edge); background: #0d0820; color: #d8d2f5; font-family: var(--mono); font-size: 7.2pt; break-inside: avoid; }
+
+@media print {
+  @page { size: A4; margin: 12mm 0 0; }
+  @page :first { margin: 0; }
+  /* a lapmargó is fehér legyen, ne a sötét oldalháttér */
+  :root { color-scheme: light !important; }
+  html, body { background: #fff !important; }
+  .q-wrap { overflow: visible; }
+  .q-sheet { width: 210mm; }
+  .q-sheet tr { break-inside: avoid; }
+}
