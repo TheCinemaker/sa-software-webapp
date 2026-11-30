@@ -166,7 +166,7 @@ select * from (values
   (200, '2. Egyedi szoftverfejlesztés', 'API-integráció', 'óra', 25000, 85, false),
   (210, '2. Egyedi szoftverfejlesztés', 'Rendszertervezés, architektúra', 'óra', 30000, 110, false),
   (220, '2. Egyedi szoftverfejlesztés', 'Technikai audit, kódvizsgálat', 'óra', 30000, 110, false),
-  (230, '2. Egyedi szoftverfejlesztés', 'Landing oldal', 'projekt', 250000, null, true),
+  (230, '2. Egyedi szoftverfejlesztés', 'Egyoldalas landing page', 'projekt', 249900, null, false),
   (240, '2.1. Integrációs szolgáltatások', 'Google-fiók és Google API-integráció', 'db', 400000, 1350, false),
   (250, '2.1. Integrációs szolgáltatások', 'Apple-integráció', 'db', 400000, 1350, false),
   (260, '2.1. Integrációs szolgáltatások', 'Microsoft 365 alapintegráció', 'db', 400000, 1350, false),

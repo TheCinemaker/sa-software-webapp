@@ -51,7 +51,7 @@ export function QuoteSheet({ number, date, validUntil, title, currency, data }: 
         <header className="q-head">
           <div className="q-brand">
             <b>SA</b>
-            <p><strong>Software &amp; Network Solutions</strong><span>Szoftver · Hálózat · Automatizálás</span></p>
+            <p><strong>{company.brand}</strong><span>Szoftver · Hálózat · Automatizálás</span></p>
           </div>
           <div className="q-title">
             <span>Árajánlat</span>
@@ -142,7 +142,6 @@ export function QuoteSheet({ number, date, validUntil, title, currency, data }: 
         </div>
 
         <footer className="q-foot">
-          <span>{company.phoneDisplay}</span>
           <span>{company.email}</span>
           <span>{company.zip} {company.city}</span>
         </footer>

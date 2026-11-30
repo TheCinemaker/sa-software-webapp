@@ -12,7 +12,7 @@
       ["Adatbázis-tervezés", "óra", 25000, 95], ["Adatbázis-optimalizálás", "óra", 25000, 95], ["Meglévő alkalmazás módosítása", "óra", 25000, 85],
       ["Hibajavítás, optimalizálás", "óra", 25000, 85], ["Adminisztrációs felület fejlesztése", "óra", 25000, 85], ["Reszponzív, mobilbarát felület", "óra", 25000, 85],
       ["API-integráció", "óra", 25000, 85], ["Rendszertervezés, architektúra", "óra", 30000, 110], ["Technikai audit, kódvizsgálat", "óra", 30000, 110],
-      ["Landing oldal", "projekt", 250000, null, "tol"]
+      ["Egyoldalas landing page", "projekt", 249900, null]
     ] },
     { "name": "2.1. Integrációs szolgáltatások", "items": [
       ["Google-fiók és Google API-integráció", "db", 400000, 1350], ["Apple-integráció", "db", 400000, 1350], ["Microsoft 365 alapintegráció", "db", 400000, 1350],

@@ -1,20 +1,35 @@
 'use client'
 
 import Image from 'next/image'
-import { useEffect, useState, type CSSProperties, type KeyboardEvent } from 'react'
+import { useEffect, useState, type KeyboardEvent } from 'react'
 
-const projects = [
+type Project = {
+  id: string
+  name: string
+  kind: string
+  domain: string
+  url: string
+  lead: string
+  facts: string[]
+  desktop: string
+  mobile: string
+  extra?: { src: string; label: string }
+  stat?: { value: string; label: string }
+}
+
+const projects: Project[] = [
   {
     id: 'visitkoszeg',
-    tone: '#46d3ff',
     name: 'visitKőszeg',
-    kind: 'Városi webapp',
+    kind: 'Turisztikai app',
+    domain: 'visitkoszeg.hu',
     url: 'https://visitkoszeg.hu',
-    lead: 'Egy egész város a zsebben: programok visszaszámlálóval, gasztronómia, térkép, parkolás és élő időjárás.',
+    lead: 'Kőszeg turisztikai appja: programok, látnivalók és térképek egy helyen, a látogató telefonján.',
     facts: [
-      'Online ételrendelés és QR-kódos digitális pincér',
-      'Jegyrendszer Apple és Google Wallet jeggyel, beléptető szkennerrel',
-      'Kioszk üzemmód álló érintőkijelzőre',
+      'Programok és események, visszaszámlálóval a következőig',
+      'Látnivalók, gasztronómia, szállások és szabadidő',
+      'Térképek, parkolás és élő időjárás',
+      'Magyar, angol és német nyelven, kioszk módban is',
     ],
     desktop: '/work/visitkoszeg-desktop.jpg',
     mobile: '/work/visitkoszeg-mobile.jpg',
@@ -22,9 +37,9 @@ const projects = [
   },
   {
     id: 'kiemet',
-    tone: '#9d7bff',
     name: 'kiemet.hu',
     kind: 'Telepíthető időjárás app',
+    domain: 'kiemet.hu',
     url: 'https://kiemet.hu',
     lead: 'Kőszegi időjárás élő mérőállomás-adatokkal és saját, kézzel írt előrejelzéssel. Telefonra telepíthető.',
     facts: [
@@ -38,9 +53,9 @@ const projects = [
   },
   {
     id: 'arcticclean',
-    tone: '#e25bff',
     name: 'Arctic Clean',
     kind: 'Landing oldal',
+    domain: 'arcticclean.hu',
     url: 'https://arcticclean.hu',
     lead: 'Klímatisztító vállalkozás bemutatkozó oldala, amelynek egy dolga van: a látogatóból hívás legyen.',
     facts: [
@@ -55,6 +70,7 @@ const projects = [
 
 export function WorkSwitcher() {
   const [active, setActive] = useState(projects[0].id)
+  const [viewMode, setViewMode] = useState<'web' | 'kiosk'>('web')
 
   useEffect(() => {
     // A "#kiemet" típusú linkek kiválasztják a projektet és odagörgetnek.
@@ -62,10 +78,10 @@ export function WorkSwitcher() {
       const id = hash.slice(1)
       if (!projects.some((p) => p.id === id)) return false
       setActive(id)
+      setViewMode('web')
       document.getElementById(`panel-${id}`)?.closest('section')?.scrollIntoView()
       return true
     }
-    // Kattintást figyelünk, mert ugyanarra a hash-re másodszor nem jön hashchange.
     const onClick = (event: MouseEvent) => {
       if (event.ctrlKey || event.metaKey || event.shiftKey) return
       const link = (event.target as Element).closest('a[href^="#"]')
@@ -86,12 +102,17 @@ export function WorkSwitcher() {
     }
   }, [])
 
+  const selectProject = (id: string) => {
+    setActive(id)
+    setViewMode('web')
+  }
+
   const onKeyDown = (event: KeyboardEvent, index: number) => {
     const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0
     if (!step) return
     event.preventDefault()
     const next = projects[(index + step + projects.length) % projects.length]
-    setActive(next.id)
+    selectProject(next.id)
     document.getElementById(`tab-${next.id}`)?.focus()
   }
 
@@ -107,7 +128,7 @@ export function WorkSwitcher() {
             aria-selected={active === p.id}
             aria-controls={`panel-${p.id}`}
             tabIndex={active === p.id ? 0 : -1}
-            onClick={() => setActive(p.id)}
+            onClick={() => selectProject(p.id)}
             onKeyDown={(e) => onKeyDown(e, i)}
           >
             <strong>{p.name}</strong>
@@ -116,33 +137,107 @@ export function WorkSwitcher() {
         ))}
       </div>
 
-      {projects.map((p) => (
-        <article key={p.id} id={`panel-${p.id}`} role="tabpanel" aria-labelledby={`tab-${p.id}`} className="work-panel" style={{ '--tone': p.tone } as CSSProperties} hidden={active !== p.id}>
-          <div className="work-visual">
-            <span className="work-watermark" aria-hidden="true">{p.name}</span>
-            <figure className="shot shot-desktop">
-              <Image src={p.desktop} alt={`${p.name} asztali nézet`} width={1440} height={900} sizes="(max-width: 900px) 100vw, 60vw" />
-            </figure>
-            <figure className="shot shot-mobile">
-              <Image src={p.mobile} alt={`${p.name} mobil nézet`} width={780} height={1688} sizes="(max-width: 900px) 30vw, 14vw" />
-            </figure>
-            {p.extra && (
-              <figure className="shot shot-extra">
-                <Image src={p.extra.src} alt={`${p.name}: ${p.extra.label}`} width={1080} height={1920} sizes="14vw" />
-                <figcaption>{p.extra.label}</figcaption>
-              </figure>
-            )}
-          </div>
-          <div className="work-info">
-            <p>{p.lead}</p>
-            <ul>{p.facts.map((fact) => <li key={fact}>{fact}</li>)}</ul>
-            {p.stat && (
-              <p className="work-stat"><strong>{p.stat.value}</strong><span>{p.stat.label}</span></p>
-            )}
-            <a className="btn" href={p.url} target="_blank" rel="noreferrer"><span>Megnézem élőben</span><i aria-hidden="true">↗</i></a>
-          </div>
-        </article>
-      ))}
+      {projects.map((p) => {
+        const showKiosk = Boolean(p.extra && viewMode === 'kiosk')
+        return (
+          <article
+            key={p.id}
+            id={`panel-${p.id}`}
+            role="tabpanel"
+            aria-labelledby={`tab-${p.id}`}
+            className="work-panel"
+            hidden={active !== p.id}
+          >
+            <div className="work-visual">
+              <div className="work-toolbar">
+                <span className="work-domain">{p.domain}</span>
+                {p.extra && (
+                  <div className="work-view-toggle" role="group" aria-label="Nézet választása">
+                    <button
+                      type="button"
+                      aria-pressed={viewMode === 'web'}
+                      onClick={() => setViewMode('web')}
+                    >
+                      Asztali és mobil
+                    </button>
+                    <button
+                      type="button"
+                      aria-pressed={viewMode === 'kiosk'}
+                      onClick={() => setViewMode('kiosk')}
+                    >
+                      {p.extra.label}
+                    </button>
+                  </div>
+                )}
+              </div>
+
+              {showKiosk && p.extra ? (
+                <div className="work-kiosk-stage">
+                  <figure className="shot-frame shot-kiosk">
+                    <div className="shot-bar">
+                      <span>KIOSZK · 1080×1920</span>
+                    </div>
+                    <Image
+                      src={p.extra.src}
+                      alt={`${p.name}: ${p.extra.label}`}
+                      width={1080}
+                      height={1920}
+                      sizes="(max-width: 900px) 70vw, 24vw"
+                    />
+                  </figure>
+                </div>
+              ) : (
+                <div className="work-gallery">
+                  <figure className="shot-frame shot-desktop">
+                    <div className="shot-bar">
+                      <span>ASZTALI NÉZET</span>
+                      <span>{p.domain}</span>
+                    </div>
+                    <Image
+                      src={p.desktop}
+                      alt={`${p.name} asztali nézet`}
+                      width={1440}
+                      height={900}
+                      sizes="(max-width: 900px) 100vw, 48vw"
+                    />
+                  </figure>
+                  <figure className="shot-frame shot-mobile">
+                    <div className="shot-bar">
+                      <span>MOBIL</span>
+                    </div>
+                    <Image
+                      src={p.mobile}
+                      alt={`${p.name} mobil nézet`}
+                      width={780}
+                      height={1688}
+                      sizes="(max-width: 900px) 40vw, 16vw"
+                    />
+                  </figure>
+                </div>
+              )}
+            </div>
+
+            <div className="work-info">
+              <p className="work-lead">{p.lead}</p>
+              <ul>
+                {p.facts.map((fact) => (
+                  <li key={fact}>{fact}</li>
+                ))}
+              </ul>
+              {p.stat && (
+                <p className="work-stat">
+                  <strong>{p.stat.value}</strong>
+                  <span>{p.stat.label}</span>
+                </p>
+              )}
+              <a className="btn" href={p.url} target="_blank" rel="noreferrer">
+                <span>Megnyitás élőben</span>
+                <i aria-hidden="true">↗</i>
+              </a>
+            </div>
+          </article>
+        )
+      })}
     </div>
   )
 }

@@ -1,4 +1,4 @@
-export type Proof = 'work' | 'network' | 'cameras' | 'faults' | 'hotel' | 'terep' | 'ongoing'
+export type Proof = 'rack' | 'tiers' | 'work' | 'network' | 'cameras' | 'faults' | 'hotel' | 'terep' | 'ongoing'
 
 export type Service = {
   slug: string
@@ -21,9 +21,9 @@ export const services: Service[] = [
   {
     slug: 'szoftverfejlesztes',
     nav: 'Szoftverfejlesztés',
-    title: 'Egyedi szoftverfejlesztés Kőszegen és Vas vármegyében | SA',
-    description: 'Egyedi szoftverfejlesztés és egyedi üzleti alkalmazások: tervezés, fejlesztés, üzemeltetés egy kézből. Kőszeg, Szombathely, Vas vármegye.',
-    keywords: ['egyedi szoftverfejlesztés', 'egyedi üzleti alkalmazások', 'szoftverfejlesztés Kőszeg', 'szoftverfejlesztés Vas vármegye'],
+    title: 'Egyedi szoftverfejlesztés Vas vármegyében | SA',
+    description: 'Egyedi szoftverfejlesztés és egyedi üzleti alkalmazások: tervezés, fejlesztés, üzemeltetés egy kézből. Szombathely, Vas vármegye.',
+    keywords: ['egyedi szoftverfejlesztés', 'egyedi üzleti alkalmazások', 'szoftverfejlesztés Vas vármegye'],
     eyebrow: 'Egyedi szoftverfejlesztés',
     h1: 'Szoftver, ami a',
     accent: 'te működésedre szabott.',
@@ -37,7 +37,7 @@ export const services: Service[] = [
     ],
     proof: ['work'],
     faq: [
-      { q: 'Mennyibe kerül egy egyedi szoftver?', a: 'A terjedelemtől függ, ezért egyedi ajánlatot adunk. Landing oldal 250 000 Ft-tól készül; alanyi adómentes számlát adunk, ÁFA nem kerül rá.' },
+      { q: 'Mennyibe kerül egy egyedi szoftver?', a: 'A terjedelemtől függ, ezért egyedi ajánlatot adunk. Egyoldalas landing page 249 900 Ft.' },
       { q: 'Kell hozzá kész specifikáció?', a: 'Nem. Elég, ha elmondod, mi a probléma és mit szeretnél elérni. A pontos terjedelmet együtt rakjuk össze.' },
     ],
     related: ['webalkalmazasok', 'automatizalas', 'halozati-megoldasok'],
@@ -70,7 +70,7 @@ export const services: Service[] = [
     slug: 'halozati-megoldasok',
     nav: 'Hálózat',
     title: 'Hálózatépítés és hálózati hibakeresés Vas vármegyében | SA',
-    description: 'Hálózatépítés, IT infrastruktúra tervezés, strukturált kábelezés, rack rendszerek és hibakeresés. Kőszeg, Szombathely, Vas vármegye.',
+    description: 'Hálózatépítés, IT infrastruktúra tervezés, strukturált kábelezés, rack rendszerek és hibakeresés. Szombathely, Vas vármegye.',
     keywords: ['hálózatépítés', 'IT infrastruktúra tervezés', 'hálózati rendszerek telepítése', 'hálózatépítés Vas vármegye'],
     eyebrow: 'Hálózati infrastruktúra',
     h1: 'Hálózat, amiről',
@@ -83,7 +83,7 @@ export const services: Service[] = [
       { title: 'Hibakeresés', text: 'Zárlat, oxidáció, szakadás, rossz toldás: a tünet mögötti okot keressük meg.' },
       { title: 'Rendbetétel', text: 'Átvehetetlen, összetákolt kábelezés cseréje és dokumentált átadása.' },
     ],
-    proof: ['faults', 'terep'],
+    proof: ['tiers', 'rack', 'faults', 'terep'],
     faq: [
       { q: 'Meglévő hálózattal is foglalkoztok?', a: 'Igen. Sok munka éppen azzal kezdődik, hogy valami „néha nem megy”, és meg kell találni, miért.' },
       { q: 'Hogyan kapok árat?', a: 'Felmérés alapján. A helyszín, a végpontok száma és a meglévő állapot határozza meg.' },
@@ -95,7 +95,7 @@ export const services: Service[] = [
     nav: 'Wi-Fi',
     title: 'Vállalati Wi-Fi rendszerek szállásoknak, irodáknak, otthonra | SA',
     description: 'Vállalati Wi-Fi rendszerek kiépítése központi kezeléssel, TP-Link Omada hozzáférési pontokkal. Jelerősítő-káosz helyett egy hálózat.',
-    keywords: ['vállalati Wi-Fi rendszerek', 'Wi-Fi kiépítés Kőszeg', 'TP-Link Omada', 'szállodai Wi-Fi'],
+    keywords: ['vállalati Wi-Fi rendszerek', 'Wi-Fi kiépítés Szombathely', 'TP-Link Omada', 'szállodai Wi-Fi'],
     eyebrow: 'Wi-Fi rendszerek',
     h1: 'Egy hálózatnév.',
     accent: 'Minden szobában.',
@@ -107,7 +107,7 @@ export const services: Service[] = [
       { title: 'Vendéghálózat', text: 'A vendégek forgalma elkülönítve a saját eszközeidtől.' },
       { title: 'Kábeles alapok', text: 'A jó Wi-Fi a jó kábelezésnél kezdődik, ezért azt is rendbe tesszük.' },
     ],
-    proof: ['network', 'faults'],
+    proof: ['tiers', 'network', 'faults'],
     faq: [
       { q: 'Miért nem elég egy jelerősítő?', a: 'A jelerősítő a gyenge jelet ismétli, gyakran külön hálózatnéven. Több egymás után kiszámíthatatlan, nehezen hibakereshető hálózatot ad.' },
       { q: 'Felhasználhatók a meglévő eszközök?', a: 'Felméréskor megnézzük. Ami megbízható és beilleszthető, maradhat.' },
@@ -163,19 +163,19 @@ export const services: Service[] = [
   {
     slug: 'rolunk',
     nav: 'Rólunk',
-    title: 'Avar Szilveszter, SA Software and Network Solutions | Kőszeg',
-    description: 'Avar Szilveszter egyéni vállalkozó, Kőszeg: szoftverfejlesztés, hálózati infrastruktúra és automatizálás egy kézből.',
-    keywords: ['Avar Szilveszter', 'informatikai szolgáltatások Kőszeg', 'IT szolgáltatások Szombathely', 'IT megoldások Nyugat-Magyarország'],
+    title: 'Rólunk | SA Software',
+    description: 'SA Software: szoftverfejlesztés, hálózati infrastruktúra és automatizálás egy kézből.',
+    keywords: ['informatikai szolgáltatások', 'IT szolgáltatások Szombathely', 'IT megoldások Nyugat-Magyarország'],
     eyebrow: 'Rólunk',
-    h1: 'Avar Szilveszter.',
+    h1: 'SA Software.',
     accent: 'Kód és kábel.',
-    lead: 'Kőszegi egyéni vállalkozóként szoftvert írunk és hálózatot építünk. Ha az alkalmazás akadozik, nem kell eldönteni, a programozót vagy a hálózatost hívd.',
+    lead: 'Szoftvert írunk és hálózatot építünk. Ha az alkalmazás akadozik, nem kell eldönteni, a programozót vagy a hálózatost hívd.',
     image: { src: '/terep/kamera-bontas.jpg', alt: 'Terepmunka egy szálloda épületénél', width: 1545, height: 869 },
     features: [
       { title: 'Egy felelős', text: 'A szoftver, a hálózat és az eszközök ugyanannál a partnernél vannak.' },
-      { title: 'Helyben', text: 'Kőszeg, Szombathely és Vas vármegye. Szoftveres munkát távolról, bárhonnan vállalunk.' },
+      { title: 'Helyben és távolról', text: 'Szombathely és Vas vármegye környékén a helyszínen is dolgozunk, szoftvert bárhonnan vállalunk.' },
       { title: 'Terepismeret', text: 'Hibakeresés és kiépítés szállodai környezetben is, a racktől a check-in pultig.' },
-      { title: 'Számlaképes', text: 'Egyéni vállalkozás, alanyi adómentes számlával.' },
+      { title: 'Közvetlen egyeztetés', text: 'Nincs közvetítő réteg: közvetlenül azzal beszélsz, aki megtervezi és kivitelezi a rendszert.' },
     ],
     proof: ['work', 'terep'],
     faq: [],

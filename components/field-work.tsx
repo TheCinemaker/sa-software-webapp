@@ -3,6 +3,7 @@ import Image from 'next/image'
 // Új hibakeresős eset: vegyél fel még egy elemet, a rács magától igazodik.
 const faults = [
   {
+    code: 'ESET 01',
     src: '/terep/zarlat.jpg',
     width: 923,
     height: 692,
@@ -13,6 +14,7 @@ const faults = [
     mark: { left: '35.5%', top: '34%', width: '13%', height: '15%' },
   },
   {
+    code: 'ESET 02',
     src: '/terep/oxidacio.jpg',
     width: 487,
     height: 582,
@@ -29,7 +31,8 @@ const installs = {
     height: 520,
     alt: 'Két érintőképernyős self check-in terminál kártyaolvasókkal egy pulton',
     title: 'Self check-in pult beüzemelése',
-    place: 'Szálloda, Olaszország',
+    place: 'Szálloda · Olaszország',
+    wide: true,
   },
   build: {
     src: '/terep/kamera-kiepites.jpg',
@@ -37,7 +40,8 @@ const installs = {
     height: 869,
     alt: 'Mennyezeti tartóra szerelt dómkamera egy alagsorban',
     title: 'Kamerarendszer kiépítése az alagsorban',
-    place: 'Luxusszálloda, Berlin',
+    place: 'Szálloda · Berlin',
+    wide: false,
   },
   removal: {
     src: '/terep/kamera-bontas.jpg',
@@ -45,7 +49,8 @@ const installs = {
     height: 869,
     alt: 'Régi analóg kamerák egy épület tetőperemén',
     title: 'Analóg kamerarendszer bontása',
-    place: 'Luxusszálloda',
+    place: 'Szálloda · Terep',
+    wide: false,
   },
 }
 
@@ -54,15 +59,20 @@ export function Faults() {
     <div className="faults">
       {faults.map((f) => (
         <figure key={f.src} className="fault">
-          <div className="fault-photo" style={{ aspectRatio: '4 / 3' }}>
-            <Image src={f.src} alt={f.alt} width={f.width} height={f.height} sizes="(max-width: 900px) 100vw, 50vw" />
+          <div className="fault-photo">
+            <Image src={f.src} alt={f.alt} width={f.width} height={f.height} sizes="(max-width: 960px) 100vw, 48vw" />
             {f.mark && <i className="fault-mark" style={f.mark} aria-hidden="true" />}
           </div>
           <figcaption>
-            <p className="eyebrow"><i className="led led-bad" />Hiba</p>
-            <h3>{f.symptom}</h3>
-            <p className="eyebrow"><i className="led led-ok" />Ok</p>
-            <p>{f.cause}</p>
+            <span className="fault-code">{f.code}</span>
+            <div className="fault-part">
+              <p className="fault-label">HIBA</p>
+              <h3>{f.symptom}</h3>
+            </div>
+            <div className="fault-part fault-part-cause">
+              <p className="fault-label fault-label-ok">OK ÉS MEGOLDÁS</p>
+              <p>{f.cause}</p>
+            </div>
           </figcaption>
         </figure>
       ))}
@@ -75,9 +85,13 @@ export function Installs({ only = ['hotel', 'build', 'removal'] }: { only?: (key
     <div className="installs" data-count={only.length}>
       {only.map((key) => {
         const item = installs[key]
+        const spanFull = only.length === 3 && item.wide
+        const ratio = item.wide ? '1280 / 520' : '16 / 9'
         return (
-          <figure key={key}>
-            <Image src={item.src} alt={item.alt} width={item.width} height={item.height} sizes="(max-width: 900px) 100vw, 50vw" />
+          <figure key={key} className={spanFull ? 'install-card install-wide' : 'install-card'}>
+            <div className="install-photo" style={{ aspectRatio: ratio }}>
+              <Image src={item.src} alt={item.alt} width={item.width} height={item.height} sizes={spanFull ? '100vw' : '(max-width: 960px) 100vw, 48vw'} />
+            </div>
             <figcaption>
               <strong>{item.title}</strong>
               <span>{item.place}</span>

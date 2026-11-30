@@ -38,14 +38,13 @@ export function SiteHeader() {
       <header className={solid || open ? 'header is-solid' : 'header'}>
         <Link href="/" className="brand" aria-label={`${company.brand} – főoldal`} onClick={() => setOpen(false)}>
           <b>SA</b>
-          <span>Software<br />&amp; Network Solutions</span>
+          <span>Software</span>
         </Link>
         <nav className="header-nav" aria-label="Fő navigáció">
           {services.filter((s) => primary.includes(s.slug)).map((s) => (
             <Link key={s.slug} href={`/${s.slug}`} aria-current={pathname === `/${s.slug}` ? 'page' : undefined}>{s.nav}</Link>
           ))}
         </nav>
-        <a className="header-phone" href={company.phoneHref}>{company.phoneDisplay}</a>
         <Link className="header-quote" href="/ajanlatkeres">Ajánlatkérés</Link>
         <button type="button" className="menu-button" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>
           <i aria-hidden="true" /><span>{open ? 'Bezár' : 'Menü'}</span>
@@ -60,10 +59,6 @@ export function SiteHeader() {
             <Link key={s.slug} href={`/${s.slug}`} onClick={() => setOpen(false)}>{s.nav}</Link>
           ))}
         </nav>
-        <p>
-          <a href={company.phoneHref}>{company.phoneDisplay}</a>
-          <a href={`mailto:${company.email}`}>{company.email}</a>
-        </p>
       </div>
     </>
   )

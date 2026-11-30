@@ -16,7 +16,6 @@ export function Overview() {
   const done = db.projects.filter((p) => p.status === 'kész')
   const week = db.visitors.filter((v) => v.last_seen >= since(7)).length
   const month = db.visitors.filter((v) => v.last_seen >= since(30)).length
-  const calls = db.events.filter((e) => e.label === 'telefonhívás' && e.created_at >= since(30)).length
 
   // A tájékoztató szerint a megbízás nélkül maradt érdeklődőket egy év után törölni kell.
   const stale = db.contacts.filter((c) =>
@@ -28,7 +27,6 @@ export function Overview() {
     ['Nyitott projektek', String(open.length), `${sum(open, 'HUF')} · ${sum(open, 'EUR')}`, '#projektek'],
     ['Megvalósult', String(done.length), `${sum(done, 'HUF')} · ${sum(done, 'EUR')}`, '#projektek'],
     ['Látogató (7 nap)', String(week), `${month} az elmúlt 30 napban`, '#latogatok'],
-    ['Hívás gomb (30 nap)', String(calls), 'hozzájárult látogatóktól', '#latogatok'],
   ]
 
   return (

@@ -15,7 +15,6 @@ export function pageMetadata({ title, description, path, keywords }: { title: st
 }
 
 const businessId = `${company.url}/#business`
-const personId = `${company.url}/rolunk#avar-szilveszter`
 
 const address = {
   '@type': 'PostalAddress',
@@ -33,24 +32,10 @@ export const businessJsonLd = () => ({
   url: company.url,
   image: `${company.url}/og.jpg`,
   email: company.email,
-  telephone: company.phoneHref.replace('tel:', ''),
   taxID: company.taxNumber,
   address,
   areaServed: company.areaServed,
-  founder: { '@type': 'Person', '@id': personId, name: company.owner },
   knowsAbout: ['Egyedi szoftverfejlesztés', 'Webalkalmazás fejlesztés', 'Hálózatépítés', 'Wi-Fi rendszerek', 'IP kamerarendszerek', 'Üzleti automatizálás'],
-})
-
-export const personJsonLd = () => ({
-  '@context': 'https://schema.org',
-  '@type': 'Person',
-  '@id': personId,
-  name: company.owner,
-  url: `${company.url}/rolunk`,
-  jobTitle: 'Szoftverfejlesztő és hálózati szakember',
-  worksFor: { '@id': businessId },
-  telephone: company.phoneHref.replace('tel:', ''),
-  email: company.email,
 })
 
 export const serviceJsonLd = (name: string, description: string, path: string) => ({

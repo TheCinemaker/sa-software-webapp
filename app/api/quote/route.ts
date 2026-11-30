@@ -63,6 +63,6 @@ export async function POST(request: Request) {
     return reply(200)
   } catch (error) {
     console.error('Ajánlatkérés mentése sikertelen:', error)
-    return reply(500, 'Nem sikerült elküldeni. Kérlek, hívj vagy írj e-mailt.')
+    return reply(500, 'Nem sikerült elküldeni. Kérlek, próbáld újra.')
   }
 }

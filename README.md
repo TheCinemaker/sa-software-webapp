@@ -1,4 +1,4 @@
-# SA Software and Network Solutions
+# SA Software
 
 Bemutatkozó oldal, ajánlatkérés és belső CRM. Next.js, Supabase, Netlify.
 

@@ -1,3 +1,8 @@
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const rootDir = path.dirname(fileURLToPath(import.meta.url))
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   // A canonical, sitemap és megosztási kép címe: Netlify-on az URL változó a webhely elsődleges címe
@@ -8,8 +13,8 @@ const nextConfig = {
       process.env.URL ||
       (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'http://localhost:3000'),
   },
-  typescript: {
-    ignoreBuildErrors: true,
+  turbopack: {
+    root: rootDir,
   },
   images: {
     unoptimized: true,

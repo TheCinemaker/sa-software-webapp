@@ -9,19 +9,17 @@ export function SiteFooter() {
       <div className="wrap footer-grid">
         <p className="footer-brand">
           <strong>{company.brand}</strong>
-          Szoftverfejlesztés, hálózati infrastruktúra és automatizálás. {company.city}, Vas vármegye.
+          Szoftverfejlesztés, hálózati infrastruktúra és automatizálás.
         </p>
         <nav aria-label="Szolgáltatások">
           {services.map((s) => <Link key={s.slug} href={`/${s.slug}`}>{s.nav}</Link>)}
         </nav>
         <address>
-          <a href={company.phoneHref}>{company.phoneDisplay}</a>
-          <a href={`mailto:${company.email}`}>{company.email}</a>
-          <span>{company.zip} {company.city}</span>
+          <Link href="/ajanlatkeres">Ajánlatkérés →</Link>
         </address>
       </div>
       <div className="wrap footer-legal">
-        <p>© 2026 {company.owner} e.v. · Minden jog fenntartva.</p>
+        <p>© 2026 {company.brand} · Minden jog fenntartva.</p>
         <p><Link href="/impresszum">Impresszum</Link><Link href="/impresszum#adatkezeles">Adatkezelés</Link><ConsentSettings /></p>
       </div>
     </footer>

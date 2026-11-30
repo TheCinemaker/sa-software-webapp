@@ -2,8 +2,8 @@ import type { Metadata } from 'next'
 import { company } from '@/lib/company'
 
 export const metadata: Metadata = {
-  title: 'Impresszum és adatkezelés | SA Software and Network Solutions',
-  description: 'Az SA Software and Network Solutions impresszuma és adatkezelési tájékoztatója.',
+  title: 'Impresszum és adatkezelés | SA Software',
+  description: 'Az SA Software impresszuma és adatkezelési tájékoztatója.',
   alternates: { canonical: '/impresszum' },
 }
 
@@ -17,9 +17,8 @@ export default function Impresszum() {
           <dt>Székhely</dt><dd>{company.zip} {company.city}, {company.street}</dd>
           <dt>Nyilvántartási szám</dt><dd>{company.registrationNumber}</dd>
           <dt>Nyilvántartó</dt><dd>Egyéni vállalkozók nyilvántartása (Nemzeti Adó- és Vámhivatal)</dd>
-          <dt>Adószám</dt><dd>{company.taxNumber} (alanyi adómentes)</dd>
+          <dt>Adószám</dt><dd>{company.taxNumber}</dd>
           <dt>E-mail</dt><dd><a href={`mailto:${company.email}`}>{company.email}</a></dd>
-          <dt>Telefon</dt><dd><a href={company.phoneHref}>{company.phoneDisplay}</a></dd>
           <dt>Tárhelyszolgáltató</dt><dd>Netlify, Inc., 101 2nd Street, San Francisco, CA 94105, USA · privacy@netlify.com</dd>
         </dl>
 

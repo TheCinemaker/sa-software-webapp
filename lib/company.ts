@@ -1,10 +1,8 @@
 // Egy helyen az összes céges adat: itt módosítsd, az egész oldalon frissül.
 export const company = {
-  brand: 'SA Software and Network Solutions',
+  brand: 'SA Software',
   owner: 'Avar Szilveszter',
   email: 'sasoftandnet@gmail.com',
-  phoneDisplay: '06 70 636 4745',
-  phoneHref: 'tel:+36706364745',
   zip: '9730',
   city: 'Kőszeg',
   street: 'Mélyút utca 10.',

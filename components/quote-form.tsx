@@ -51,7 +51,7 @@ export function QuoteForm() {
     return (
       <div className="form-done" role="status">
         <h2>Megkaptuk.</h2>
-        <p>Az ajánlatkérésed rögzítettük, a megadott elérhetőségen jelentkezünk. Sürgős esetben hívj: <a href={company.phoneHref}>{company.phoneDisplay}</a></p>
+        <p>Az ajánlatkérésed rögzítettük, a megadott elérhetőségen jelentkezünk.</p>
       </div>
     )
   }
@@ -89,7 +89,7 @@ export function QuoteForm() {
 
       {error && (
         <p className="form-error wide" role="alert">
-          {error.text} <a href={error.mail}>Küldd el e-mailben</a>, vagy hívj: <a href={company.phoneHref}>{company.phoneDisplay}</a>
+          {error.text} <a href={error.mail}>Küldd el e-mailben</a>.
         </p>
       )}
 

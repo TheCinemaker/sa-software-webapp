@@ -5,10 +5,11 @@ import { notFound } from 'next/navigation'
 import { ContactBand, Ongoing, SplitButton } from '@/components/blocks'
 import { Faults, Installs } from '@/components/field-work'
 import { NetworkCompare } from '@/components/network-compare'
+import { NetworkTiers } from '@/components/network-tiers'
+import { RackCompare } from '@/components/rack-compare'
 import { WorkSwitcher } from '@/components/work-switcher'
-import { company } from '@/lib/company'
 import { getService, services, type Proof } from '@/lib/services'
-import { breadcrumbJsonLd, JsonLd, pageMetadata, personJsonLd, serviceJsonLd } from '@/lib/seo'
+import { breadcrumbJsonLd, JsonLd, pageMetadata, serviceJsonLd } from '@/lib/seo'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -27,12 +28,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 function ProofBlock({ kind }: { kind: Proof }) {
   const blocks: Record<Proof, [string, React.ReactNode]> = {
     work: ['Élesben futó munkáink', <WorkSwitcher key="w" />],
+    tiers: ['A családi háztól a luxushotelig', <NetworkTiers key="r" />],
+    rack: ['Rackrendezés: előtte és utána', <RackCompare key="x" />],
     network: [
       'Jelerősítő-káoszból egy hálózat',
       <div key="n" className="story">
         <div>
           <p>Egy orvos házában egymásra pakolt range extenderek próbálták lefedni a lakást. Lecseréltük az egészet központilag kezelt TP-Link Omada hozzáférési pontokra.</p>
-          <SplitButton href={company.phoneHref}>Nálam is ez a baj</SplitButton>
+          <SplitButton href="/ajanlatkeres">Nálam is ez a baj</SplitButton>
         </div>
         <NetworkCompare />
       </div>,
@@ -63,20 +66,19 @@ export default async function ServicePage({ params }: Props) {
   return (
     <main>
       <JsonLd data={breadcrumbJsonLd(service.nav, path)} />
-      <JsonLd data={service.slug === 'rolunk' ? personJsonLd() : serviceJsonLd(service.eyebrow, service.description, path)} />
+      {service.slug !== 'rolunk' && <JsonLd data={serviceJsonLd(service.eyebrow, service.description, path)} />}
 
       <section className="page-hero">
         <div className="page-hero-grid wrap">
           <div>
             <nav className="crumbs" aria-label="Morzsamenü"><Link href="/">Főoldal</Link><span aria-hidden="true">/</span><span>{service.nav}</span></nav>
             <h1>
-              <span className="eyebrow">&gt; {service.eyebrow}</span>
+              <span className="eyebrow">{service.eyebrow}</span>
               {service.h1} <em>{service.accent}</em>
             </h1>
             <p>{service.lead}</p>
             <div className="actions">
-              <SplitButton href={company.phoneHref}>{company.phoneDisplay}</SplitButton>
-              <SplitButton ghost href="/ajanlatkeres">Ajánlatkérés</SplitButton>
+              <SplitButton href="/ajanlatkeres">Ajánlatkérés</SplitButton>
             </div>
           </div>
           <figure className={tall ? 'page-hero-shot is-tall' : 'page-hero-shot'}>
