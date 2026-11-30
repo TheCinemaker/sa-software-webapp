@@ -1,0 +1,22 @@
+[build]
+  command = "pnpm build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+  # Nyilvános értékek (a böngésző is látja). A titkos kulcs CSAK a Netlify felületén legyen.
+  NEXT_PUBLIC_SUPABASE_URL = "https://skrxuvrammrnhatadmgr.supabase.co"
+  NEXT_PUBLIC_SUPABASE_ANON_KEY = "sb_publishable_NnNoxfN6qg6g7ZPNAM4Oiw_S8sxq4Ie"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/admin*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    X-Frame-Options = "DENY"

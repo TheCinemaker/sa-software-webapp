@@ -1,0 +1,47 @@
+export type Currency = 'HUF' | 'EUR'
+
+export type Contact = {
+  id: string; created_at: string; name: string; email: string | null; phone: string | null; company: string | null
+  tax_number: string | null; address: string | null; city: string | null; country: string | null
+  status: string; source: string | null; notes: string | null
+}
+export type QuoteRequest = {
+  id: string; created_at: string; contact_id: string; name: string; email: string; phone: string; company: string | null
+  tax_number: string | null; city: string | null; services: string[]; message: string; deadline: string | null
+  budget: string | null; status: string; privacy_accepted_at: string; privacy_version: string; marketing_consent: boolean
+}
+export type Project = {
+  id: string; created_at: string; contact_id: string | null; title: string; status: string; value: number | null
+  currency: Currency; start_date: string | null; due_date: string | null; done_date: string | null; notes: string | null
+}
+export type Activity = { id: string; created_at: string; contact_id: string; kind: string; body: string }
+export type PriceItem = {
+  id: string; sort: number; section: string; name: string; unit: string
+  price_huf: number | null; price_eur: number | null; is_from: boolean; active: boolean
+}
+export type QuoteLine = { key: string; kind: 'labor' | 'material' | 'other'; name: string; unit: string; qty: number; price: number }
+export type QuoteData = {
+  lines: QuoteLine[]; surcharge: string; km: number; travelHours: number; taxNote: string; notes: string
+  client: { name: string; company: string; address: string; taxNumber: string; email: string }
+}
+export type Quote = {
+  id: string; created_at: string; number: string; contact_id: string | null; title: string; currency: Currency
+  status: string; valid_until: string | null; data: QuoteData; total: number
+}
+export type Visitor = {
+  id: string; created_at: string; last_seen: string; contact_id: string | null; consent_version: string
+  referrer: string | null; campaign: string | null; device: string | null; browser: string | null; country: string | null
+}
+export type TrackEvent = { id: number; created_at: string; visitor_id: string; kind: string; path: string; label: string | null }
+
+export type Tables = {
+  contacts: Contact; quote_requests: QuoteRequest; projects: Project; activities: Activity
+  price_items: PriceItem; quotes: Quote; visitors: Visitor; events: TrackEvent
+}
+export type Database = { [K in keyof Tables]: Tables[K][] }
+
+export const REQUEST_STATUSES = ['új', 'feldolgozás alatt', 'ajánlat elküldve', 'lezárt']
+export const CONTACT_STATUSES = ['érdeklődő', 'ügyfél', 'partner', 'inaktív']
+export const PROJECT_STATUSES = ['érdeklődés', 'ajánlat', 'elfogadva', 'folyamatban', 'kész', 'elveszett']
+export const QUOTE_STATUSES = ['vázlat', 'elküldve', 'elfogadva', 'elutasítva']
+export const ACTIVITY_KINDS = ['jegyzet', 'telefon', 'e-mail', 'találkozó', 'teendő']

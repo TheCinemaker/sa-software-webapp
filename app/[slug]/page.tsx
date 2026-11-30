@@ -1,0 +1,121 @@
+import type { Metadata } from 'next'
+import Image from 'next/image'
+import Link from 'next/link'
+import { notFound } from 'next/navigation'
+import { ContactBand, Ongoing, SplitButton } from '@/components/blocks'
+import { Faults, Installs } from '@/components/field-work'
+import { NetworkCompare } from '@/components/network-compare'
+import { WorkSwitcher } from '@/components/work-switcher'
+import { company } from '@/lib/company'
+import { getService, services, type Proof } from '@/lib/services'
+import { breadcrumbJsonLd, JsonLd, pageMetadata, personJsonLd, serviceJsonLd } from '@/lib/seo'
+
+type Props = { params: Promise<{ slug: string }> }
+
+export const dynamicParams = false
+
+export function generateStaticParams() {
+  return services.map((s) => ({ slug: s.slug }))
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const service = getService((await params).slug)
+  if (!service) return {}
+  return pageMetadata({ title: service.title, description: service.description, path: `/${service.slug}`, keywords: service.keywords })
+}
+
+function ProofBlock({ kind }: { kind: Proof }) {
+  const blocks: Record<Proof, [string, React.ReactNode]> = {
+    work: ['Élesben futó munkáink', <WorkSwitcher key="w" />],
+    network: [
+      'Jelerősítő-káoszból egy hálózat',
+      <div key="n" className="story">
+        <div>
+          <p>Egy orvos házában egymásra pakolt range extenderek próbálták lefedni a lakást. Lecseréltük az egészet központilag kezelt TP-Link Omada hozzáférési pontokra.</p>
+          <SplitButton href={company.phoneHref}>Nálam is ez a baj</SplitButton>
+        </div>
+        <NetworkCompare />
+      </div>,
+    ],
+    faults: ['Valódi hibák a terepről', <Faults key="f" />],
+    cameras: ['Kiépítés és bontás', <Installs key="c" only={['build', 'removal']} />],
+    hotel: ['Önkiszolgálás a gyakorlatban', <Installs key="h" only={['hotel']} />],
+    terep: ['Képek a terepről', <Installs key="t" />],
+    ongoing: ['Most ezen dolgozunk', <Ongoing key="o" />],
+  }
+  const [title, content] = blocks[kind]
+  return (
+    <section className="section">
+      <div className="wrap">
+        <div className="section-head"><h2>{title}</h2></div>
+        {content}
+      </div>
+    </section>
+  )
+}
+
+export default async function ServicePage({ params }: Props) {
+  const service = getService((await params).slug)
+  if (!service) notFound()
+  const path = `/${service.slug}`
+  const tall = service.image.height > service.image.width
+
+  return (
+    <main>
+      <JsonLd data={breadcrumbJsonLd(service.nav, path)} />
+      <JsonLd data={service.slug === 'rolunk' ? personJsonLd() : serviceJsonLd(service.eyebrow, service.description, path)} />
+
+      <section className="page-hero">
+        <div className="page-hero-grid wrap">
+          <div>
+            <nav className="crumbs" aria-label="Morzsamenü"><Link href="/">Főoldal</Link><span aria-hidden="true">/</span><span>{service.nav}</span></nav>
+            <h1>
+              <span className="eyebrow">&gt; {service.eyebrow}</span>
+              {service.h1} <em>{service.accent}</em>
+            </h1>
+            <p>{service.lead}</p>
+            <div className="actions">
+              <SplitButton href={company.phoneHref}>{company.phoneDisplay}</SplitButton>
+              <SplitButton ghost href="/ajanlatkeres">Ajánlatkérés</SplitButton>
+            </div>
+          </div>
+          <figure className={tall ? 'page-hero-shot is-tall' : 'page-hero-shot'}>
+            <Image src={service.image.src} alt={service.image.alt} width={service.image.width} height={service.image.height} sizes="(max-width: 900px) 100vw, 50vw" priority />
+          </figure>
+        </div>
+      </section>
+
+      <section className="section section-tight" aria-label="Mit tartalmaz">
+        <ul className="features wrap">
+          {service.features.map((f) => (
+            <li key={f.title}><h2>{f.title}</h2><p>{f.text}</p></li>
+          ))}
+        </ul>
+      </section>
+
+      {service.proof.map((kind) => <ProofBlock key={kind} kind={kind} />)}
+
+      {service.faq.length > 0 && (
+        <section className="section" aria-labelledby="faq-title">
+          <div className="wrap faq">
+            <h2 id="faq-title">Gyakori kérdések</h2>
+            <div>
+              {service.faq.map((item) => (
+                <details key={item.q}><summary>{item.q}</summary><p>{item.a}</p></details>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      <nav className="related wrap" aria-label="Kapcsolódó szolgáltatások">
+        {service.related.map((slug) => {
+          const other = getService(slug)
+          return other ? <Link key={slug} href={`/${slug}`}><span>{other.nav}</span><i aria-hidden="true">→</i></Link> : null
+        })}
+      </nav>
+
+      <ContactBand />
+    </main>
+  )
+}
