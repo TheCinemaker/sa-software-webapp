@@ -70,6 +70,41 @@ export function FounderStory() {
         </div>
       </section>
 
+      <section className="section founder-timeline founder-projects" aria-label="Kiemelt szakmai projektek">
+        <div className="wrap founder-timeline-wrap">
+          <div className="founder-section-head">
+            <p className="eyebrow">KIEMELT REFERENCIÁK</p>
+            <h2>Projektek, amelyekben részt vettem</h2>
+            <p>A következő munkák egy részében korábbi munkáltatóm projektcsapatának tagjaként dolgoztam. A felsorolás a személyes szakmai közreműködésemet mutatja be, nem kizárólagos projekt-tulajdonlást.</p>
+          </div>
+
+          <div className="founder-intro-grid">
+            <div>
+              <p className="eyebrow eyebrow-accent">HÁLÓZATOK ÉS KAMERARENDSZEREK</p>
+              <ul className="founder-reference-list">
+                <li><strong>Berlin – InterContinental Hotel:</strong> beltéri, többek között alagsori, valamint kültéri kamerarendszer kiépítése.</li>
+                <li><strong>Frankfurt – Kempinski Hotel:</strong> a meglévő informatikai rendszer átállítása egy új rendszerre.</li>
+                <li><strong>Frankfurt – InterContinental Hotel:</strong> biztonsági kamerarendszer kiépítése.</li>
+                <li><strong>Bécs és Németország – Hilton szállodák:</strong> több helyszínen hálózati infrastruktúrák kiépítésében és fejlesztésében való közreműködés.</li>
+                <li><strong>Németország – Holiday Inn szállodák:</strong> több hotel informatikai és hálózati projektjében végzett műszaki munka.</li>
+                <li><strong>Budapest – InterContinental Hotel:</strong> működő hálózati rack szekrény rendezése és kábelezésének átlátható kialakítása a szolgáltatás megszakítása nélkül.</li>
+                <li><strong>Budapest – Kimpton BEM Hotel:</strong> közreműködés a szálloda komplex informatikai rendszerének kialakításában.</li>
+                <li><strong>Bécs – Kramplaza:</strong> kamerarendszer fejlesztése.</li>
+              </ul>
+            </div>
+            <div>
+              <p className="eyebrow eyebrow-accent">SAJÁT SZOFTVERES PROJEKTEK</p>
+              <ul className="founder-reference-list">
+                <li><strong>Visit Kőszeg</strong> – turisztikai webes platform és kapcsolódó digitális szolgáltatások.</li>
+                <li><strong>Kőszegi időjárás-előrejelzés – kiemet.hu</strong> – saját fejlesztésű időjárási webalkalmazás, több százezer látogatói kattintással.</li>
+                <li><strong>További egyedi weboldalak és alkalmazások</strong> – a részletesebb munkák a szolgáltatási és projektbemutató oldalakon is megjelennek.</li>
+              </ul>
+            </div>
+          </div>
+          <p className="founder-reference-note">A korábbi munkáltatómhoz kapcsolódó projektek a vállalat csapatában végzett szakmai közreműködésként szerepelnek. A saját fejlesztések ettől elkülönítve jelennek meg.</p>
+        </div>
+      </section>
+
       <section className="section founder-ai">
         <div className="wrap founder-ai-grid">
           <div>
