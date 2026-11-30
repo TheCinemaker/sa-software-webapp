@@ -4,52 +4,87 @@ import { company } from '@/lib/company'
 
 export const metadata: Metadata = {
   title: 'Impresszum és adatkezelés | SA Software',
-  description: 'Az SA Software impresszuma és adatkezelési tájékoztatója.',
+  description: 'Az SA Software szolgáltatói adatai, adatkezelési és sütikezelési tájékoztatója.',
   alternates: { canonical: '/impresszum' },
+}
+
+function Section({ id, title, children }: { id?: string; title: string; children: ReactNode }) {
+  return <section id={id}><h2>{title}</h2>{children}</section>
 }
 
 export default function Impresszum() {
   return (
     <main className="legal wrap">
-        <h1>Impresszum</h1>
+      <p className="eyebrow">JOGI INFORMÁCIÓK</p>
+      <h1>Impresszum</h1>
+      <p className="legal-updated">Hatályos: 2026. november 30-tól</p>
+
+      <Section title="Szolgáltatói adatok">
         <dl>
-          <dt>Szolgáltató</dt><dd>{company.owner} egyéni vállalkozó</dd>
+          <dt>Szolgáltató neve</dt><dd>{company.owner} egyéni vállalkozó</dd>
           <dt>Márkanév</dt><dd>{company.brand}</dd>
           <dt>Székhely</dt><dd>{company.zip} {company.city}, {company.street}</dd>
           <dt>Nyilvántartási szám</dt><dd>{company.registrationNumber}</dd>
-          <dt>Nyilvántartó</dt><dd>Egyéni vállalkozók nyilvántartása (Nemzeti Adó- és Vámhivatal)</dd>
+          <dt>Nyilvántartó hatóság</dt><dd>Nemzeti Adó- és Vámhivatal (NAV), az egyéni vállalkozók nyilvántartása</dd>
           <dt>Adószám</dt><dd>{company.taxNumber}</dd>
           <dt>E-mail</dt><dd><a href={`mailto:${company.email}`}>{company.email}</a></dd>
-          <dt>Tárhelyszolgáltató</dt><dd>Netlify, Inc., 101 2nd Street, San Francisco, CA 94105, USA · privacy@netlify.com</dd>
+          <dt>Weboldal</dt><dd><a href={company.url}>{company.url}</a></dd>
+          <dt>Tárhelyszolgáltató</dt><dd>Netlify, Inc. · <a href="https://www.netlify.com/privacy/">Adatvédelmi tájékoztató</a></dd>
         </dl>
+        <p>A weboldalon bemutatott szolgáltatásokkal kapcsolatos megkereséseket e-mailben vagy az ajánlatkérő űrlapon lehet elküldeni. A konkrét szolgáltatás műszaki tartalmát, díját és feltételeit minden esetben az egyedi írásos ajánlat és a felek megállapodása határozza meg.</p>
+      </Section>
 
-        <h2 id="adatkezeles">Adatkezelési tájékoztató</h2>
-        <p>Adatkezelő a fenti szolgáltató.</p>
+      <Section id="adatkezeles" title="Adatkezelési tájékoztató">
+        <h3>1. Az adatkezelő</h3>
+        <p>Az adatkezelő {company.owner} egyéni vállalkozó (márkanév: {company.brand}). Elérhetőség: <a href={`mailto:${company.email}`}>{company.email}</a>, székhely: {company.zip} {company.city}, {company.street}.</p>
+        <p>Az adatkezelő a személyes adatokat az Európai Unió általános adatvédelmi rendelete (GDPR) és a vonatkozó magyar jogszabályok szerint kezeli.</p>
 
-        <h3>Kapcsolatfelvétel és ajánlatkérés</h3>
-        <p>
-          Telefonos, e-mailes vagy űrlapos megkeresésnél a következő adatokat kezeljük: név, e-mail-cím, telefonszám, az üzenet tartalma, és ha megadod, cégnév, adószám, település, határidő és tervezett keret. Cél: válaszadás, ajánlatadás, a megbízás teljesítése. Jogalap: a szerződéskötést megelőző lépések és a szerződés teljesítése (GDPR 6. cikk (1) b)). Az adatokat saját ügyfélnyilvántartó rendszerünkben tároljuk. Ha nem jön létre megbízás, legkésőbb 1 év után töröljük. Megbízás esetén a számviteli bizonylatokat a jogszabályban előírt ideig őrizzük meg.
-        </p>
+        <h3>2. Kapcsolatfelvétel és ajánlatkérés</h3>
+        <p><strong>Kezelt adatok:</strong> név, e-mail-cím, telefonszám, az üzenet és a műszaki igény leírása; továbbá – ha megadod – cégnév, adószám, település, kért határidő, tervezett költségkeret és az igényelt szolgáltatások. Telefonos vagy e-mailes megkeresés esetén az általad közölt, a válaszadáshoz szükséges adatokat kezeljük.</p>
+        <p><strong>Cél:</strong> a megkeresés megválaszolása, igényfelmérés, ajánlat készítése, szerződés előkészítése és teljesítése. <strong>Jogalap:</strong> GDPR 6. cikk (1) bekezdés b) pontja, vagyis a szerződéskötést megelőző lépések, illetve a szerződés teljesítése.</p>
+        <p>Ha nem jön létre szerződés, a megkeresés lezárásától számított legfeljebb 1 évig őrizzük meg az adatokat az esetleges későbbi egyeztetés és jogi igények kezelése érdekében, majd töröljük, kivéve, ha jogszabály vagy folyamatban lévő jogvita hosszabb megőrzést indokol.</p>
+        <p>Ha szerződés jön létre, a szerződéshez, számlázáshoz és számviteli kötelezettségekhez kapcsolódó adatokat a vonatkozó jogszabályi megőrzési idő végéig kezeljük. A számviteli bizonylatokat a számvitelről szóló törvény alapján főszabály szerint legalább 8 évig kell megőrizni.</p>
 
-        <h3>Hírlevél, ajánlatok</h3>
-        <p>
-          Csak akkor küldünk reklámcélú e-mailt, ha ehhez külön hozzájárultál (GDPR 6. cikk (1) a)). A hozzájárulás bármikor visszavonható a fenti e-mail-címen.
-        </p>
+        <h3>3. Marketingcélú megkeresések</h3>
+        <p>Az ajánlatkérő űrlapon külön, önkéntes jelölőnégyzettel lehet hozzájárulni ahhoz, hogy később ajánlatokat és újdonságokat küldjünk. A hozzájárulás elmaradása nem akadálya az ajánlatkérésnek. Jogalap: GDPR 6. cikk (1) bekezdés a) pontja. A hozzájárulás bármikor, indokolás nélkül visszavonható a <a href={`mailto:${company.email}`}>{company.email}</a> címen. A visszavonás nem érinti a korábbi adatkezelés jogszerűségét.</p>
 
-        <h3>Sütik és látogatáskövetés</h3>
-        <p>
-          A választásodat a böngésződ helyi tárhelyén jegyezzük meg (technikailag szükséges). Ha elfogadod a követést, egy véletlen látogatóazonosítót is tárolunk ott, és rögzítjük a megnyitott oldalakat, a gombokra és linkekre kattintást, az időpontot, a hivatkozó oldalt, a kampányjelölést, az eszköz és a böngésző típusát, valamint az országot. IP-címet nem mentünk, űrlapmezők tartalmát nem figyeljük. Ha ajánlatot kérsz, a látogatóazonosítót az ügyféladatlapodhoz kapcsoljuk, így a korábbi látogatásaid hozzád köthetők lesznek. Jogalap: hozzájárulás (GDPR 6. cikk (1) a)). Megőrzés: legfeljebb 14 hónap. A hozzájárulást a lábléc „Sütibeállítások” pontjában bármikor visszavonhatod, ekkor a követési adataidat töröljük.
-        </p>
+        <h3>4. Hozzájáruláson alapuló látogatáskövetés</h3>
+        <p>A látogatáskövetés csak akkor indul el, ha az oldalon az „Elfogadom” lehetőséget választod. Elutasítás esetén a weboldal alapvető funkciói továbbra is használhatók, látogatáskövetést nem végzünk.</p>
+        <p>Elfogadás esetén egy véletlenszerű látogatóazonosítót tárolunk a böngésző helyi tárhelyén. Rögzíthetjük a megtekintett oldalak útvonalát, a weboldalon belüli linkekre és gombokra történő kattintást, a látogatás időpontját, a külső hivatkozó oldalt, a kampányjelöléseket, valamint a böngésző és az eszköz hozzávetőleges típusát és az országot. Űrlapmezők tartalmát nem figyeljük, és az alkalmazás saját látogatáskövetési adatbázisába IP-címet nem mentünk.</p>
+        <p>Ha ajánlatot kérsz, és korábban hozzájárultál a követéshez, a látogatóazonosítót az ajánlatkéréshez kapcsolhatjuk; így a korábbi, hozzájárulással gyűjtött weboldalhasználati események az ajánlatkéréshez társíthatók.</p>
+        <p><strong>Jogalap:</strong> hozzájárulás (GDPR 6. cikk (1) bekezdés a) pont). <strong>Megőrzés:</strong> legfeljebb 14 hónap. A hozzájárulást a lábléc „Sütibeállítások” vezérlőjével bármikor visszavonhatod; visszavonáskor a kapcsolódó látogatói azonosítót és eseményeket töröljük.</p>
 
-        <h3>Tárhely, statisztika és adatfeldolgozók</h3>
-        <p>
-          Adatfeldolgozóink: Netlify, Inc. (tárhely), Supabase Inc. (adatbázis), Google (Gmail, levelezés). Egyes szolgáltatók az Európai Gazdasági Térségen kívül is kezelhetnek adatot a GDPR szerinti garanciák mellett. A szerver működéséhez technikai naplóadatok (például IP-cím) keletkezhetnek; ennek jogalapja az oldal biztonságos működtetéséhez fűződő jogos érdek (GDPR 6. cikk (1) f)).
-        </p>
+        <h3>5. Adatfeldolgozók és címzettek</h3>
+        <ul>
+          <li><strong>Netlify, Inc.</strong> – a weboldal tárhelye és kiszolgálása.</li>
+          <li><strong>Supabase, Inc.</strong> – az ajánlatkérések, ügyféladatok és – hozzájárulás esetén – látogatáskövetési adatok adatbázis-szolgáltatása.</li>
+          <li><strong>Google</strong> – az adatkezelő által használt e-mail-szolgáltatás a megkeresések fogadására és megválaszolására.</li>
+        </ul>
+        <p>A szolgáltatók a szolgáltatásuk nyújtásához szükséges mértékben kezelhetnek adatokat. Egyes szolgáltatók vagy al-adatfeldolgozóik az Európai Gazdasági Térségen kívül is kezelhetnek adatokat; ilyen adattovábbítás esetén az adatkezelő a GDPR V. fejezetében meghatározott, alkalmazandó garanciákra támaszkodik. A weboldal biztonságos működéséhez a tárhelyszolgáltató technikai naplókat is kezelhet, amelyek IP-címet tartalmazhatnak.</p>
 
-        <h3>Jogaid</h3>
-        <p>
-          Kérhetsz tájékoztatást, helyesbítést, törlést vagy az adatkezelés korlátozását, illetve tiltakozhatsz az adatkezelés ellen a fenti e-mail-címen. Panasszal a Nemzeti Adatvédelmi és Információszabadság Hatósághoz (NAIH, 1055 Budapest, Falk Miksa utca 9–11., naih.hu) vagy bírósághoz fordulhatsz.
-        </p>
-      </main>
+        <h3>6. Az érintettek jogai</h3>
+        <p>Kérheted a személyes adataidhoz való hozzáférést, azok helyesbítését, törlését vagy kezelésük korlátozását. A hozzájáruláson alapuló adatkezelésnél bármikor visszavonhatod a hozzájárulásodat. A jogos érdeken alapuló adatkezelés ellen a GDPR feltételei szerint tiltakozhatsz. A jogszabályi feltételek fennállása esetén adathordozhatóság is megillet.</p>
+        <p>Kérelmedet a <a href={`mailto:${company.email}`}>{company.email}</a> címre küldheted. A kérelmekre a GDPR szerinti határidőn belül, főszabály szerint egy hónapon belül válaszolunk.</p>
+
+        <h3>7. Panasz és jogorvoslat</h3>
+        <p>Ha úgy ítéled meg, hogy személyes adataid kezelése sérti a jogszabályokat, panaszt tehetsz a Nemzeti Adatvédelmi és Információszabadság Hatóságnál (NAIH): 1055 Budapest, Falk Miksa utca 9–11.; postacím: 1363 Budapest, Pf. 9.; weboldal: <a href="https://www.naih.hu/">naih.hu</a>. Bírósághoz is fordulhatsz.</p>
+
+        <h3>8. Az adatok megadása</h3>
+        <p>Az ajánlatkéréshez megjelölt kötelező adatok megadása szükséges ahhoz, hogy a megkeresést meg tudjuk válaszolni és ajánlatot tudjunk készíteni. Ha ezeket nem adod meg, az űrlapon keresztül nem tudjuk feldolgozni a kérelmet. A marketing-hozzájárulás és a látogatáskövetés elfogadása nem kötelező.</p>
+      </Section>
+
+      <Section id="sutik" title="Süti- és helyi tárhelykezelési tájékoztató">
+        <p>A weboldal a látogatói választás megjegyzésére és – kizárólag hozzájárulás esetén – a látogatáskövetéshez a böngésző helyi tárhelyét (localStorage) használja. Ez nem hagyományos HTTP-süti, de a végberendezésen információt tárol, ezért a hozzájárulási felület és az alábbi tájékoztatás erre is kiterjed.</p>
+        <ul>
+          <li><strong>sa-consent:</strong> a követésre adott választás és a tájékoztató verziója.</li>
+          <li><strong>sa-visitor:</strong> véletlenszerű látogatóazonosító, kizárólag követési hozzájárulás esetén.</li>
+        </ul>
+        <p>A követés elutasítása vagy a hozzájárulás visszavonása után a követési azonosítót töröljük. A beállításokat a lábléc „Sütibeállítások” vezérlőjével bármikor újra megnyithatod. A böngésződ beállításaiban a helyi tárhely tartalmát is törölheted; ez a weboldal beállításait is érintheti.</p>
+      </Section>
+
+      <Section title="A tájékoztató módosítása">
+        <p>Az adatkezelő a tájékoztatót jogszabályváltozás, a weboldal vagy az adatkezelési folyamatok módosulása esetén frissítheti. Az aktuális változat ezen az oldalon érhető el.</p>
+      </Section>
+    </main>
   )
 }
