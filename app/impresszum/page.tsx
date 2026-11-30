@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import type { ReactNode } from 'react'
 import { company } from '@/lib/company'
 
 export const metadata: Metadata = {
