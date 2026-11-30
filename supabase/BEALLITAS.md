@@ -33,7 +33,5 @@ A titkos kulcs nélkül az űrlap még nem tud menteni, e-mailt és telefont aj�
 
 ## Az árlista módosítása
 
-A `catalog.json` és a `setup.sql` az árakat tartalmazza, ezért **nincs gitben**, csak a gépeden (Dropbox).
-
 Az admin Árlista fülén bármikor. A `catalog.json` csak az első feltöltéshez kell
 (módosítás után: `node scripts/build-setup-sql.mjs`).

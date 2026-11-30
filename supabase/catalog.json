@@ -1,0 +1,68 @@
+{
+  "_formátum": "[megnevezés, egység, HUF, EUR, 'tol' ha induló ár]; null ár = egyedi kalkuláció. Módosítás után: node scripts/build-setup-sql.mjs",
+  "sections": [
+    { "name": "1. Általános munkadíjak", "items": [
+      ["Szoftverfejlesztés", "óra", 25000, 85], ["IT-mérnöki munka", "óra", 25000, 95], ["Hálózati technikusi munka", "óra", 18000, 75],
+      ["Rendszerüzemeltetés", "óra", 20000, 85], ["IT-tanácsadás", "óra", 25000, 110], ["Projekttervezés, projektvezetés", "óra", 25000, 110],
+      ["Dokumentáció, műszaki leírás", "óra", 18000, 75], ["Oktatás, betanítás", "óra", 20000, 85], ["Távoli támogatás", "óra", 18000, 75],
+      ["Helyszíni hibakeresés", "óra", 20000, 85]
+    ] },
+    { "name": "2. Egyedi szoftverfejlesztés", "items": [
+      ["Egyedi webalkalmazás-fejlesztés", "óra", 25000, 85], ["Frontend-fejlesztés", "óra", 25000, 85], ["Backend-fejlesztés, API", "óra", 25000, 85],
+      ["Adatbázis-tervezés", "óra", 25000, 95], ["Adatbázis-optimalizálás", "óra", 25000, 95], ["Meglévő alkalmazás módosítása", "óra", 25000, 85],
+      ["Hibajavítás, optimalizálás", "óra", 25000, 85], ["Adminisztrációs felület fejlesztése", "óra", 25000, 85], ["Reszponzív, mobilbarát felület", "óra", 25000, 85],
+      ["API-integráció", "óra", 25000, 85], ["Rendszertervezés, architektúra", "óra", 30000, 110], ["Technikai audit, kódvizsgálat", "óra", 30000, 110],
+      ["Landing oldal", "projekt", 250000, null, "tol"]
+    ] },
+    { "name": "2.1. Integrációs szolgáltatások", "items": [
+      ["Google-fiók és Google API-integráció", "db", 400000, 1350], ["Apple-integráció", "db", 400000, 1350], ["Microsoft 365 alapintegráció", "db", 400000, 1350],
+      ["Online fizetési rendszer integrációja", "db", 250000, 850], ["OpenAI API-integráció", "db", 250000, 850], ["Claude API-integráció", "db", 250000, 850],
+      ["Gemini API-integráció", "db", 250000, 850], ["Külső CRM vagy ERP API-kapcsolat", "db", 250000, 850, "tol"]
+    ] },
+    { "name": "2.2. Microsoft 365-integráció", "items": [
+      ["Microsoft Entra ID / SSO bejelentkezés", "db", 150000, 500], ["Outlook e-mail-integráció", "db", 180000, 600], ["Outlook naptárintegráció", "db", 150000, 500],
+      ["OneDrive fájlkezelés", "db", 180000, 600], ["SharePoint dokumentumtár-integráció", "db", 220000, 750], ["Excel Online adatkapcsolat", "db", 180000, 600],
+      ["Teams értesítési integráció", "db", 120000, 400], ["Több Microsoft 365 szolgáltatás összekapcsolása", "projekt", null, null]
+    ] },
+    { "name": "3.1. Réz alapú hálózatépítés", "items": [
+      ["UTP kábel behúzása meglévő nyomvonalon", "m", 450, 3.5], ["UTP kábel elhelyezése nyitott nyomvonalon", "m", 600, 4.5], ["Kábelcsatorna felszerelése", "m", 1500, 7],
+      ["Cat6 végpont szerelése és bekötése", "db", 5000, 18], ["Cat6A végpont szerelése és bekötése", "db", 6000, 22], ["RJ45 csatlakozó szerelése", "db", 3000, 12],
+      ["Fali RJ45 aljzat szerelése", "db", 5000, 18], ["Patch panel port bekötése", "port", 3000, 12], ["Kábel feliratozása", "végpont", 800, 3],
+      ["Hálózati végpont alapszintű tesztelése", "végpont", 2000, 7], ["Hálózati végpont mérési jegyzőkönyvvel", "végpont", 4000, 14],
+      ["Rack szekrény szerelése", "db", 35000, 120], ["Rack szekrény rendezése, kábelezése", "óra", 20000, 85]
+    ] },
+    { "name": "3.2. Optikai hálózatépítés", "items": [
+      ["Optikai kábel behúzása meglévő nyomvonalon", "m", 650, 4], ["Optikai kábel elhelyezése nyitott nyomvonalon", "m", 900, 6], ["Optikai szál hegesztése", "szál", 7000, 25],
+      ["LC csatlakozó szerelése", "szál", 6000, 22], ["Optikai patch panel szerelése", "db", 25000, 90], ["Optikai rendező és pigtail bekötése", "szál", 8000, 28],
+      ["Optikai teljesítménymérés", "szál", 5000, 18], ["OTDR mérés", "mérési szakasz", 30000, 100], ["Optikai hibakeresés", "óra", 25000, 95]
+    ] },
+    { "name": "4. Aktív eszközök, Wi-Fi, infrastruktúra", "items": [
+      ["Switch fizikai telepítése", "db", 15000, 55], ["Switch alapkonfiguráció", "db", 25000, 90], ["Menedzselhető switch komplex konfigurációja", "db", 45000, 150],
+      ["VLAN kialakítása", "VLAN", 8000, 30], ["Router telepítése és alapkonfigurációja", "db", 25000, 90], ["Tűzfal alapkonfigurációja", "db", 45000, 150],
+      ["Tűzfal szabályrendszer kialakítása", "óra", 25000, 95], ["Access Point fizikai telepítése", "db", 15000, 55], ["Access Point konfigurálása", "db", 12000, 45],
+      ["Wi-Fi hálózat teljes kialakítása", "projekt", null, null], ["SSID és vendéghálózat kialakítása", "hálózat", 20000, 75],
+      ["Wi-Fi roaming és teljesítményoptimalizálás", "óra", 25000, 95], ["Hálózati topológia dokumentálása", "óra", 20000, 85], ["Teljes hálózati dokumentáció", "projekt", null, null]
+    ] },
+    { "name": "4.1. Felmérések és tervezés", "items": [
+      ["Helyszíni IT-felmérés", "óra", 25000, 95], ["Hálózati állapotfelmérés", "óra", 25000, 95], ["Wi-Fi helyszíni felmérés", "óra", 25000, 95],
+      ["Wi-Fi rádiós mérés és riport", "projekt", 150000, 500, "tol"], ["Hálózati terv elkészítése", "projekt", 120000, 400, "tol"],
+      ["Rack- és patchpanel-tervezés", "projekt", 60000, 200, "tol"], ["Kiviteli dokumentáció", "projekt", null, null]
+    ] },
+    { "name": "5. Kamerarendszerek", "items": [
+      ["IP-kamera felszerelése meglévő kábelezésre", "db", 20000, 75], ["IP-kamera telepítése új kábelezéssel", "db", null, null], ["Kamera hálózati konfigurálása", "db", 8000, 30],
+      ["NVR telepítése és konfigurálása", "db", 35000, 120], ["Kamerarendszer alapbeállítása", "rendszer", 60000, 200, "tol"], ["Kamera képének és látószögének beállítása", "db", 5000, 18],
+      ["Távoli elérés beállítása", "rendszer", 25000, 90], ["Kamera- és hálózati hibakeresés", "óra", 25000, 95], ["Rendszer dokumentálása", "óra", 20000, 85]
+    ] },
+    { "name": "6. Microsoft 365, felhő, automatizálás", "items": [
+      ["Microsoft 365 tenant alapkonfiguráció", "projekt", 80000, 275], ["Felhasználói fiókok és jogosultságok beállítása", "felhasználó", 8000, 30], ["Outlook konfigurálás", "felhasználó", 10000, 35],
+      ["OneDrive beállítás", "felhasználó", 10000, 35], ["SharePoint alapstruktúra kialakítása", "projekt", 100000, 350, "tol"], ["Teams struktúra és csatornák kialakítása", "projekt", 60000, 200, "tol"],
+      ["Microsoft 365 migráció", "felhasználó", 20000, 70, "tol"], ["Automatizált üzleti folyamat fejlesztése", "óra", 25000, 85], ["n8n automatizáció kialakítása", "óra", 25000, 85],
+      ["Google Workspace integráció", "óra", 25000, 85], ["Dokumentumgenerálás automatizálása", "projekt", 120000, 400, "tol"], ["E-mail-alapú munkafolyamat kialakítása", "projekt", 100000, 350, "tol"]
+    ] },
+    { "name": "7. Üzemeltetés és támogatás", "items": [
+      ["Távoli IT-támogatás", "óra", 18000, 75], ["Helyszíni IT-támogatás", "óra", 20000, 85], ["Hálózati rendszer felügyelete", "óra", 25000, 95],
+      ["Szerverfelügyelet", "óra", 25000, 95], ["Alkalmazásfelügyelet", "óra", 25000, 95], ["Biztonsági és működési ellenőrzés", "alkalom", 40000, 140, "tol"],
+      ["Havi rendszerkarbantartás", "hónap", 60000, 200, "tol"], ["Havi rendelkezésre állási csomag", "hónap", null, null]
+    ] }
+  ]
+}
