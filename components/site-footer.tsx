@@ -20,7 +20,7 @@ export function SiteFooter() {
       </div>
       <div className="wrap footer-legal">
         <p>© 2026 {company.brand} · Minden jog fenntartva.</p>
-        <p><Link href="/impresszum">Impresszum</Link><Link href="/impresszum#adatkezeles">Adatkezelés</Link><ConsentSettings /></p>
+        <p><Link href="/impresszum">Impresszum</Link><Link href="/impresszum#adatkezeles">Adatkezelés</Link><Link href="/impresszum#sutik">Sütikezelés</Link><ConsentSettings /></p>
       </div>
     </footer>
   )
