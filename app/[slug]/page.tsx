@@ -8,6 +8,7 @@ import { NetworkCompare } from '@/components/network-compare'
 import { NetworkTiers } from '@/components/network-tiers'
 import { RackCompare } from '@/components/rack-compare'
 import { WorkSwitcher } from '@/components/work-switcher'
+import { FounderStory } from '@/components/founder-story'
 import { getService, services, type Proof } from '@/lib/services'
 import { breadcrumbJsonLd, JsonLd, pageMetadata, serviceJsonLd } from '@/lib/seo'
 
@@ -87,6 +88,7 @@ export default async function ServicePage({ params }: Props) {
         </div>
       </section>
 
+      {service.slug === 'rolunk' ? <FounderStory /> : <>
       <section className="section section-tight" aria-label="Mit tartalmaz">
         <ul className="features wrap">
           {service.features.map((f) => (
@@ -118,6 +120,7 @@ export default async function ServicePage({ params }: Props) {
       </nav>
 
       <ContactBand />
+      </>}
     </main>
   )
 }
