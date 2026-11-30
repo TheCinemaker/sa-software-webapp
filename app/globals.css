@@ -1822,3 +1822,30 @@ em {
 
 /* telefonszám nélkül az ajánlatkérés gomb zárja a fejlécet */
 .header-quote { margin-left: auto; }
+
+
+/* Személyes bemutatkozás */
+.founder-intro { padding-block: clamp(4rem, 9vw, 8rem); border-bottom: 1px solid var(--line); }
+.founder-intro-grid, .founder-ai-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(2rem, 7vw, 7rem); align-items: start; }
+.founder-intro h2, .founder-ai h2 { margin-top: 1rem; max-width: 12ch; font-size: clamp(2.4rem, 5vw, 4.8rem); }
+.founder-intro-copy { display: grid; gap: 1.2rem; max-width: 48rem; color: var(--soft); font-size: clamp(1rem, 1.25vw, 1.15rem); }
+.founder-timeline { background: var(--bg-2); border-bottom: 1px solid var(--line); }
+.founder-timeline-wrap { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(2rem, 7vw, 7rem); }
+.founder-section-head { position: sticky; top: 7rem; align-self: start; }
+.founder-section-head h2 { margin-top: 1.2rem; max-width: 12ch; font-size: clamp(2rem, 4vw, 3.8rem); }
+.founder-list { border-top: 1px solid var(--line-strong); }
+.founder-list li { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); gap: 1.2rem; padding: 2.2rem 0; border-bottom: 1px solid var(--line); }
+.founder-index { font-family: var(--mono); color: var(--accent); font-size: .85rem; padding-top: .2rem; }
+.founder-list h3 { margin: .65rem 0 .8rem; font-size: clamp(1.35rem, 2vw, 1.8rem); }
+.founder-list li > div > p:last-child { max-width: 48rem; color: var(--soft); line-height: 1.8; }
+.founder-ai { border-bottom: 1px solid var(--line); }
+.founder-ai-grid { align-items: center; }
+.founder-close { padding-block: clamp(4rem, 9vw, 8rem); background: radial-gradient(60% 90% at 85% 50%, rgba(41,151,255,.12), transparent 70%), var(--bg-2); }
+.founder-close-inner { display: grid; justify-items: start; gap: 1.3rem; }
+.founder-close h2 { font-size: clamp(3rem, 8vw, 7rem); }
+.founder-close-inner > p:not(.eyebrow) { max-width: 38rem; color: var(--soft); font-size: 1.1rem; }
+@media (max-width: 800px) {
+  .founder-intro-grid, .founder-ai-grid, .founder-timeline-wrap { grid-template-columns: 1fr; }
+  .founder-section-head { position: static; }
+  .founder-list li { grid-template-columns: 2.2rem minmax(0, 1fr); gap: .8rem; }
+}
