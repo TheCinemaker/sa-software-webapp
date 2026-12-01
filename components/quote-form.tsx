@@ -1,10 +1,11 @@
 'use client'
 
 import Link from 'next/link'
-import { useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import { company } from '@/lib/company'
 import { SERVICE_OPTIONS } from '@/lib/crm/types'
 import { CONSENT_KEY, VISITOR_KEY } from '@/lib/privacy'
+import { huf, RENTAL } from '@/lib/rental'
 
 function visitorId() {
   try {
@@ -18,6 +19,12 @@ function visitorId() {
 export function QuoteForm() {
   const [state, setState] = useState<'idle' | 'sending' | 'sent'>('idle')
   const [error, setError] = useState<{ text: string; mail: string } | null>(null)
+  const [rental, setRental] = useState(false)
+
+  // a bérlés oldaláról érkezve a téma már ki van választva
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get('tema') === 'berles') setRental(true)
+  }, [])
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -60,9 +67,21 @@ export function QuoteForm() {
       <fieldset>
         <legend>Miben segíthetünk?</legend>
         <div className="chips">
-          {SERVICE_OPTIONS.map((o) => <label key={o}><input type="checkbox" name="services" value={o} /><span>{o}</span></label>)}
+          {SERVICE_OPTIONS.map((o) => (
+            <label key={o}>
+              <input type="checkbox" name="services" value={o} {...(o === RENTAL.service ? { checked: rental, onChange: (e) => setRental(e.target.checked) } : {})} />
+              <span>{o}</span>
+            </label>
+          ))}
         </div>
       </fieldset>
+
+      {rental && (
+        <div className="rental-fields wide">
+          <p>Bérelhető weboldal: {huf(RENTAL.setup)} belépő díj, havi {huf(RENTAL.monthly)}, fejlesztés {huf(RENTAL.hourly)} / megkezdett óra, {RENTAL.minMonths} hónap hűségidő. <Link href="/berelheto-weboldal" target="_blank">Részletek</Link></p>
+          <label className="field">Milyen domain címet szeretnél?<input name="domain" maxLength={120} placeholder="pl. cegnev.hu" /></label>
+        </div>
+      )}
 
       <label className="field wide">Mi a feladat vagy a probléma? *
         <textarea name="message" rows={6} required maxLength={5000} />

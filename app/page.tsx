@@ -4,6 +4,7 @@ import { Faults, Installs } from '@/components/field-work'
 import { Reveal, ScrollHeadline, SystemChapters, type ChapterItem } from '@/components/scroll-effects'
 import { WorkSwitcher } from '@/components/work-switcher'
 import { Products, SideProject } from '@/components/products'
+import { huf, RENTAL } from '@/lib/rental'
 import { NetworkTiers } from '@/components/network-tiers'
 import { RackCompare } from '@/components/rack-compare'
 
@@ -201,6 +202,11 @@ export default function Page() {
                 </Link>
               </div>
             </div>
+            <Link className="price-rental" href="/berelheto-weboldal">
+              <span>Inkább bérelnéd?</span>
+              <p>Weboldal {huf(RENTAL.setup)} belépő díjjal, havi {huf(RENTAL.monthly)}-ért, {RENTAL.minMonths} hónap hűségidővel.</p>
+              <i aria-hidden="true">→</i>
+            </Link>
           </Reveal>
         </div>
       </section>

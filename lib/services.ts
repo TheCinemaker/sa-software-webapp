@@ -1,4 +1,4 @@
-export type Proof = 'rack' | 'tiers' | 'work' | 'network' | 'cameras' | 'faults' | 'hotel' | 'terep' | 'ongoing'
+export type Proof = 'rental' | 'rack' | 'tiers' | 'work' | 'network' | 'cameras' | 'faults' | 'hotel' | 'terep' | 'ongoing'
 
 export type Service = {
   slug: string
@@ -15,6 +15,8 @@ export type Service = {
   proof: Proof[]
   faq: { q: string; a: string }[]
   related: string[]
+  /** ha az ajánlatkérő gomb előre kiválasztott témával nyíljon */
+  quote?: string
 }
 
 export const services: Service[] = [
@@ -65,6 +67,35 @@ export const services: Service[] = [
       { q: 'Működik telefonon?', a: 'Igen, telefonra tervezünk, és ahol van értelme, a kezdőképernyőre telepíthető formában adjuk át.' },
     ],
     related: ['szoftverfejlesztes', 'automatizalas', 'wifi-rendszerek'],
+  },
+  {
+    slug: 'berelheto-weboldal',
+    nav: 'Bérelhető weboldal',
+    title: 'Bérelhető weboldal havidíjjal | SA Software',
+    description: 'Bérelhető, 2–3 aloldalas weboldal domainnel: 44 900 Ft belépő díj, havi 25 000 Ft, havi 1 óra karbantartás, 12 hónap hűségidő.',
+    keywords: ['bérelhető weboldal', 'weboldal bérlés', 'weboldal havidíjjal', 'landing oldal bérlés'],
+    eyebrow: 'Weboldal bérlés',
+    h1: 'Weboldal,',
+    accent: 'havidíjért.',
+    lead: 'Komolyabb landing oldal 2–3 aloldallal, saját domain címen. Belépő díjjal indulsz, utána havidíjat fizetsz, legalább egy évig.',
+    image: { src: '/work/arcticclean-desktop.jpg', alt: 'Az Arctic Clean landing oldala', width: 1440, height: 900, caption: { text: 'Landing oldal, amit mi építettünk: arcticclean.hu', url: 'https://arcticclean.hu' } },
+    features: [
+      { title: 'Domain is jár', text: 'A domaint mi regisztráljuk, a bérlet része, nem fizetsz érte külön.' },
+      { title: '2–3 aloldal', text: 'A lényeg a nyitóoldalon, mellette a fontos aloldalak.' },
+      { title: 'Sima statikus oldal', text: 'Gyors bemutatkozó oldal. Adatbázis, időpontfoglaló és hasonló funkció nincs benne.' },
+      { title: 'Karbantartás', text: 'Havonta 1 óra karbantartás a havidíj része.' },
+    ],
+    proof: ['rental'],
+    faq: [
+      { q: 'Kié a weboldal és a domain?', a: 'Mindkettő a mi tulajdonunk, te a használatukat bérled.' },
+      { q: 'Mennyi időre kell vállalnom?', a: 'Legalább 12 hónapra, ez a hűségidő.' },
+      { q: 'Mi fér bele a havidíjba?', a: 'A weboldal használata, a domain, a tárhely és havi 1 óra karbantartás.' },
+      { q: 'Mennyibe kerül, ha módosítani vagy bővíteni szeretnék?', a: 'A fejlesztés és az átalakítás óradíjas: 17 000 Ft minden megkezdett órára.' },
+      { q: 'Lehet rajta időpontfoglaló vagy webshop?', a: 'A bérelt oldal statikus, ezek nincsenek benne. Egyedi ajánlattal külön megépítjük.' },
+      { q: 'És ha saját tulajdonú oldalt szeretnék?', a: 'Akkor az egyedi tervezésű, egyoldalas landing page 249 900 Ft.' },
+    ],
+    related: ['webalkalmazasok', 'szoftverfejlesztes', 'automatizalas'],
+    quote: '/ajanlatkeres?tema=berles',
   },
   {
     slug: 'halozati-megoldasok',

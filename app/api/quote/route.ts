@@ -2,6 +2,7 @@ import { company } from '@/lib/company'
 import { notifyNewRequest } from '@/lib/crm/notify'
 import { clean, isUuid, sameOrigin, serviceClient } from '@/lib/crm/server'
 import { PRIVACY_VERSION } from '@/lib/privacy'
+import { RENTAL } from '@/lib/rental'
 
 const reply = (status: number, error?: string) => Response.json(error ? { error } : { ok: true }, { status })
 
@@ -40,6 +41,10 @@ export async function POST(request: Request) {
   const marketing = body.marketing === true
   const services = Array.isArray(body.services) ? body.services.slice(0, 12).map((s) => clean(s, 80)).filter((s): s is string => !!s) : []
 
+  // a kért domain a leírás végére kerül, az adminban onnan vehető át
+  const domain = services.includes(RENTAL.service) ? clean(body.domain, 120) : null
+  const description = domain ? `${message}\n\nKért domain: ${domain}` : message
+
   try {
     // Ismert e-mail-címnél a meglévő ügyfélhez kötjük; az ő adatait nem írjuk felül.
     const found = await db.from('contacts').select('id').eq('email', email).limit(1)
@@ -52,7 +57,7 @@ export async function POST(request: Request) {
     }
 
     const saved = await db.from('quote_requests').insert({
-      contact_id: contactId, name, email, phone, ...details, services, message,
+      contact_id: contactId, name, email, phone, ...details, services, message: description,
       deadline: clean(body.deadline, 120), budget: clean(body.budget, 120),
       privacy_accepted_at: new Date().toISOString(), privacy_version: PRIVACY_VERSION, marketing_consent: marketing,
     })

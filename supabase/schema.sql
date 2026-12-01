@@ -88,6 +88,24 @@ create table if not exists public.quotes (
   total numeric not null default 0
 );
 
+-- Bérelhető weboldalak nyilvántartása.
+create table if not exists public.rentals (
+  id uuid primary key default gen_random_uuid(),
+  created_at timestamptz not null default now(),
+  contact_id uuid not null references public.contacts (id) on delete cascade,
+  domain text,
+  status text not null default 'előkészítés',
+  start_date date,
+  end_date date,
+  setup_fee numeric not null default 44900,
+  setup_paid boolean not null default false,
+  monthly_fee numeric not null default 25000,
+  hourly_fee numeric not null default 17000,
+  paid_until date,
+  notes text,
+  work jsonb not null default '[]'
+);
+
 -- Látogatók: csak sütihozzájárulás után jön létre sor. IP-címet nem tárolunk.
 create table if not exists public.visitors (
   id uuid primary key,
@@ -122,7 +140,7 @@ as $$ select exists (select 1 from public.admins where user_id = auth.uid()) $$;
 do $$
 declare t text;
 begin
-  foreach t in array array['admins','contacts','quote_requests','projects','activities','price_items','quotes','visitors','events'] loop
+  foreach t in array array['admins','contacts','quote_requests','projects','activities','price_items','quotes','visitors','events','rentals'] loop
     execute format('alter table public.%I enable row level security', t);
     execute format('drop policy if exists admin_all on public.%I', t);
     execute format('create policy admin_all on public.%I for all to authenticated using (public.is_admin()) with check (public.is_admin())', t);

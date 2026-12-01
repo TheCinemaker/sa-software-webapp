@@ -1,6 +1,8 @@
 'use client'
 
 import { money } from '@/lib/crm/quote'
+import { huf, rentalDue } from '@/lib/rental'
+import { today } from './rentals'
 import type { Currency } from '@/lib/crm/types'
 import { Panel, Table, useAdmin, when } from './ui'
 
@@ -26,6 +28,7 @@ export function Overview() {
     ['Új ajánlatkérés', String(fresh.length), `${db.quote_requests.length} összesen`, '#keresek'],
     ['Nyitott projektek', String(open.length), `${sum(open, 'HUF')} · ${sum(open, 'EUR')}`, '#projektek'],
     ['Megvalósult', String(done.length), `${sum(done, 'HUF')} · ${sum(done, 'EUR')}`, '#projektek'],
+    ['Aktív bérlés', String(db.rentals.filter((r) => r.status === 'aktív').length), `esedékes: ${huf(db.rentals.reduce((s, r) => s + rentalDue(r, today()).amount, 0))}`, '#berlesek'],
     ['Látogató (7 nap)', String(week), `${month} az elmúlt 30 napban`, '#latogatok'],
   ]
 

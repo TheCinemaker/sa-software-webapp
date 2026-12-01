@@ -2,6 +2,7 @@ import { company } from '@/lib/company'
 import { calculate, money, RATES, SURCHARGES } from '@/lib/crm/quote'
 import { day } from '@/lib/crm/format'
 import type { Currency, QuoteData, QuoteLine } from '@/lib/crm/types'
+import { RENTAL } from '@/lib/rental'
 import './quote-sheet.css'
 
 const num = (value: number) => value.toLocaleString('hu-HU')
@@ -20,6 +21,8 @@ export function QuoteSheet({ number, date, validUntil, title, currency, data }: 
   const client = data.client
   const surcharge = SURCHARGES.find((s) => s.id === data.surcharge)
   let index = 0
+  // bérlésnél a díjazás feltételei a megjegyzésben állnak, az óradíjas szabály ott nem érvényes
+  const rental = data.lines.some((l) => l.name.startsWith(`${RENTAL.service}:`))
 
   const travel = [
     result.travelKm > 0 && { name: 'Kiszállási díj (oda-vissza)', qty: `${num(data.km)} km`, price: RATES[currency].km, amount: result.travelKm },
@@ -128,7 +131,7 @@ export function QuoteSheet({ number, date, validUntil, title, currency, data }: 
               <h2>Feltételek</h2>
               <ul>
                 <li>Az anyag-, eszköz- és licencköltségek csak a külön feltüntetett tételeket tartalmazzák.</li>
-                <li>Óradíjas munka elszámolása megkezdett 30 perces egységekben, legalább 1 óra.</li>
+                {!rental && <li>Óradíjas munka elszámolása megkezdett 30 perces egységekben, legalább 1 óra.</li>}
                 <li>A méteráras és darabáras tételek a ténylegesen elvégzett és elfogadott mennyiség szerint számolandók el.</li>
                 <li>A módosuló műszaki tartalom és az utólag kért változtatások új kalkulációt igényelnek.</li>
                 <li>Az ajánlat az érvényességi időn belül aláírással vagy írásos visszaigazolással fogadható el.</li>

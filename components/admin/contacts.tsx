@@ -4,6 +4,7 @@ import { useState, type FormEvent } from 'react'
 import { money } from '@/lib/crm/quote'
 import { ACTIVITY_KINDS, CONTACT_STATUSES, type Activity, type Contact } from '@/lib/crm/types'
 import { Projects } from './projects'
+import { Rentals } from './rentals'
 import { Requests } from './requests'
 import { Field, forgetUnsaved, localInput, Panel, Select, Table, useAdmin, useUnsaved, when } from './ui'
 import { VisitorTimeline } from './visitors'
@@ -136,7 +137,7 @@ export function ContactDetail({ id }: { id: string }) {
     const ids = new Set(visitors.map((v) => v.id))
     const data = {
       ügyfél: contact, ajánlatkérések: db.quote_requests.filter((r) => r.contact_id === id), projektek: db.projects.filter((p) => p.contact_id === id),
-      előzmények: db.activities.filter((a) => a.contact_id === id), árajánlatok: quotes, látogatások: visitors, események: db.events.filter((e) => ids.has(e.visitor_id)),
+      előzmények: db.activities.filter((a) => a.contact_id === id), bérlések: db.rentals.filter((r) => r.contact_id === id), árajánlatok: quotes, látogatások: visitors, események: db.events.filter((e) => ids.has(e.visitor_id)),
     }
     const link = document.createElement('a')
     link.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }))
@@ -152,7 +153,7 @@ export function ContactDetail({ id }: { id: string }) {
           <button type="button" className="a-primary" onClick={() => go(`#ajanlat/uj/${id}`)}>Új árajánlat</button>
           <button type="button" onClick={exportData}>Adatok exportja</button>
           <button type="button" className="a-danger" onClick={async () => {
-            if (window.confirm(`${contact.name} MINDEN adata törlődik (kérések, projektek, ajánlatok, látogatások). Folytatod?`)) {
+            if (window.confirm(`${contact.name} MINDEN adata törlődik (kérések, projektek, bérlések, ajánlatok, látogatások). Folytatod?`)) {
               forgetUnsaved()
               if (await run(() => store.remove('contacts', id))) go('#ugyfelek')
             }
@@ -170,6 +171,8 @@ export function ContactDetail({ id }: { id: string }) {
       <Activities contactId={id} />
 
       <Projects contactId={id} />
+
+      <Rentals contactId={id} />
 
       <Panel title="Árajánlatok">
         <Table empty="Még nincs árajánlat." head={['Szám', 'Tárgy', 'Összeg', 'Állapot']}

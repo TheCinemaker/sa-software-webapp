@@ -8,13 +8,15 @@ import { ContactDetail, Contacts } from './contacts'
 import { Overview } from './overview'
 import { Prices } from './prices'
 import { Projects } from './projects'
+import { Rentals, today } from './rentals'
+import { rentalDue } from '@/lib/rental'
 import { QuoteEditor, Quotes } from './quotes'
 import { Requests } from './requests'
 import { AdminContext, confirmDiscard, forgetUnsaved, hasUnsaved } from './ui'
 import { Visitors } from './visitors'
 
 const TABS = [
-  ['#attekintes', 'Áttekintés'], ['#keresek', 'Ajánlatkérések'], ['#ugyfelek', 'Ügyfelek'], ['#projektek', 'Projektek'],
+  ['#attekintes', 'Áttekintés'], ['#keresek', 'Ajánlatkérések'], ['#ugyfelek', 'Ügyfelek'], ['#projektek', 'Projektek'], ['#berlesek', 'Bérlések'],
   ['#ajanlatok', 'Árajánlatok'], ['#arlista', 'Árlista'], ['#latogatok', 'Látogatók'],
 ]
 
@@ -115,12 +117,14 @@ export function AdminApp() {
     view === 'ugyfelek' ? <Contacts /> :
     view === 'ugyfel' ? <ContactDetail key={a} id={a} /> :
     view === 'projektek' ? <Projects /> :
+    view === 'berlesek' ? <Rentals /> :
     view === 'ajanlatok' ? <Quotes /> :
     view === 'ajanlat' ? <QuoteEditor key={hash} id={a === 'uj' ? undefined : a} contactId={a === 'uj' ? b : undefined} /> :
     view === 'arlista' ? <Prices /> :
     view === 'latogatok' ? <Visitors /> : <Overview />
 
   const fresh = db.quote_requests.filter((r) => r.status === 'új').length
+  const late = db.rentals.filter((r) => rentalDue(r, today()).amount > 0).length
 
   return (
     <AdminContext.Provider value={{ db, store, run, go }}>
@@ -129,7 +133,7 @@ export function AdminApp() {
           <p className="a-logo">SA <span>CRM</span></p>
           <nav aria-label="Admin menü">
             {TABS.map(([h, label]) => (
-              <a key={h} href={h} aria-current={active === h ? 'page' : undefined}>{label}{h === '#keresek' && fresh > 0 && <b>{fresh}</b>}</a>
+              <a key={h} href={h} aria-current={active === h ? 'page' : undefined}>{label}{h === '#keresek' && fresh > 0 && <b>{fresh}</b>}{h === '#berlesek' && late > 0 && <b>{late}</b>}</a>
             ))}
           </nav>
           <div className="a-side">

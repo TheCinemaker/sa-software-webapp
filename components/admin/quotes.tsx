@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { calculate, changeCurrency, DEFAULT_TAX_NOTE, money, nextQuoteNumber, priceOf, RATES, SURCHARGES } from '@/lib/crm/quote'
+import { huf, RENTAL } from '@/lib/rental'
 import { QUOTE_STATUSES, type Currency, type Quote, type QuoteData, type QuoteLine } from '@/lib/crm/types'
 import { QuoteSend } from './quote-send'
 import { QuoteSheet } from './quote-sheet'
@@ -63,6 +64,19 @@ export function QuoteEditor({ id, contactId }: { id?: string; contactId?: string
     const [line] = lines.splice(index, 1)
     lines.splice(index + step, 0, line)
     change({ lines })
+  }
+
+  // a bérlés két díja tételként, a feltételek a megjegyzésbe
+  const addRental = () => {
+    const terms = `A havidíj havi 1 óra karbantartást tartalmaz. Fejlesztés és átalakítás: ${huf(RENTAL.hourly)} minden megkezdett órára. Hűségidő: legalább ${RENTAL.minMonths} hónap. A weboldal és a domain az ajánlatadó tulajdona, a megrendelő a használatukat bérli.`
+    const line = (name: string, unit: string, price: number) => ({ key: crypto.randomUUID(), kind: 'other' as const, name, unit, qty: 1, price })
+    change({
+      lines: [...data.lines,
+        line(`${RENTAL.service}: belépő díj (domain regisztrációval)`, 'egyszer', RENTAL.setup),
+        line(`${RENTAL.service}: havidíj (első hónap)`, 'hónap', RENTAL.monthly)],
+      notes: data.notes.includes(terms) ? data.notes : [data.notes, terms].filter(Boolean).join('\n'),
+    })
+    if (!head.title) changeHead({ title: RENTAL.service })
   }
 
   const switchCurrency = (next: Currency) => {
@@ -196,6 +210,7 @@ export function QuoteEditor({ id, contactId }: { id?: string; contactId?: string
             <button type="button" onClick={() => addLine({ kind: 'labor', name: '', unit: 'óra', qty: 1, price: 0 })}>+ Egyedi munkadíj</button>
             <button type="button" onClick={() => addLine({ kind: 'material', name: '', unit: 'db', qty: 1, price: 0 })}>+ Anyag, eszköz</button>
             <button type="button" onClick={() => addLine({ kind: 'other', name: 'Parkolás, útdíj', unit: 'tétel', qty: 1, price: 0 })}>+ Egyéb költség</button>
+            {currency === 'HUF' && <button type="button" onClick={addRental}>+ Weboldalbérlés</button>}
           </div>
           {data.lines.length > 0 && (
             <div className="a-scroll">

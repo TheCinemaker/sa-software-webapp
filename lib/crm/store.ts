@@ -16,8 +16,10 @@ export type Store = {
 const ORDER: Record<Name, [string, boolean]> = {
   contacts: ['created_at', false], quote_requests: ['created_at', false], projects: ['created_at', false],
   activities: ['created_at', false], price_items: ['sort', true], quotes: ['created_at', false],
-  visitors: ['last_seen', false], events: ['created_at', false],
+  visitors: ['last_seen', false], events: ['created_at', false], rentals: ['created_at', false],
 }
+// később hozzáadott táblák: amíg nincsenek létrehozva, az admin többi része működik tovább
+const OPTIONAL: Name[] = ['rentals']
 const NAMES = Object.keys(ORDER) as Name[]
 
 function supabaseStore(client: SupabaseClient): Store {
@@ -28,15 +30,21 @@ function supabaseStore(client: SupabaseClient): Store {
   return {
     client,
     async load() {
+      const missing: Name[] = []
       const results = await Promise.all(
         NAMES.map(async (name) => {
           const [column, ascending] = ORDER[name]
           // az eseménynapló nagy lehet, abból csak a legfrissebbek kellenek
           const limit = name === 'events' ? 3000 : 1000
-          return [name, check(await client.from(name).select('*').order(column, { ascending }).limit(limit)) ?? []] as const
+          const result = await client.from(name).select('*').order(column, { ascending }).limit(limit)
+          if (OPTIONAL.includes(name) && ['PGRST205', '42P01'].includes(result.error?.code ?? '')) {
+            missing.push(name)
+            return [name, []] as const
+          }
+          return [name, check(result) ?? []] as const
         }),
       )
-      return Object.fromEntries(results) as unknown as Database
+      return { ...Object.fromEntries(results), missing } as unknown as Database
     },
     async insert(table, row) {
       return check(await client.from(table).insert(row as never).select().single()) as never

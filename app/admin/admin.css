@@ -27,6 +27,16 @@
 .a-panel h2 { font-size: 1.2rem; }
 .a-empty { padding: .5rem 0; color: var(--muted); }
 .a-meta { font-family: var(--mono); font-size: .7rem; color: var(--muted); overflow-wrap: anywhere; }
+.a-rental { padding: .1rem .5rem; background: var(--cyan); color: #000; font-size: .68rem; letter-spacing: .08em; }
+.a-work { display: flex; flex-direction: column; gap: .6rem; padding-top: .6rem; border-top: 1px solid var(--line); }
+.a-work .a-contactline { align-items: center; }
+.a-work .a-contactline input { width: auto; }
+.a-work form.a-inline { display: flex; flex-wrap: wrap; gap: .5rem; }
+.a-work form.a-inline input, .a-work form.a-inline select { width: auto; }
+.a-work form.a-inline input[name="minutes"] { width: 6rem; }
+.a-work form.a-inline input[name="text"] { flex: 1 1 14rem; }
+.a-work li { display: grid; grid-template-columns: 6.5rem 7.5rem 5rem minmax(0, 1fr) auto; gap: .75rem; align-items: center; padding: .35rem 0; border-top: 1px solid var(--line); font-size: .85rem; }
+@media (max-width: 700px) { .a-work li { grid-template-columns: 1fr 1fr; } }
 .a-late { color: var(--bad); font-weight: 700; }
 .a-banner { position: sticky; top: .5rem; z-index: 30; background: var(--bg); padding: .6rem .9rem; border: 1px dashed var(--cyan); color: var(--cyan); font-size: .8rem; }
 .a-error { border-color: var(--bad); color: var(--bad); }

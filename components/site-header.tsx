@@ -10,7 +10,7 @@ const primary = ['szoftverfejlesztes', 'webalkalmazasok', 'halozati-megoldasok',
 
 const link = (slug: string) => ({ href: `/${slug}`, label: services.find((s) => s.slug === slug)!.nav })
 const menu = [
-  { title: 'Szoftver', links: ['szoftverfejlesztes', 'webalkalmazasok', 'automatizalas'].map(link) },
+  { title: 'Szoftver', links: ['szoftverfejlesztes', 'webalkalmazasok', 'berelheto-weboldal', 'automatizalas'].map(link) },
   { title: 'Infrastruktúra', links: ['halozati-megoldasok', 'wifi-rendszerek', 'kamerarendszerek'].map(link) },
   { title: 'SA Software', links: [{ href: '/', label: 'Főoldal' }, link('rolunk')] },
 ]

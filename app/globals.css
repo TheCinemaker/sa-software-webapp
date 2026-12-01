@@ -1495,7 +1495,7 @@ em {
 }
 
 .quote-intro .eyebrow { color: var(--accent); }
-.quote-intro h1 { font-size: clamp(2.4rem, 4.6vw, 4.2rem); }
+.quote-intro h1 { font-size: clamp(2.4rem, 4.6vw, 4.2rem); font-weight: 750; }
 .quote-intro > p:not(.eyebrow) { color: var(--soft); }
 
 .quote-direct {
@@ -1522,6 +1522,8 @@ em {
 
 .quote-direct a:hover { color: var(--accent); }
 
+.rental-fields a { color: var(--accent); text-decoration: underline; }
+.rental-fields { display: grid; gap: 0.6rem; padding: 1rem 1.2rem; border: 1px solid var(--accent); font-size: 0.92rem; color: var(--soft); }
 .form {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1765,6 +1767,32 @@ em {
 .price-side a { display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding: 1rem 1.4rem; background: var(--text); color: #000; font-weight: 700; transition: background-color 0.2s ease; }
 .price-side a i { font-style: normal; }
 .price-side a:hover { background: var(--accent); }
+.price-rental { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 1.25rem; align-items: center; margin-top: 0.75rem; padding: 0.85rem 2rem; border: 1px solid var(--line); background: var(--panel); transition: border-color 0.2s ease; }
+.price-rental:hover { border-color: var(--accent); }
+.price-rental span { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+.price-rental p { font-size: 0.95rem; }
+.price-rental i { font-style: normal; color: var(--accent); }
+
+/* bérelhető weboldal árai */
+.rental { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.4fr); gap: 1.25rem; }
+.rental > div { display: flex; flex-direction: column; gap: 0.6rem; padding: 2rem; background: var(--panel); border: 1px solid var(--line); }
+.rental > div > p { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+.rental-price { justify-content: center; }
+.rental-price strong { font-family: var(--display); font-size: clamp(2.2rem, 3.8vw, 3.4rem); line-height: 1.05; letter-spacing: -0.04em; white-space: nowrap; }
+.rental-price span { color: var(--soft); }
+.rental > .rental-price.is-main { border-top: 2px solid var(--accent); background: linear-gradient(160deg, rgba(41, 151, 255, 0.16), var(--panel) 70%); }
+.rental-includes li { padding: 0.55rem 0; border-bottom: 1px solid var(--line); font-size: 0.95rem; }
+.rental-includes a { display: flex; justify-content: space-between; gap: 1rem; margin-top: 0.6rem; padding: 1rem 1.4rem; background: var(--text); color: #000; font-weight: 700; transition: background-color 0.2s ease; }
+.rental-includes a:hover { background: var(--accent); }
+.rental-includes a i { font-style: normal; }
+.rental-note { max-width: 60rem; margin-top: 1.5rem; color: var(--soft); }
+.rental-note strong { color: var(--text); }
+@media (max-width: 900px) { .rental { grid-template-columns: minmax(0, 1fr); } .rental > div { padding: 1.4rem; } }
+@media (max-width: 760px) {
+  .price-rental { grid-template-columns: minmax(0, 1fr) auto; gap: 0.35rem 1rem; padding-inline: 1.4rem; }
+  .price-rental span, .price-rental p { grid-column: 1 / -1; }
+  .price-rental i { grid-column: 2; grid-row: 1; }
+}
 
 @media (min-width: 961px) {
   #arak { display: flex; flex-direction: column; justify-content: center; min-height: 100svh; padding-block: min(6rem, 10.5svh) min(2.5rem, 4svh); scroll-margin-top: 0; }

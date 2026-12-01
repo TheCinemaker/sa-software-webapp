@@ -8,6 +8,7 @@ import { Faults, Installs } from '@/components/field-work'
 import { NetworkCompare } from '@/components/network-compare'
 import { NetworkTiers } from '@/components/network-tiers'
 import { RackCompare } from '@/components/rack-compare'
+import { RentalPricing } from '@/components/rental-pricing'
 import { WorkSwitcher } from '@/components/work-switcher'
 import { FounderStory } from '@/components/founder-story'
 import { getService, services, type Proof } from '@/lib/services'
@@ -29,6 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 function ProofBlock({ kind }: { kind: Proof }) {
   const blocks: Record<Proof, [string, React.ReactNode]> = {
+    rental: ['Mennyibe kerül?', <RentalPricing key="b" />],
     work: ['Élesben futó munkáink', <WorkSwitcher key="w" />],
     tiers: ['A családi háztól a luxushotelig', <NetworkTiers key="r" />],
     rack: ['Rackrendezés: előtte és utána', <RackCompare key="x" />],
@@ -90,7 +92,7 @@ export default async function ServicePage({ params }: Props) {
             </h1>
             <p>{service.lead}</p>
             <div className="actions">
-              <SplitButton href="/ajanlatkeres">Ajánlatkérés</SplitButton>
+              <SplitButton href={service.quote ?? '/ajanlatkeres'}>Ajánlatkérés</SplitButton>
             </div>
           </div>
           <figure className={tall ? 'page-hero-shot is-tall' : 'page-hero-shot'}>

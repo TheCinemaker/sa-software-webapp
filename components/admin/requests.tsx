@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, type FormEvent } from 'react'
+import { RENTAL } from '@/lib/rental'
 import { REQUEST_STATUSES, SERVICE_OPTIONS, type Contact, type QuoteRequest } from '@/lib/crm/types'
 import { Field, Panel, Select, useAdmin, useUnsaved, when } from './ui'
 
@@ -77,6 +78,7 @@ export function Requests({ contactId }: { contactId?: string }) {
         <article key={r.id} className="a-request">
           <header>
             <strong>{r.name}{r.company ? ` · ${r.company}` : ''}</strong>
+            {r.services.includes(RENTAL.service) && <b className="a-rental">BÉRLÉS</b>}
             <span>{when(r.created_at)}</span>
             <Select label="Állapot" value={r.status} options={REQUEST_STATUSES} onChange={(status) => run(() => store.update('quote_requests', r.id, { status }))} />
           </header>
@@ -101,6 +103,15 @@ export function Requests({ contactId }: { contactId?: string }) {
             {editing !== r.id && <button type="button" disabled={list.some((x) => x.id === editing)} onClick={() => setEditing(r.id)}>Szerkesztés</button>}
             {!contactId && <button type="button" onClick={() => go(`#ugyfel/${r.contact_id}`)}>Ügyfél adatlapja</button>}
             <button type="button" onClick={() => go(`#ajanlat/uj/${r.contact_id}`)}>Árajánlat készítése</button>
+            {r.services.includes(RENTAL.service) && !db.missing?.includes('rentals') && !db.rentals.some((x) => x.contact_id === r.contact_id) && (
+              <button type="button" onClick={async () => {
+                const domain = r.message.match(/Kért domain: (.+)$/m)?.[1] ?? null
+                const ok = await run(() => store.insert('rentals', {
+                  contact_id: r.contact_id, domain, status: 'előkészítés', setup_fee: RENTAL.setup, monthly_fee: RENTAL.monthly, hourly_fee: RENTAL.hourly, work: [],
+                }))
+                if (ok) go(`#ugyfel/${r.contact_id}`)
+              }}>Bérlés indítása</button>
+            )}
             <button type="button" onClick={async () => {
               const ok = await run(() => store.insert('projects', { contact_id: r.contact_id, title: r.services.join(', ') || 'Új projekt', status: 'érdeklődés', currency: 'HUF', notes: r.message }))
               if (ok) go(`#ugyfel/${r.contact_id}`)
