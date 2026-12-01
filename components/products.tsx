@@ -1,11 +1,18 @@
 import Link from 'next/link'
 
-// Saját szoftverek, még nem végleges állapotban. A státuszt és a demó címét itt módosítsd.
+// Saját szoftverek. A státuszt és a demó címét itt módosítsd.
 const products: { name: string; audience: string; status: string; demo?: string; text: string; features: string[] }[] = [
+  {
+    name: 'VoltDesk',
+    audience: 'Szerelőcégeknek',
+    status: 'Kész',
+    text: 'Munkakezelő napelemes és villanyszerelő vállalkozásoknak: projektek, napi munkalap és helyszíni dokumentáció telefonon.',
+    features: ['Fotós dokumentáció és hibajelentés', 'Ügyfélaláírás QR-kóddal', 'Pénzügyi modul az adminnak'],
+  },
   {
     name: 'QR Pincér',
     audience: 'Éttermeknek',
-    status: 'Fejlesztés alatt',
+    status: 'Készül',
     text: 'A vendég az asztalnál beolvassa a kódot, nézi az étlapot és rendel. A pincér látja, melyik asztal mit kér.',
     features: ['Asztalonkénti QR-kód', 'Pincérhívás és fizetési kérés', 'Étlapszerkesztő, elfogyott tételek jelölése'],
   },
@@ -58,5 +65,17 @@ export function Products() {
         </article>
       ))}
     </div>
+  )
+}
+
+/** Szabadidős ötlet: nem termék, ezért külön, egy sorban. */
+export function SideProject() {
+  return (
+    <a className="side-project" href="https://emomap.pages.dev/" target="_blank" rel="noreferrer">
+      <span>Szabadidős ötlet</span>
+      <strong>Pulse</strong>
+      <p>A világ hangulata élőben, térképen. Egyszer még ebből lehet a következő nagy app.</p>
+      <i aria-hidden="true">↗</i>
+    </a>
   )
 }

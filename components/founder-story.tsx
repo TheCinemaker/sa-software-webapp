@@ -44,19 +44,53 @@ const milestones = [
   },
 ]
 
-const places = [
-  { city: 'Berlin', site: 'InterContinental Hotel', work: 'Beltéri (az alagsorban is) és kültéri kamerarendszer kiépítése' },
-  { city: 'Frankfurt', site: 'Kempinski Hotel', work: 'A meglévő informatikai rendszer átállítása új rendszerre' },
-  { city: 'Frankfurt', site: 'InterContinental Hotel', work: 'Biztonsági kamerarendszer kiépítése' },
-  { city: 'Bécs, Németország', site: 'Hilton szállodák', work: 'Hálózati infrastruktúra kiépítése és fejlesztése több helyszínen' },
-  { city: 'Németország', site: 'Holiday Inn szállodák', work: 'Informatikai és hálózati projektek több hotelben' },
-  { city: 'Budapest', site: 'InterContinental Hotel', work: 'Működő rack rendezése, a szolgáltatás leállítása nélkül' },
-  { city: 'Budapest', site: 'Kimpton BEM Hotel', work: 'Közreműködés a szálloda komplex informatikai rendszerének kialakításában' },
-  { city: 'Bécs', site: 'Kramplaza', work: 'Kamerarendszer fejlesztése' },
+// országonként csoportosítva
+const places: { country: string; hotels: { site: string; city: string; work: string; scope?: string[] }[] }[] = [
+  {
+    country: 'Olaszország',
+    hotels: [
+      {
+        site: 'Szálloda',
+        city: 'Garda-tó',
+        work: 'Komplett rendszer, a tervezéstől az átadásig',
+        scope: ['Hálózatterv draw.io-ban', 'Anyagfelmérés', 'CAT7 az IPTV-nek és az AP-knek', '6 patch panel, teljes bemérés', 'TV-k és kamerák', '100 V-os hangrendszer'],
+      },
+    ],
+  },
+  {
+    country: 'Németország',
+    hotels: [
+      { site: 'InterContinental', city: 'Berlin', work: 'Beltéri és kültéri kamerarendszer, az alagsorban is' },
+      { site: 'InterContinental', city: 'Frankfurt', work: 'Biztonsági kamerarendszer kiépítése' },
+      { site: 'Kempinski', city: 'Frankfurt', work: 'Informatikai rendszer átállítása új rendszerre' },
+      { site: 'Hilton', city: 'Több helyszín', work: 'Hálózati infrastruktúra kiépítése és fejlesztése' },
+      { site: 'Holiday Inn', city: 'Több helyszín', work: 'Informatikai és hálózati projektek' },
+    ],
+  },
+  {
+    country: 'Ausztria',
+    hotels: [
+      { site: 'Crowne Plaza', city: 'Bécs', work: 'Kamerarendszer fejlesztése' },
+      { site: 'Hilton', city: 'Bécs', work: 'Hálózati infrastruktúra kiépítése és fejlesztése' },
+    ],
+  },
+  {
+    country: 'Magyarország',
+    hotels: [
+      { site: 'InterContinental', city: 'Budapest', work: 'Működő rack rendezése leállás nélkül' },
+      { site: 'Kimpton BEM', city: 'Budapest', work: 'Közreműködés a komplex IT-rendszer kialakításában' },
+    ],
+  },
+  {
+    country: 'Románia',
+    hotels: [
+      { site: 'InterContinental', city: 'Bukarest', work: 'Hálózati, Wi-Fi és informatikai rendszer munkái' },
+    ],
+  },
 ]
 
 const own = [
-  { name: 'visitKőszeg', url: 'https://visitkoszeg.hu', image: '/work/visitkoszeg-desktop.jpg', text: 'Turisztikai app programokkal, látnivalókkal és térképekkel.' },
+  { name: 'visitKőszeg', url: 'https://visitkoszeg.hu', image: '/work/visitkoszeg-desktop.jpg', text: 'Szívügyem: kis turistaappnak indult, ma már a városi szórólapokon is ott a helye.' },
   { name: 'kiemet.hu', url: 'https://kiemet.hu', image: '/work/kiemet-desktop.jpg', text: 'Saját időjárás-alkalmazás, több mint 250 000 megnyitással (2026. november).' },
   { name: 'Arctic Clean', url: 'https://arcticclean.hu', image: '/work/arcticclean-desktop.jpg', text: 'Klímatisztító vállalkozás bemutatkozó oldala, helyi keresésre hangolva.' },
 ]
@@ -84,7 +118,7 @@ export function FounderStory() {
         <div className="wrap">
           <div className="section-head">
             <p className="eyebrow">AZ ÚT</p>
-            <h2 id="path-title">A BASIC-től a webalkalmazásig.</h2>
+            <ScrollHeadline id="path-title">A BASIC-től a webalkalmazásig.</ScrollHeadline>
           </div>
           <ol className="about-steps">
             {milestones.map((m, i) => (
@@ -105,19 +139,27 @@ export function FounderStory() {
         <div className="wrap">
           <div className="section-head">
             <p className="eyebrow">TEREPEN</p>
-            <h2 id="sites-title">Helyszínek, ahol dolgoztam.</h2>
+            <ScrollHeadline id="sites-title">Helyszínek, ahol dolgoztam.</ScrollHeadline>
             <p>Ezek egy részén korábbi munkáltatóm projektcsapatának tagjaként vettem részt. A lista a saját szakmai közreműködésemet mutatja.</p>
           </div>
           <div className="about-sites-grid">
-            <ul className="about-places">
-              {places.map((p) => (
-                <li key={`${p.city}-${p.site}`}>
-                  <span className="about-city">{p.city}</span>
-                  <strong>{p.site}</strong>
-                  <span>{p.work}</span>
-                </li>
+            <div className="about-places">
+              {places.map((group) => (
+                <div key={group.country} className="about-country">
+                  <h3>{group.country}</h3>
+                  <ul>
+                    {group.hotels.map((h) => (
+                      <li key={`${h.site}-${h.city}`}>
+                        <strong>{h.site}</strong>
+                        <span className="about-city">{h.city}</span>
+                        <span className="about-work">{h.work}</span>
+                        {h.scope && <span className="about-scope">{h.scope.map((item) => <span key={item}>{item}</span>)}</span>}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               ))}
-            </ul>
+            </div>
             <div className="about-photos">
               <figure>
                 <Image src="/terep/kamera-kiepites.jpg" alt="Mennyezeti tartóra szerelt dómkamera egy szálloda alagsorában" width={1545} height={869} sizes="(max-width: 960px) 100vw, 32vw" />
@@ -136,7 +178,7 @@ export function FounderStory() {
         <div className="wrap">
           <div className="section-head">
             <p className="eyebrow">SAJÁT FEJLESZTÉSEK</p>
-            <h2 id="own-title">Élesben fut, kipróbálhatod.</h2>
+            <ScrollHeadline id="own-title">Élesben fut, kipróbálhatod.</ScrollHeadline>
           </div>
           <ul className="about-cards">
             {own.map((p) => (

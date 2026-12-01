@@ -3,6 +3,10 @@
 import Link from 'next/link'
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 
+// a rögzített fejléc alja: idáig felérve kész a címsor
+const HEADER = 90
+
+/** Görgetésre betűről betűre kifehéredő címsor: alul beérve indul, a fejléc alá érve végez. */
 export function ScrollHeadline({
   as: Tag = 'h2',
   className = '',
@@ -30,9 +34,12 @@ export function ScrollHeadline({
       raf = 0
       const rect = el.getBoundingClientRect()
       const vh = window.innerHeight || 1
-      const start = vh * 0.9
-      const end = vh * 0.32
-      const progress = Math.min(1, Math.max(0, (start - rect.top) / Math.max(1, start - end)))
+      const top = rect.top + window.scrollY
+      // ami betöltéskor már látszik, a saját helyéről indul
+      const start = Math.min(vh, top)
+      // az oldal alján lévő címsor nem ér fel a tetejéig: az a görgetés végére készül el
+      const end = Math.max(HEADER, top - (document.documentElement.scrollHeight - vh))
+      const progress = start > end ? Math.min(1, Math.max(0, (start - rect.top) / (start - end))) : 1
       el.style.setProperty('--scroll-p', progress.toFixed(3))
     }
 
@@ -51,8 +58,9 @@ export function ScrollHeadline({
   }, [])
 
   return (
-    <Tag ref={ref} id={id} className={`scroll-lit ${className}`.trim()}>
-      {children}
+    <Tag ref={ref} id={id} className={className || undefined}>
+      {/* sorközi elem, így a többsoros cím is olvasási sorrendben fehéredik ki */}
+      <span className="scroll-lit">{children}</span>
     </Tag>
   )
 }

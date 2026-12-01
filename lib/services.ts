@@ -10,7 +10,7 @@ export type Service = {
   h1: string
   accent: string
   lead: string
-  image: { src: string; alt: string; width: number; height: number }
+  image: { src: string; alt: string; width: number; height: number; caption?: { text: string; url: string } }
   features: { title: string; text: string }[]
   proof: Proof[]
   faq: { q: string; a: string }[]
@@ -52,7 +52,7 @@ export const services: Service[] = [
     h1: 'Foglalás, jegy, rendelés.',
     accent: 'Egy linken.',
     lead: 'Böngészőben és telefonon futó alkalmazások, amelyeket nem kell áruházból letölteni, mégis a kezdőképernyőre tehetők.',
-    image: { src: '/work/kiemet-desktop.jpg', alt: 'A kiemet.hu időjárás webalkalmazás', width: 1440, height: 900 },
+    image: { src: '/work/theticket-desktop.jpg', alt: 'A TheTicket online jegyértékesítő rendszer nyitóoldala', width: 1440, height: 940, caption: { text: 'TheTicket · saját jegyrendszerünk, demó', url: 'https://theticket.hu' } },
     features: [
       { title: 'Időpontfoglaló', text: 'Szabad időpontok, visszaigazolás és admin naptár, a te nyitvatartásodra szabva.' },
       { title: 'Jegyértékesítés', text: 'Online vásárlás, QR-kódos jegy telefonos tárcába és beléptető szkenner a kapunál.' },

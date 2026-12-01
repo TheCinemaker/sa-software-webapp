@@ -8,6 +8,13 @@ import { services } from '@/lib/services'
 
 const primary = ['szoftverfejlesztes', 'webalkalmazasok', 'halozati-megoldasok', 'rolunk']
 
+const link = (slug: string) => ({ href: `/${slug}`, label: services.find((s) => s.slug === slug)!.nav })
+const menu = [
+  { title: 'Szoftver', links: ['szoftverfejlesztes', 'webalkalmazasok', 'automatizalas'].map(link) },
+  { title: 'Infrastruktúra', links: ['halozati-megoldasok', 'wifi-rendszerek', 'kamerarendszerek'].map(link) },
+  { title: 'SA Software', links: [{ href: '/', label: 'Főoldal' }, link('rolunk')] },
+]
+
 export function SiteHeader() {
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
@@ -51,14 +58,26 @@ export function SiteHeader() {
         </button>
       </header>
 
+      <div className="menu-backdrop" hidden={!open} onClick={() => setOpen(false)} />
       <div id="menu" className="menu" hidden={!open}>
-        <nav aria-label="Teljes menü">
-          <Link href="/" onClick={() => setOpen(false)}>Főoldal</Link>
-          <Link href="/ajanlatkeres" onClick={() => setOpen(false)}>Ajánlatkérés</Link>
-          {services.map((s) => (
-            <Link key={s.slug} href={`/${s.slug}`} onClick={() => setOpen(false)}>{s.nav}</Link>
+        <nav className="menu-grid wrap" aria-label="Teljes menü">
+          {menu.map((group) => (
+            <div key={group.title} className="menu-group">
+              <p>{group.title}</p>
+              <ul>
+                {group.links.map((l) => (
+                  <li key={l.href}>
+                    <Link href={l.href} aria-current={pathname === l.href ? 'page' : undefined} onClick={() => setOpen(false)}>{l.label}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           ))}
         </nav>
+        <div className="menu-foot wrap">
+          <Link href="/ajanlatkeres" className="menu-quote" onClick={() => setOpen(false)}>Ajánlatkérés <i aria-hidden="true">→</i></Link>
+          <Link href="/impresszum" onClick={() => setOpen(false)}>Impresszum</Link>
+        </div>
       </div>
     </>
   )

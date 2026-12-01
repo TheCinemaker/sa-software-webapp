@@ -3,6 +3,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ContactBand, Ongoing, SplitButton } from '@/components/blocks'
+import { ScrollHeadline } from '@/components/scroll-effects'
 import { Faults, Installs } from '@/components/field-work'
 import { NetworkCompare } from '@/components/network-compare'
 import { NetworkTiers } from '@/components/network-tiers'
@@ -51,7 +52,7 @@ function ProofBlock({ kind }: { kind: Proof }) {
   return (
     <section className="section">
       <div className="wrap">
-        <div className="section-head"><h2>{title}</h2></div>
+        <div className="section-head"><ScrollHeadline>{title}</ScrollHeadline></div>
         {content}
       </div>
     </section>
@@ -94,6 +95,9 @@ export default async function ServicePage({ params }: Props) {
           </div>
           <figure className={tall ? 'page-hero-shot is-tall' : 'page-hero-shot'}>
             <Image src={service.image.src} alt={service.image.alt} width={service.image.width} height={service.image.height} sizes="(max-width: 900px) 100vw, 50vw" priority />
+            {service.image.caption && (
+              <figcaption><a href={service.image.caption.url} target="_blank" rel="noreferrer">{service.image.caption.text} <i aria-hidden="true">↗</i></a></figcaption>
+            )}
           </figure>
         </div>
       </section>
@@ -101,7 +105,7 @@ export default async function ServicePage({ params }: Props) {
       <section className="section section-tight" aria-label="Mit tartalmaz">
         <ul className="features wrap">
           {service.features.map((f) => (
-            <li key={f.title}><h2>{f.title}</h2><p>{f.text}</p></li>
+            <li key={f.title}><ScrollHeadline>{f.title}</ScrollHeadline><p>{f.text}</p></li>
           ))}
         </ul>
       </section>
@@ -111,7 +115,7 @@ export default async function ServicePage({ params }: Props) {
       {service.faq.length > 0 && (
         <section className="section" aria-labelledby="faq-title">
           <div className="wrap faq">
-            <h2 id="faq-title">Gyakori kérdések</h2>
+            <ScrollHeadline id="faq-title">Gyakori kérdések</ScrollHeadline>
             <div>
               {service.faq.map((item) => (
                 <details key={item.q}><summary>{item.q}</summary><p>{item.a}</p></details>

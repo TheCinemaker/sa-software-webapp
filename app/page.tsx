@@ -3,7 +3,7 @@ import { ContactBand, Ongoing } from '@/components/blocks'
 import { Faults, Installs } from '@/components/field-work'
 import { Reveal, ScrollHeadline, SystemChapters, type ChapterItem } from '@/components/scroll-effects'
 import { WorkSwitcher } from '@/components/work-switcher'
-import { Products } from '@/components/products'
+import { Products, SideProject } from '@/components/products'
 import { NetworkTiers } from '@/components/network-tiers'
 import { RackCompare } from '@/components/rack-compare'
 
@@ -87,7 +87,7 @@ export default function Page() {
           <div className="section-head">
             <p className="eyebrow">REFERENCIÁK</p>
             <ScrollHeadline as="h2" id="work-title">Élesben fut.</ScrollHeadline>
-            <p>Nem látványterv. Mindhármat megnyithatod most.</p>
+            <p>Nem látványterv. Mindegyiket megnyithatod most.</p>
           </div>
           <Reveal>
             <WorkSwitcher />
@@ -100,10 +100,11 @@ export default function Page() {
           <div className="section-head">
             <p className="eyebrow">SAAS TERMÉKEK</p>
             <ScrollHeadline as="h2" id="products-title">Saját szoftvereink.</ScrollHeadline>
-            <p>Még nem végleges termékek. A demókat kipróbálhatod, a kész változatot a te vállalkozásodra szabva fejezzük be.</p>
+            <p>Saját fejlesztések, kész és még készülő állapotban. A demókat kipróbálhatod, a végleges változatot a te vállalkozásodra szabjuk.</p>
           </div>
           <Reveal>
             <Products />
+            <SideProject />
           </Reveal>
         </div>
       </section>
