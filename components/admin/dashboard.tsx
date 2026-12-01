@@ -16,7 +16,8 @@ export function Dashboard() {
   const overdueProjects = activeProjects.filter(p => p.due_date && p.due_date < today)
   const unpaid = db.invoices.filter(i => Number(i.amount) > Number(i.paid_amount))
   const overdueInvoices = unpaid.filter(i => i.due_at && i.due_at < today)
-  const outstanding = unpaid.reduce((sum, i) => sum + Math.max(0, Number(i.amount) - Number(i.paid_amount)), 0)
+  const outstandingHuf = unpaid.filter(i => i.currency === 'HUF').reduce((sum, i) => sum + Math.max(0, Number(i.amount) - Number(i.paid_amount)), 0)
+  const outstandingEur = unpaid.filter(i => i.currency === 'EUR').reduce((sum, i) => sum + Math.max(0, Number(i.amount) - Number(i.paid_amount)), 0)
   const recent = [...db.activities].sort((a,b) => b.created_at.localeCompare(a.created_at)).slice(0, 7)
   const dueProjects = [...activeProjects].filter(p => p.due_date).sort((a,b) => (a.due_date ?? '').localeCompare(b.due_date ?? '')).slice(0, 5)
 
@@ -42,7 +43,7 @@ export function Dashboard() {
 
       <section className="a-focusgrid">
         <div className="a-focus a-focus-dark">
-          <div><p className="a-kicker">PÉNZÜGYI HELYZET</p><h2>{money(outstanding, 'HUF')}</h2><p>Rögzített, még be nem folyt számlák összege</p></div>
+          <div><p className="a-kicker">PÉNZÜGYI HELYZET</p><h2>{money(outstandingHuf, 'HUF')}</h2>{outstandingEur > 0 && <p className="a-eur-total">+ {money(outstandingEur, 'EUR')}</p>}<p>Rögzített, még be nem folyt számlák összege</p></div>
           <div className="a-focus-foot"><span>{unpaid.length} nyitott számla</span><span>{overdueInvoices.length} lejárt</span><button onClick={() => go('#ugyfelek')}>Ügyfelek és számlák ↗</button></div>
         </div>
         <div className="a-focus a-focus-alert">
