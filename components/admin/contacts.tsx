@@ -7,7 +7,6 @@ import { Projects } from './projects'
 import { Rentals } from './rentals'
 import { Requests } from './requests'
 import { Field, forgetUnsaved, localInput, Panel, Select, Table, useAdmin, useUnsaved, when } from './ui'
-import { VisitorTimeline } from './visitors'
 
 const FIELDS: [keyof Contact, string, string?][] = [
   ['name', 'Név'], ['company', 'Cégnév'], ['email', 'E-mail', 'email'], ['phone', 'Telefon', 'tel'],
@@ -57,12 +56,27 @@ export function Contacts() {
   const q = query.toLowerCase()
   const list = db.contacts.filter((c) => [c.name, c.company, c.email, c.phone, c.city].join(' ').toLowerCase().includes(q))
 
+  // A tájékoztató szerint a megbízás nélkül maradt érdeklődőket egy év után törölni kell.
+  const yearAgo = new Date(Date.now() - 365 * 86_400_000).toISOString()
+  const stale = db.contacts.filter((c) =>
+    c.created_at < yearAgo && c.status === 'érdeklődő' &&
+    !db.projects.some((p) => p.contact_id === c.id) && !db.rentals.some((r) => r.contact_id === c.id) &&
+    !db.activities.some((a) => a.contact_id === c.id && a.created_at >= yearAgo))
+
   return (
-    <Panel title="Ügyfelek" actions={<div className="a-actions"><input type="search" placeholder="Keresés…" aria-label="Keresés az ügyfelek között" value={query} onChange={(e) => setQuery(e.target.value)} /><button type="button" className="a-primary" onClick={() => setAdding(true)}>+ Új ügyfél</button></div>}>
-      {adding && <ContactForm close={(id) => { setAdding(false); if (id) go(`#ugyfel/${id}`) }} />}
-      <Table empty={query ? 'Nincs találat.' : 'Még nincs ügyfél.'} head={['Név', 'Cég', 'Telefon', 'E-mail', 'Állapot', 'Rögzítve']}
-        rows={list.map((c) => ({ key: c.id, onClick: () => go(`#ugyfel/${c.id}`), cells: [c.name, c.company ?? '–', c.phone ?? '–', c.email ?? '–', c.status, when(c.created_at)] }))} />
-    </Panel>
+    <>
+      <Panel title="Ügyfelek" actions={<div className="a-actions"><input type="search" placeholder="Keresés…" aria-label="Keresés az ügyfelek között" value={query} onChange={(e) => setQuery(e.target.value)} /><button type="button" className="a-primary" onClick={() => setAdding(true)}>+ Új ügyfél</button></div>}>
+        {adding && <ContactForm close={(id) => { setAdding(false); if (id) go(`#ugyfel/${id}`) }} />}
+        <Table empty={query ? 'Nincs találat.' : 'Még nincs ügyfél.'} head={['Név', 'Cég', 'Telefon', 'E-mail', 'Állapot', 'Rögzítve']}
+          rows={list.map((c) => ({ key: c.id, onClick: () => go(`#ugyfel/${c.id}`), cells: [c.name, c.company ?? '–', c.phone ?? '–', c.email ?? '–', c.status, when(c.created_at)] }))} />
+      </Panel>
+
+      {stale.length > 0 && (
+        <Panel title="Törlésre érett érdeklődők (1 évnél régebbi, megbízás nélkül)">
+          <Table empty="" head={['Név', 'Rögzítve']} rows={stale.map((c) => ({ key: c.id, onClick: () => go(`#ugyfel/${c.id}`), cells: [c.name, when(c.created_at)] }))} />
+        </Panel>
+      )}
+    </>
   )
 }
 
@@ -180,11 +194,6 @@ export function ContactDetail({ id }: { id: string }) {
       </Panel>
 
       <Requests contactId={id} />
-
-      <Panel title="Weboldal-látogatásai">
-        {!visitors.length && <p className="a-empty">Nincs hozzákötött látogatás (nem fogadta el a követést, vagy nem a weboldalról jött).</p>}
-        {visitors.map((v) => <VisitorTimeline key={v.id} visitor={v} />)}
-      </Panel>
     </>
   )
 }

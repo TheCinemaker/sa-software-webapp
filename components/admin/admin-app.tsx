@@ -5,7 +5,6 @@ import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
 import { createStore, type Store } from '@/lib/crm/store'
 import type { Database } from '@/lib/crm/types'
 import { ContactDetail, Contacts } from './contacts'
-import { Overview } from './overview'
 import { Prices } from './prices'
 import { Projects } from './projects'
 import { Rentals, today } from './rentals'
@@ -13,11 +12,10 @@ import { rentalDue } from '@/lib/rental'
 import { QuoteEditor, Quotes } from './quotes'
 import { Requests } from './requests'
 import { AdminContext, confirmDiscard, forgetUnsaved, hasUnsaved } from './ui'
-import { Visitors } from './visitors'
 
 const TABS = [
-  ['#attekintes', 'Áttekintés'], ['#keresek', 'Ajánlatkérések'], ['#ugyfelek', 'Ügyfelek'], ['#projektek', 'Projektek'], ['#berlesek', 'Bérlések'],
-  ['#ajanlatok', 'Árajánlatok'], ['#arlista', 'Árlista'], ['#latogatok', 'Látogatók'],
+  ['#ugyfelek', 'Ügyfelek'], ['#projektek', 'Projektek'], ['#berlesek', 'Bérlések'],
+  ['#keresek', 'Ajánlatkérések'], ['#ajanlatok', 'Árajánlatok'], ['#arlista', 'Árlista'],
 ]
 
 function Login({ store, onDone }: { store: Store; onDone: () => void }) {
@@ -45,13 +43,13 @@ export function AdminApp() {
   const [signedIn, setSignedIn] = useState<boolean>()
   const [db, setDb] = useState<Database>()
   const [error, setError] = useState('')
-  const [hash, setHash] = useState('#attekintes')
+  const [hash, setHash] = useState('#ugyfelek')
 
-  const shown = useRef('#attekintes')
+  const shown = useRef('#ugyfelek')
 
   useEffect(() => {
     const read = () => {
-      const next = window.location.hash || '#attekintes'
+      const next = window.location.hash || '#ugyfelek'
       if (next !== shown.current && hasUnsaved()) {
         // maradás: a címsor visszaáll, a szerkesztett oldal nem töltődik újra
         if (!confirmDiscard()) return window.history.replaceState(null, '', shown.current)
@@ -111,17 +109,17 @@ export function AdminApp() {
   const go = (next: string) => { window.location.hash = next; window.scrollTo(0, 0) }
 
   const [view, a, b] = hash.slice(1).split('/')
-  const active = view === 'ugyfel' ? '#ugyfelek' : view === 'ajanlat' ? '#ajanlatok' : `#${view}`
   const content =
     view === 'keresek' ? <Requests /> :
-    view === 'ugyfelek' ? <Contacts /> :
     view === 'ugyfel' ? <ContactDetail key={a} id={a} /> :
     view === 'projektek' ? <Projects /> :
     view === 'berlesek' ? <Rentals /> :
     view === 'ajanlatok' ? <Quotes /> :
     view === 'ajanlat' ? <QuoteEditor key={hash} id={a === 'uj' ? undefined : a} contactId={a === 'uj' ? b : undefined} /> :
-    view === 'arlista' ? <Prices /> :
-    view === 'latogatok' ? <Visitors /> : <Overview />
+    view === 'arlista' ? <Prices /> : <Contacts />
+  // ismeretlen vagy régi cím az ügyfelekhez visz
+  const page = view === 'ajanlat' ? '#ajanlatok' : `#${view}`
+  const active = TABS.some(([h]) => h === page) ? page : '#ugyfelek'
 
   const fresh = db.quote_requests.filter((r) => r.status === 'új').length
   const late = db.rentals.filter((r) => rentalDue(r, today()).amount > 0).length
