@@ -28,6 +28,19 @@ const round = (value: number, currency: Currency) => (currency === 'HUF' ? Math.
 
 export const priceOf = (item: PriceItem, currency: Currency) => (currency === 'HUF' ? item.price_huf : item.price_eur)
 
+/**
+ * Pénznemváltás: a tétel megjegyzi az eddigi árát. Az új pénznemben a korábban
+ * beállított ár jön vissza, ennek hiányában az árlista ára, különben 0.
+ */
+export function changeCurrency(lines: QuoteLine[], from: Currency, to: Currency, items: PriceItem[]): QuoteLine[] {
+  if (from === to) return lines
+  return lines.map((line) => {
+    const item = items.find((i) => i.name === line.name && i.unit === line.unit)
+    const listed = item ? priceOf(item, to) : null
+    return { ...line, saved: { ...line.saved, [from]: line.price }, price: line.saved?.[to] ?? Number(listed ?? 0) }
+  })
+}
+
 /** Óradíjas tétel: megkezdett 30 perces egységek. */
 export const billedQty = (line: Pick<QuoteLine, 'unit' | 'qty'>) =>
   line.unit === 'óra' ? Math.ceil(line.qty * 2 - 1e-9) / 2 : line.qty

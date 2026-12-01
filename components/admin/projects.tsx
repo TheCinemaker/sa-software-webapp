@@ -1,12 +1,20 @@
 'use client'
 
-import { useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { money } from '@/lib/crm/quote'
 import { PROJECT_STATUSES, type Currency, type Project } from '@/lib/crm/types'
-import { Field, Panel, Select, useAdmin } from './ui'
+import { confirmDiscard, Field, Panel, Select, useAdmin, useUnsaved } from './ui'
 
-function ProjectForm({ project, contactId, close }: { project?: Project; contactId?: string; close: () => void }) {
+const today = () => new Date().toISOString().slice(0, 10)
+
+function ProjectForm({ project, contactId, close, onDirty }: { project?: Project; contactId?: string; close: () => void; onDirty: () => void }) {
   const { db, store, run } = useAdmin()
+  const [dirty, setDirty] = useState(false)
+  useUnsaved(dirty)
+  const form = useRef<HTMLFormElement>(null)
+  // a kártyáról megnyitott űrlap legyen látható
+  // a kapcsos zárójel kell: az újabb böngészőkben a scrollIntoView visszaad valamit, amit a React takarítónak nézne
+  useEffect(() => { form.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }) }, [])
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -15,13 +23,13 @@ function ProjectForm({ project, contactId, close }: { project?: Project; contact
     const row = {
       title: f.title, contact_id: f.contact_id || null, status, currency: f.currency as Currency,
       value: f.value ? Number(f.value) : null, start_date: f.start_date || null, due_date: f.due_date || null,
-      done_date: f.done_date || (status === 'kész' ? new Date().toISOString().slice(0, 10) : null), notes: f.notes || null,
+      done_date: f.done_date || (status === 'kész' ? today() : null), notes: f.notes || null,
     }
     if (await run(() => (project ? store.update('projects', project.id, row) : store.insert('projects', row)))) close()
   }
 
   return (
-    <form className="a-form" onSubmit={submit}>
+    <form ref={form} className="a-form" onSubmit={submit} onChange={() => { setDirty(true); onDirty() }}>
       <Field label="Projekt neve" wide><input name="title" required defaultValue={project?.title} /></Field>
       <Field label="Ügyfél">
         <select name="contact_id" defaultValue={project?.contact_id ?? contactId ?? ''}>
@@ -51,10 +59,17 @@ export function Projects({ contactId }: { contactId?: string }) {
   const { db, store, run } = useAdmin()
   const [editing, setEditing] = useState<string | null>(null)
   const list = db.projects.filter((p) => !contactId || p.contact_id === contactId)
+  const dirty = useRef(false)
+  const open = (id: string | null) => {
+    if (id !== editing && dirty.current && !confirmDiscard()) return
+    dirty.current = false
+    setEditing(id)
+  }
+  const close = () => { dirty.current = false; setEditing(null) }
 
   return (
-    <Panel title="Projektek" actions={<button type="button" className="a-primary" onClick={() => setEditing('new')}>+ Új projekt</button>}>
-      {editing && <ProjectForm key={editing} project={list.find((p) => p.id === editing)} contactId={contactId} close={() => setEditing(null)} />}
+    <Panel title="Projektek" actions={<button type="button" className="a-primary" onClick={() => open('new')}>+ Új projekt</button>}>
+      {editing && <ProjectForm key={editing} project={list.find((p) => p.id === editing)} contactId={contactId} close={close} onDirty={() => { dirty.current = true }} />}
       {!list.length && !editing && <p className="a-empty">Még nincs projekt.</p>}
       {list.length > 0 && (
         <div className="a-board">
@@ -65,12 +80,17 @@ export function Projects({ contactId }: { contactId?: string }) {
                 <h3>{status} <small>{items.length}</small></h3>
                 {items.map((p) => (
                   <article key={p.id}>
-                    <button type="button" className="a-cardtitle" onClick={() => setEditing(p.id)}>{p.title}</button>
+                    <button type="button" className="a-cardtitle" onClick={() => open(p.id)}>{p.title}</button>
                     <span>{db.contacts.find((c) => c.id === p.contact_id)?.name ?? 'nincs ügyfél'}</span>
                     {p.value != null && <strong>{money(Number(p.value), p.currency)}</strong>}
                     {p.due_date && <small>Határidő: {p.due_date}</small>}
                     <Select label={`${p.title} állapota`} value={p.status} options={PROJECT_STATUSES}
-                      onChange={(next) => run(() => store.update('projects', p.id, { status: next, ...(next === 'kész' && !p.done_date ? { done_date: new Date().toISOString().slice(0, 10) } : {}) }))} />
+                      onChange={(next) => run(() => store.update('projects', p.id, {
+                      status: next,
+                      // az átadás dátuma a "kész" állapottal együtt jön és megy
+                      ...(next === 'kész' ? { done_date: p.done_date ?? today() } : p.status === 'kész' ? { done_date: null } : {}),
+                    }))} />
+                    <button type="button" onClick={() => open(p.id)}>Szerkesztés</button>
                   </article>
                 ))}
               </div>

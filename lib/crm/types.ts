@@ -19,7 +19,11 @@ export type PriceItem = {
   id: string; sort: number; section: string; name: string; unit: string
   price_huf: number | null; price_eur: number | null; is_from: boolean; active: boolean
 }
-export type QuoteLine = { key: string; kind: 'labor' | 'material' | 'other'; name: string; unit: string; qty: number; price: number }
+export type QuoteLine = {
+  key: string; kind: 'labor' | 'material' | 'other'; name: string; unit: string; qty: number; price: number
+  /** a másik pénznemben korábban beállított ár, hogy váltáskor ne vesszen el */
+  saved?: Partial<Record<Currency, number>>
+}
 export type QuoteData = {
   lines: QuoteLine[]; discount?: number; surcharge: string; km: number; travelHours: number; taxNote: string; notes: string
   client: { name: string; company: string; address: string; taxNumber: string; email: string }
@@ -45,3 +49,5 @@ export const CONTACT_STATUSES = ['érdeklődő', 'ügyfél', 'partner', 'inaktí
 export const PROJECT_STATUSES = ['érdeklődés', 'ajánlat', 'elfogadva', 'folyamatban', 'kész', 'elveszett']
 export const QUOTE_STATUSES = ['vázlat', 'elküldve', 'elfogadva', 'elutasítva']
 export const ACTIVITY_KINDS = ['jegyzet', 'telefon', 'e-mail', 'találkozó', 'teendő']
+// az ajánlatkérő űrlap választható témái
+export const SERVICE_OPTIONS = ['Weboldal / landing', 'Webalkalmazás', 'Integráció', 'Automatizálás', 'Hálózat, kábelezés', 'Wi-Fi', 'Kamerarendszer', 'Hibakeresés', 'Üzemeltetés', 'Még nem tudom']

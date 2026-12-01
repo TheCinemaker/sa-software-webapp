@@ -3,9 +3,8 @@
 import Link from 'next/link'
 import { useState, type FormEvent } from 'react'
 import { company } from '@/lib/company'
+import { SERVICE_OPTIONS } from '@/lib/crm/types'
 import { CONSENT_KEY, VISITOR_KEY } from '@/lib/privacy'
-
-const options = ['Weboldal / landing', 'Webalkalmazás', 'Integráció', 'Automatizálás', 'Hálózat, kábelezés', 'Wi-Fi', 'Kamerarendszer', 'Hibakeresés', 'Üzemeltetés', 'Még nem tudom']
 
 function visitorId() {
   try {
@@ -61,7 +60,7 @@ export function QuoteForm() {
       <fieldset>
         <legend>Miben segíthetünk?</legend>
         <div className="chips">
-          {options.map((o) => <label key={o}><input type="checkbox" name="services" value={o} /><span>{o}</span></label>)}
+          {SERVICE_OPTIONS.map((o) => <label key={o}><input type="checkbox" name="services" value={o} /><span>{o}</span></label>)}
         </div>
       </fieldset>
 

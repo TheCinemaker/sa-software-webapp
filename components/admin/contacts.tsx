@@ -2,10 +2,10 @@
 
 import { useState, type FormEvent } from 'react'
 import { money } from '@/lib/crm/quote'
-import { ACTIVITY_KINDS, CONTACT_STATUSES, type Contact } from '@/lib/crm/types'
+import { ACTIVITY_KINDS, CONTACT_STATUSES, type Activity, type Contact } from '@/lib/crm/types'
 import { Projects } from './projects'
 import { Requests } from './requests'
-import { Field, Panel, Table, useAdmin, when } from './ui'
+import { Field, forgetUnsaved, localInput, Panel, Select, Table, useAdmin, useUnsaved, when } from './ui'
 import { VisitorTimeline } from './visitors'
 
 const FIELDS: [keyof Contact, string, string?][] = [
@@ -13,8 +13,12 @@ const FIELDS: [keyof Contact, string, string?][] = [
   ['tax_number', 'Adószám'], ['country', 'Ország'], ['city', 'Település'], ['address', 'Cím'], ['source', 'Honnan jött'],
 ]
 
-function ContactForm({ contact, close }: { contact?: Contact; close: (id?: string) => void }) {
+/** Új ügyfélnél bezárható űrlap, meglévőnél az adatlap maga szerkeszthető. */
+function ContactForm({ contact, close }: { contact?: Contact; close?: (id?: string) => void }) {
   const { store, run } = useAdmin()
+  const [state, setState] = useState<'clean' | 'dirty' | 'saved'>('clean')
+  useUnsaved(state === 'dirty')
+
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     const row = Object.fromEntries([...new FormData(event.currentTarget)].map(([k, v]) => [k, String(v).trim() || null])) as Partial<Contact>
@@ -24,16 +28,23 @@ function ContactForm({ contact, close }: { contact?: Contact; close: (id?: strin
       if (contact) await store.update('contacts', contact.id, row)
       else id = (await store.insert('contacts', row)).id
     })
-    if (ok) close(id)
+    if (!ok) return
+    setState('saved')
+    forgetUnsaved()
+    close?.(id)
   }
+
   return (
-    <form className="a-form" onSubmit={submit}>
+    <form className="a-form" onSubmit={submit} onChange={() => setState('dirty')} onReset={() => setState('clean')}>
       {FIELDS.map(([key, label, type]) => (
         <Field key={key} label={label}><input name={key} type={type ?? 'text'} required={key === 'name'} defaultValue={(contact?.[key] as string) ?? ''} /></Field>
       ))}
-      <Field label="Állapot"><select name="status" defaultValue={contact?.status ?? 'érdeklődő'}>{CONTACT_STATUSES.map((s) => <option key={s}>{s}</option>)}</select></Field>
+      <Field label="Állapot"><select key={contact?.status} name="status" defaultValue={contact?.status ?? 'érdeklődő'}>{CONTACT_STATUSES.map((s) => <option key={s}>{s}</option>)}</select></Field>
       <Field label="Megjegyzés" wide><textarea name="notes" rows={3} defaultValue={contact?.notes ?? ''} /></Field>
-      <div className="a-actions a-wide"><button type="submit" className="a-primary">Mentés</button><button type="button" onClick={() => close()}>Mégse</button></div>
+      <div className="a-actions a-wide">
+        <button type="submit" className="a-primary" disabled={!!contact && state !== 'dirty'}>{state === 'saved' && contact ? 'Mentve ✓' : 'Mentés'}</button>
+        {close ? <button type="button" onClick={() => close()}>Mégse</button> : state === 'dirty' && <button type="reset">Visszaállítás</button>}
+      </div>
     </form>
   )
 }
@@ -54,21 +65,71 @@ export function Contacts() {
   )
 }
 
+function ActivityEditor({ activity, close }: { activity: Activity; close: () => void }) {
+  const { store, run } = useAdmin()
+  const [draft, setDraft] = useState({ kind: activity.kind, body: activity.body, at: localInput(activity.created_at) })
+  const dirty = draft.kind !== activity.kind || draft.body !== activity.body || draft.at !== localInput(activity.created_at)
+  useUnsaved(dirty)
+
+  const submit = async (event: FormEvent) => {
+    event.preventDefault()
+    const patch: Partial<Activity> = { kind: draft.kind, body: draft.body.trim() }
+    if (draft.at !== localInput(activity.created_at)) patch.created_at = new Date(draft.at).toISOString()
+    if (await run(() => store.update('activities', activity.id, patch))) close()
+  }
+
+  return (
+    <form className="a-activity-edit" onSubmit={submit}>
+      <input type="datetime-local" required aria-label="Időpont" value={draft.at} onChange={(e) => setDraft({ ...draft, at: e.target.value })} />
+      <Select label="Típus" value={draft.kind} options={ACTIVITY_KINDS} onChange={(kind) => setDraft({ ...draft, kind })} />
+      <textarea required rows={3} aria-label="Bejegyzés" autoFocus value={draft.body} onChange={(e) => setDraft({ ...draft, body: e.target.value })} />
+      <div className="a-actions">
+        <button type="submit" className="a-primary">Mentés</button>
+        <button type="button" onClick={close}>Mégse</button>
+        <button type="button" className="a-danger" onClick={async () => {
+          if (window.confirm('Törlöd ezt a bejegyzést?') && (await run(() => store.remove('activities', activity.id)))) close()
+        }}>Törlés</button>
+      </div>
+    </form>
+  )
+}
+
+function Activities({ contactId }: { contactId: string }) {
+  const { db, store, run } = useAdmin()
+  const [editing, setEditing] = useState<string | null>(null)
+  const list = db.activities.filter((a) => a.contact_id === contactId)
+  const current = list.find((a) => a.id === editing)
+
+  const add = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    const form = event.currentTarget
+    const f = Object.fromEntries(new FormData(form)) as Record<string, string>
+    if (await run(() => store.insert('activities', { contact_id: contactId, kind: f.kind, body: f.body }))) form.reset()
+  }
+
+  return (
+    <Panel title="Előzmények">
+      <form className="a-inline" onSubmit={add}>
+        <select name="kind" aria-label="Típus">{ACTIVITY_KINDS.map((k) => <option key={k}>{k}</option>)}</select>
+        <input name="body" required placeholder="Mi történt, mi a következő lépés?" aria-label="Bejegyzés" />
+        <button type="submit" className="a-primary">Hozzáadás</button>
+      </form>
+      {current && <ActivityEditor key={current.id} activity={current} close={() => setEditing(null)} />}
+      <Table empty="Még nincs bejegyzés." head={['Mikor', 'Típus', 'Bejegyzés', '']}
+        rows={list.map((a) => ({
+          key: a.id, cells: [when(a.created_at), a.kind, <span key="b" className="a-pre">{a.body}</span>, <button key="e" type="button" disabled={!!current} onClick={() => setEditing(a.id)}>Szerkesztés</button>],
+        }))} />
+    </Panel>
+  )
+}
+
 export function ContactDetail({ id }: { id: string }) {
   const { db, store, run, go } = useAdmin()
-  const [editing, setEditing] = useState(false)
   const contact = db.contacts.find((c) => c.id === id)
   if (!contact) return <p className="a-empty">Ez az ügyfél nem található.</p>
 
   const visitors = db.visitors.filter((v) => v.contact_id === id)
   const quotes = db.quotes.filter((q) => q.contact_id === id)
-
-  const addActivity = async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault()
-    const form = event.currentTarget
-    const f = Object.fromEntries(new FormData(form)) as Record<string, string>
-    if (await run(() => store.insert('activities', { contact_id: id, kind: f.kind, body: f.body }))) form.reset()
-  }
 
   // hozzáférési kérelem teljesítéséhez: minden róla tárolt adat egy fájlban
   const exportData = () => {
@@ -79,7 +140,7 @@ export function ContactDetail({ id }: { id: string }) {
     }
     const link = document.createElement('a')
     link.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }))
-    link.download = `ugyfeladatok-${contact.name.replace(/\W+/g, '-')}.json`
+    link.download = `ugyfeladatok-${contact.name.replace(/[^\p{L}\p{N}]+/gu, '-')}.json`
     link.click()
     URL.revokeObjectURL(link.href)
   }
@@ -89,34 +150,24 @@ export function ContactDetail({ id }: { id: string }) {
       <Panel title={contact.name} actions={
         <div className="a-actions">
           <button type="button" className="a-primary" onClick={() => go(`#ajanlat/uj/${id}`)}>Új árajánlat</button>
-          <button type="button" onClick={() => setEditing(!editing)}>Szerkesztés</button>
           <button type="button" onClick={exportData}>Adatok exportja</button>
           <button type="button" className="a-danger" onClick={async () => {
-            if (window.confirm(`${contact.name} MINDEN adata törlődik (kérések, projektek, ajánlatok, látogatások). Folytatod?`) && (await run(() => store.remove('contacts', id)))) go('#ugyfelek')
+            if (window.confirm(`${contact.name} MINDEN adata törlődik (kérések, projektek, ajánlatok, látogatások). Folytatod?`)) {
+              forgetUnsaved()
+              if (await run(() => store.remove('contacts', id))) go('#ugyfelek')
+            }
           }}>Törlés (GDPR)</button>
         </div>
       }>
-        {editing ? <ContactForm contact={contact} close={() => setEditing(false)} /> : (
-          <dl className="a-data">
-            {FIELDS.slice(1).map(([key, label]) => <div key={key}><dt>{label}</dt><dd>{(contact[key] as string) || '–'}</dd></div>)}
-            <div><dt>Állapot</dt><dd>{contact.status}</dd></div>
-            <div><dt>Rögzítve</dt><dd>{when(contact.created_at)}</dd></div>
-            {contact.notes && <div className="a-wide"><dt>Megjegyzés</dt><dd>{contact.notes}</dd></div>}
-          </dl>
-        )}
+        <p className="a-contactline">
+          {contact.phone && <a href={`tel:${contact.phone.replace(/[^\d+]/g, '')}`}>{contact.phone}</a>}
+          {contact.email && <a href={`mailto:${contact.email}`}>{contact.email}</a>}
+          <span className="a-meta">Rögzítve: {when(contact.created_at)}</span>
+        </p>
+        <ContactForm contact={contact} />
       </Panel>
 
-      <Panel title="Előzmények">
-        <form className="a-inline" onSubmit={addActivity}>
-          <select name="kind" aria-label="Típus">{ACTIVITY_KINDS.map((k) => <option key={k}>{k}</option>)}</select>
-          <input name="body" required placeholder="Mi történt, mi a következő lépés?" aria-label="Bejegyzés" />
-          <button type="submit" className="a-primary">Hozzáadás</button>
-        </form>
-        <Table empty="Még nincs bejegyzés." head={['Mikor', 'Típus', 'Bejegyzés', '']}
-          rows={db.activities.filter((a) => a.contact_id === id).map((a) => ({
-            key: a.id, cells: [when(a.created_at), a.kind, a.body, <button key="x" type="button" aria-label="Bejegyzés törlése" onClick={() => run(() => store.remove('activities', a.id))}>×</button>],
-          }))} />
-      </Panel>
+      <Activities contactId={id} />
 
       <Projects contactId={id} />
 

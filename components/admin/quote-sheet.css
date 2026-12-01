@@ -1,22 +1,22 @@
 /* A4-es árajánlat: a méretek mm-ben és pt-ben, hogy a képernyő és a PDF egyezzen. */
 .q-wrap { max-width: 100%; overflow-x: auto; }
-.q-sheet { --ink: #17122a; --grey: #6a6580; --rule: #e3dfef; --tint: #f5f3fc; --brand: #4a1fd1; --edge: 15mm;
+.q-sheet { --ink: #0b1220; --grey: #5d6677; --rule: #dde3ec; --tint: #f2f6fb; --brand: #0a63c9; --edge: 15mm;
   display: flex; flex-direction: column; width: 210mm; min-height: 296mm; margin: 0; background: #fff; color: var(--ink);
   font-family: var(--body); font-size: 9.2pt; line-height: 1.5; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 .q-sheet h1, .q-sheet h2, .q-sheet p, .q-sheet dl, .q-sheet dd, .q-sheet ul { margin: 0; padding: 0; }
 .q-sheet h2 { margin-bottom: 1.5mm; font-family: var(--mono); font-size: 6.8pt; font-weight: 600; letter-spacing: .14em; line-height: 1.4; text-transform: uppercase; color: var(--brand); }
 
 .q-head { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 8mm; padding: 6mm var(--edge) 6.4mm;
-  background: radial-gradient(70% 160% at 85% 0%, #35149c 0%, transparent 70%), #0d0820; color: #fff; }
-.q-head::after { content: ''; position: absolute; inset: auto 0 0; height: 1.4mm; background: linear-gradient(90deg, #9d7bff, #46d3ff 55%, #e25bff); }
+  background: radial-gradient(70% 160% at 85% 0%, #0a3d7a 0%, transparent 70%), #05080f; color: #fff; }
+.q-head::after { content: ''; position: absolute; inset: auto 0 0; height: 1.4mm; background: linear-gradient(90deg, #2997ff, #5ac8fa 55%, #d2d2d7); }
 .q-brand { display: flex; align-items: center; gap: 4mm; }
-.q-brand b { display: grid; place-items: center; width: 13mm; height: 13mm; background: linear-gradient(135deg, #9d7bff, #4a1fd1); font-family: var(--display); font-size: 15pt; font-weight: 800; }
+.q-brand b { display: grid; place-items: center; width: 13mm; height: 13mm; background: linear-gradient(135deg, #2997ff, #0a63c9); font-family: var(--display); font-size: 15pt; font-weight: 800; }
 .q-brand strong { display: block; font-family: var(--display); font-size: 12pt; font-weight: 700; letter-spacing: -.01em; }
-.q-brand span { display: block; font-family: var(--mono); font-size: 7pt; letter-spacing: .1em; text-transform: uppercase; color: #b9aeea; }
+.q-brand span { display: block; font-family: var(--mono); font-size: 7pt; letter-spacing: .1em; text-transform: uppercase; color: #9fb3cc; }
 .q-title { text-align: right; }
-.q-title span { display: block; font-family: var(--mono); font-size: 7.5pt; letter-spacing: .34em; text-transform: uppercase; color: #46d3ff; }
+.q-title span { display: block; font-family: var(--mono); font-size: 7.5pt; letter-spacing: .34em; text-transform: uppercase; color: #5ac8fa; }
 .q-title strong { display: block; font-family: var(--display); font-size: 19pt; font-weight: 700; line-height: 1.25; letter-spacing: -.02em; white-space: nowrap; }
-.q-sheet .q-title p { font-size: 7.6pt; color: #b9aeea; }
+.q-sheet .q-title p { font-size: 7.6pt; color: #9fb3cc; }
 .q-title p b { color: #fff; font-weight: 700; }
 
 .q-body { display: flex; flex: 1; flex-direction: column; gap: 3.2mm; padding: 4.5mm var(--edge) 3mm; }
@@ -24,7 +24,7 @@
 .q-parties section { min-width: 0; padding-left: 4mm; border-left: .8mm solid var(--rule); overflow-wrap: anywhere; }
 .q-parties section:last-child { border-color: var(--brand); }
 .q-parties strong { display: block; font-family: var(--display); font-size: 10.5pt; }
-.q-parties p { line-height: 1.38; color: #3f3957; }
+.q-parties p { line-height: 1.38; color: #36415a; }
 .q-subject span { font-family: var(--mono); font-size: 6.8pt; letter-spacing: .14em; text-transform: uppercase; color: var(--grey); }
 .q-subject h1 { font-family: var(--display); font-size: 15pt; font-weight: 700; line-height: 1.2; letter-spacing: -.025em; }
 
@@ -39,7 +39,7 @@
 .q-amount { font-weight: 700; }
 
 .q-sum { display: grid; grid-template-columns: 1fr 78mm; align-items: start; gap: 8mm; break-inside: avoid; }
-.q-tax { display: flex; min-width: 0; flex-direction: column; gap: 2.5mm; color: #3f3957; }
+.q-tax { display: flex; min-width: 0; flex-direction: column; gap: 2.5mm; color: #36415a; }
 .q-notes { padding: 3mm 4mm; background: var(--tint); }
 .q-notes p { white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink); }
 .q-totals dl div { display: flex; justify-content: space-between; gap: 4mm; padding: .55mm 4mm; }
@@ -61,7 +61,7 @@
 .q-sign span { display: block; margin-top: 1.5mm; font-weight: 700; }
 .q-sign small { color: var(--grey); font-size: 7.5pt; }
 
-.q-foot { display: flex; justify-content: space-between; gap: 6mm; padding: 2.8mm var(--edge); background: #0d0820; color: #d8d2f5; font-family: var(--mono); font-size: 7.2pt; break-inside: avoid; }
+.q-foot { display: flex; justify-content: space-between; gap: 6mm; padding: 2.8mm var(--edge); background: #05080f; color: #c9d6e8; font-family: var(--mono); font-size: 7.2pt; break-inside: avoid; }
 
 @media print {
   @page { size: A4; margin: 12mm 0 0; }

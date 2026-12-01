@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useCallback, useEffect, useState, type FormEvent } from 'react'
+import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
 import { createStore, type Store } from '@/lib/crm/store'
 import type { Database } from '@/lib/crm/types'
 import { ContactDetail, Contacts } from './contacts'
@@ -10,7 +10,7 @@ import { Prices } from './prices'
 import { Projects } from './projects'
 import { QuoteEditor, Quotes } from './quotes'
 import { Requests } from './requests'
-import { AdminContext } from './ui'
+import { AdminContext, confirmDiscard, forgetUnsaved, hasUnsaved } from './ui'
 import { Visitors } from './visitors'
 
 const TABS = [
@@ -45,16 +45,32 @@ export function AdminApp() {
   const [error, setError] = useState('')
   const [hash, setHash] = useState('#attekintes')
 
+  const shown = useRef('#attekintes')
+
   useEffect(() => {
-    const read = () => setHash(window.location.hash || '#attekintes')
+    const read = () => {
+      const next = window.location.hash || '#attekintes'
+      if (next !== shown.current && hasUnsaved()) {
+        // maradás: a címsor visszaáll, a szerkesztett oldal nem töltődik újra
+        if (!confirmDiscard()) return window.history.replaceState(null, '', shown.current)
+        forgetUnsaved()
+      }
+      shown.current = next
+      setHash(next)
+    }
+    const warn = (event: BeforeUnloadEvent) => { if (hasUnsaved()) event.preventDefault() }
     read()
     window.addEventListener('hashchange', read)
+    window.addEventListener('beforeunload', warn)
     createStore().then(async (s) => {
       setStore(s)
       if (!s) return
       setSignedIn(!!(await s.client.auth.getSession()).data.session)
     })
-    return () => window.removeEventListener('hashchange', read)
+    return () => {
+      window.removeEventListener('hashchange', read)
+      window.removeEventListener('beforeunload', warn)
+    }
   }, [])
 
   const reload = useCallback(async () => {
@@ -118,8 +134,14 @@ export function AdminApp() {
           </nav>
           <div className="a-side">
             <button type="button" onClick={() => run(async () => {})}>Frissítés</button>
-            <button type="button" onClick={async () => { await store.client.auth.signOut(); setDb(undefined); setSignedIn(false) }}>Kilépés</button>
-            <Link href="/">Weboldal ↗</Link>
+            <button type="button" onClick={async () => {
+              if (hasUnsaved() && !confirmDiscard()) return
+              forgetUnsaved()
+              await store.client.auth.signOut()
+              setDb(undefined)
+              setSignedIn(false)
+            }}>Kilépés</button>
+            <Link href="/" target="_blank">Weboldal ↗</Link>
           </div>
         </aside>
         <main>
