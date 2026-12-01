@@ -64,10 +64,20 @@ export default async function ServicePage({ params }: Props) {
   const path = `/${service.slug}`
   const tall = service.image.height > service.image.width
 
+  // a bemutatkozás saját felépítésű oldal
+  if (service.slug === 'rolunk') {
+    return (
+      <main>
+        <JsonLd data={breadcrumbJsonLd(service.nav, path)} />
+        <FounderStory />
+      </main>
+    )
+  }
+
   return (
     <main>
       <JsonLd data={breadcrumbJsonLd(service.nav, path)} />
-      {service.slug !== 'rolunk' && <JsonLd data={serviceJsonLd(service.eyebrow, service.description, path)} />}
+      <JsonLd data={serviceJsonLd(service.eyebrow, service.description, path)} />
 
       <section className="page-hero">
         <div className="page-hero-grid wrap">
@@ -88,7 +98,6 @@ export default async function ServicePage({ params }: Props) {
         </div>
       </section>
 
-      {service.slug === 'rolunk' ? <FounderStory /> : <>
       <section className="section section-tight" aria-label="Mit tartalmaz">
         <ul className="features wrap">
           {service.features.map((f) => (
@@ -120,7 +129,6 @@ export default async function ServicePage({ params }: Props) {
       </nav>
 
       <ContactBand />
-      </>}
     </main>
   )
 }

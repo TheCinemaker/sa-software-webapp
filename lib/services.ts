@@ -164,7 +164,7 @@ export const services: Service[] = [
     slug: 'rolunk',
     nav: 'Rólunk',
     title: 'Rólunk | SA Software',
-    description: 'Avar Szilveszter szakmai története: Commodore és BASIC, Windows-szoftverek fordítása, PC Guru-cikkek, etikus hackelés, hálózatépítés és egyedi szoftverfejlesztés.',
+    description: 'Az SA Software háttere: Commodore és BASIC, PC Guru-cikkek, szoftverfordítás, hálózat- és kameraépítés, ma egyedi webalkalmazások.',
     keywords: ['informatikai szolgáltatások', 'IT szolgáltatások Szombathely', 'IT megoldások Nyugat-Magyarország'],
     eyebrow: 'Rólunk',
     h1: 'SA Software.',
