@@ -16,10 +16,10 @@ export type Store = {
 const ORDER: Record<Name, [string, boolean]> = {
   contacts: ['created_at', false], quote_requests: ['created_at', false], projects: ['created_at', false],
   activities: ['created_at', false], price_items: ['sort', true], quotes: ['created_at', false],
-  visitors: ['last_seen', false], events: ['created_at', false], rentals: ['created_at', false],
+  visitors: ['last_seen', false], events: ['created_at', false], rentals: ['created_at', false], invoices: ['created_at', false],
 }
 // később hozzáadott táblák: amíg nincsenek létrehozva, az admin többi része működik tovább
-const OPTIONAL: Name[] = ['rentals']
+const OPTIONAL: Name[] = ['rentals', 'invoices']
 const NAMES = Object.keys(ORDER) as Name[]
 
 function supabaseStore(client: SupabaseClient): Store {
