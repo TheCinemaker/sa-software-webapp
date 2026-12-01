@@ -1,7 +1,7 @@
 import { company } from '@/lib/company'
 import { calculate, money, RATES, SURCHARGES } from '@/lib/crm/quote'
+import { day } from '@/lib/crm/format'
 import type { Currency, QuoteData, QuoteLine } from '@/lib/crm/types'
-import { day } from './ui'
 import './quote-sheet.css'
 
 const num = (value: number) => value.toLocaleString('hu-HU')
@@ -51,7 +51,7 @@ export function QuoteSheet({ number, date, validUntil, title, currency, data }: 
         <header className="q-head">
           <div className="q-brand">
             <b>SA</b>
-            <p><strong>{company.brand}</strong><span>Szoftver · Hálózat · Automatizálás</span></p>
+            <p><strong>{company.name}</strong><span>Szoftver · Hálózat · Automatizálás</span></p>
           </div>
           <div className="q-title">
             <span>Árajánlat</span>
@@ -64,7 +64,7 @@ export function QuoteSheet({ number, date, validUntil, title, currency, data }: 
           <div className="q-parties">
             <section>
               <h2>Ajánlatadó</h2>
-              <strong>{company.brand}</strong>
+              <strong>{company.name}</strong>
               <p>{company.owner} egyéni vállalkozó</p>
               <p>{company.zip} {company.city}, {company.street}</p>
               <p>Adószám: {company.taxNumber}</p>

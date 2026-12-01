@@ -14,7 +14,7 @@ export async function notifyNewRequest({ services, to, adminUrl }: { services: s
       headers: { authorization: `Bearer ${key}`, 'content-type': 'application/json' },
       body: JSON.stringify({
         // saját, hitelesített domain nélkül a Resend csak a fiók saját e-mail-címére kézbesít
-        from: process.env.NOTIFY_FROM || 'SA Software <onboarding@resend.dev>',
+        from: process.env.NOTIFY_FROM || 'SA Software and Network Solutions <onboarding@resend.dev>',
         to: process.env.NOTIFY_EMAIL || to,
         subject: 'Új ajánlatkérés érkezett a weboldalról',
         text: `Új ajánlatkérés érkezett.\n\nTéma: ${services.join(', ') || 'nincs megjelölve'}\n\nRészletek az adminban:\n${adminUrl}\n`,

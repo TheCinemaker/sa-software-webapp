@@ -1,8 +1,12 @@
 // Egy helyen az összes céges adat: itt módosítsd, az egész oldalon frissül.
 export const company = {
+  // rövid név a fejlécben és a címekben; a teljes márkanév ajánlaton, levélben, impresszumban
   brand: 'SA Software',
+  name: 'SA Software and Network Solutions',
   owner: 'Avar Szilveszter',
   email: 'sasoftandnet@gmail.com',
+  // ide jönnek az értesítők új ajánlatkérésről (a Resend-fiók saját címe)
+  inbox: 'sasoftandnet@gmail.com',
   zip: '9730',
   city: 'Kőszeg',
   street: 'Mélyút utca 10.',

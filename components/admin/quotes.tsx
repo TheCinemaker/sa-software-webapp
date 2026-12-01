@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { calculate, changeCurrency, DEFAULT_TAX_NOTE, money, nextQuoteNumber, priceOf, RATES, SURCHARGES } from '@/lib/crm/quote'
 import { QUOTE_STATUSES, type Currency, type Quote, type QuoteData, type QuoteLine } from '@/lib/crm/types'
+import { QuoteSend } from './quote-send'
 import { QuoteSheet } from './quote-sheet'
 import { day, Field, forgetUnsaved, localInput, NumberInput, Panel, Table, useAdmin, useUnsaved } from './ui'
 
@@ -49,6 +50,7 @@ export function QuoteEditor({ id, contactId }: { id?: string; contactId?: string
   const [query, setQuery] = useState('')
   const [dirty, setDirty] = useState(false)
   useUnsaved(dirty)
+  const [sending, setSending] = useState(false)
 
   const { currency } = head
   const result = calculate(data, currency)
@@ -112,6 +114,13 @@ export function QuoteEditor({ id, contactId }: { id?: string; contactId?: string
     window.setTimeout(() => printAs([existing?.number, data.client.company || data.client.name].filter(Boolean).join(' - ')), 100)
   }
 
+  // a levélben mindig a mentett ajánlat megy el
+  const openSend = async () => {
+    if (dirty && !(await save())) return
+    setSending(true)
+    window.scrollTo(0, 0)
+  }
+
   if (id && !existing) return <p className="a-empty">Ez az ajánlat nem található.</p>
 
   return (
@@ -122,6 +131,7 @@ export function QuoteEditor({ id, contactId }: { id?: string; contactId?: string
           <div className="a-actions">
             <button type="button" className="a-primary" onClick={save} disabled={!!existing && !dirty}>Mentés</button>
             <button type="button" onClick={print} disabled={!existing}>Nyomtatás / PDF</button>
+            <button type="button" onClick={openSend} disabled={!existing || sending}>Küldés e-mailben</button>
             {existing && <button type="button" className="a-danger" onClick={async () => {
               if (!window.confirm(`Törlöd: ${existing.number}?`)) return
               forgetUnsaved()
@@ -129,6 +139,12 @@ export function QuoteEditor({ id, contactId }: { id?: string; contactId?: string
             }}>Törlés</button>}
           </div>
         </div>
+
+        {sending && existing && !dirty && (
+          // elküldés után a szerver „elküldve” állapotba teszi a vázlatot, ezt itt is átvesszük
+          <QuoteSend quote={existing} close={() => setSending(false)}
+            sent={() => setHead((h) => (h.status === 'vázlat' ? { ...h, status: 'elküldve' } : h))} />
+        )}
 
         <Panel title="Adatok" actions={head.contact_id ? <button type="button" onClick={() => {
           if (window.confirm('A megrendelő mezőit felülírja az ügyfél adatlapjának mostani tartalma. Folytatod?')) change({ client: clientOf(head.contact_id) })

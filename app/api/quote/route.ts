@@ -62,7 +62,7 @@ export async function POST(request: Request) {
     if (isUuid(body.visitorId)) {
       await db.from('visitors').update({ contact_id: contactId }).eq('id', body.visitorId).is('contact_id', null)
     }
-    await notifyNewRequest({ services, to: company.email, adminUrl: `${company.url}/admin#keresek` })
+    await notifyNewRequest({ services, to: company.inbox, adminUrl: `${company.url}/admin#keresek` })
     return reply(200)
   } catch (error) {
     console.error('Ajánlatkérés mentése sikertelen:', error)

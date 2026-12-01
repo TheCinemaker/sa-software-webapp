@@ -17,12 +17,12 @@ export default function Impresszum() {
     <main className="legal wrap">
       <p className="eyebrow">JOGI INFORMÁCIÓK</p>
       <h1>Impresszum</h1>
-      <p className="legal-updated">Hatályos: 2026. november 30-tól</p>
+      <p className="legal-updated">Hatályos: 2026. december 1-től</p>
 
       <Section title="Szolgáltatói adatok">
         <dl>
           <dt>Szolgáltató neve</dt><dd>{company.owner} egyéni vállalkozó</dd>
-          <dt>Márkanév</dt><dd>{company.brand}</dd>
+          <dt>Márkanév</dt><dd>{company.name}</dd>
           <dt>Székhely</dt><dd>{company.zip} {company.city}, {company.street}</dd>
           <dt>Nyilvántartási szám</dt><dd>{company.registrationNumber}</dd>
           <dt>Nyilvántartó hatóság</dt><dd>Nemzeti Adó- és Vámhivatal (NAV), az egyéni vállalkozók nyilvántartása</dd>
@@ -36,7 +36,7 @@ export default function Impresszum() {
 
       <Section id="adatkezeles" title="Adatkezelési tájékoztató">
         <h3>1. Az adatkezelő</h3>
-        <p>Az adatkezelő {company.owner} egyéni vállalkozó (márkanév: {company.brand}). Elérhetőség: <a href={`mailto:${company.email}`}>{company.email}</a>, székhely: {company.zip} {company.city}, {company.street}.</p>
+        <p>Az adatkezelő {company.owner} egyéni vállalkozó (márkanév: {company.name}). Elérhetőség: <a href={`mailto:${company.email}`}>{company.email}</a>, székhely: {company.zip} {company.city}, {company.street}.</p>
         <p>Az adatkezelő a személyes adatokat az Európai Unió általános adatvédelmi rendelete (GDPR) és a vonatkozó magyar jogszabályok szerint kezeli.</p>
 
         <h3>2. Kapcsolatfelvétel és ajánlatkérés</h3>
@@ -59,6 +59,7 @@ export default function Impresszum() {
           <li><strong>Netlify, Inc.</strong> – a weboldal tárhelye és kiszolgálása.</li>
           <li><strong>Supabase, Inc.</strong> – az ajánlatkérések, ügyféladatok és – hozzájárulás esetén – látogatáskövetési adatok adatbázis-szolgáltatása.</li>
           <li><strong>Google</strong> – az adatkezelő által használt e-mail-szolgáltatás a megkeresések fogadására és megválaszolására.</li>
+          <li><strong>Resend</strong> – az árajánlatok és a rendszerértesítések e-mailes kiküldése (a címzett e-mail-címe és a levél tartalma). <a href="https://resend.com/legal/privacy-policy">Adatvédelmi tájékoztató</a></li>
         </ul>
         <p>A szolgáltatók a szolgáltatásuk nyújtásához szükséges mértékben kezelhetnek adatokat. Egyes szolgáltatók vagy al-adatfeldolgozóik az Európai Gazdasági Térségen kívül is kezelhetnek adatokat; ilyen adattovábbítás esetén az adatkezelő a GDPR V. fejezetében meghatározott, alkalmazandó garanciákra támaszkodik. A weboldal biztonságos működéséhez a tárhelyszolgáltató technikai naplókat is kezelhet, amelyek IP-címet tartalmazhatnak.</p>
 

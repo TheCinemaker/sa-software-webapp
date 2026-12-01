@@ -1,6 +1,7 @@
 'use client'
 
 import { createContext, useContext, useEffect, useState, type InputHTMLAttributes, type ReactNode } from 'react'
+import { day } from '@/lib/crm/format'
 import type { Store } from '@/lib/crm/store'
 import type { Database } from '@/lib/crm/types'
 
@@ -16,7 +17,7 @@ export const useAdmin = () => useContext(AdminContext)!
 
 export const when = (iso: string | null | undefined) =>
   iso ? new Date(iso).toLocaleString('hu-HU', { dateStyle: 'short', timeStyle: 'short' }) : '–'
-export const day = (iso: string | null | undefined) => (iso ? new Date(iso).toLocaleDateString('hu-HU') : '–')
+export { day }
 
 /** ISO időpont a dátummezők helyi idő szerinti értékévé: "2026-12-01T14:30". */
 export const localInput = (iso: string) => {
