@@ -145,13 +145,14 @@ export function ContactDetail({ id }: { id: string }) {
 
   const visitors = db.visitors.filter((v) => v.contact_id === id)
   const quotes = db.quotes.filter((q) => q.contact_id === id)
+  const invoices = db.invoices.filter((i) => i.contact_id === id)
 
   // hozzáférési kérelem teljesítéséhez: minden róla tárolt adat egy fájlban
   const exportData = () => {
     const ids = new Set(visitors.map((v) => v.id))
     const data = {
       ügyfél: contact, ajánlatkérések: db.quote_requests.filter((r) => r.contact_id === id), projektek: db.projects.filter((p) => p.contact_id === id),
-      előzmények: db.activities.filter((a) => a.contact_id === id), bérlések: db.rentals.filter((r) => r.contact_id === id), árajánlatok: quotes, látogatások: visitors, események: db.events.filter((e) => ids.has(e.visitor_id)),
+      előzmények: db.activities.filter((a) => a.contact_id === id), bérlések: db.rentals.filter((r) => r.contact_id === id), árajánlatok: quotes, számlák: invoices, látogatások: visitors, események: db.events.filter((e) => ids.has(e.visitor_id)),
     }
     const link = document.createElement('a')
     link.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }))
@@ -191,6 +192,39 @@ export function ContactDetail({ id }: { id: string }) {
       <Panel title="Árajánlatok">
         <Table empty="Még nincs árajánlat." head={['Szám', 'Tárgy', 'Összeg', 'Állapot']}
           rows={quotes.map((q) => ({ key: q.id, onClick: () => go(`#ajanlat/${q.id}`), cells: [q.number, q.title, money(Number(q.total), q.currency), q.status] }))} />
+      </Panel>
+
+
+      <Panel title="Számlák és fizetések">
+        <form className="a-form" onSubmit={async (event) => {
+          event.preventDefault()
+          const form = event.currentTarget
+          const f = Object.fromEntries(new FormData(form)) as Record<string, string>
+          const amount = Number(f.amount), paid = Number(f.paid_amount || 0)
+          if (!Number.isFinite(amount) || amount <= 0 || !Number.isFinite(paid) || paid < 0 || paid > amount) return
+          if (await run(() => store.insert('invoices', {
+            contact_id: id, project_id: f.project_id || null, invoice_number: f.invoice_number.trim(), title: f.title.trim(),
+            amount, currency: f.currency as 'HUF' | 'EUR', issued_at: f.issued_at || null, due_at: f.due_at || null,
+            paid_amount: paid, paid_at: f.paid_at || null, status: paid >= amount ? 'fizetve' : paid > 0 ? 'részben fizetve' : 'nyitott',
+            invoice_url: f.invoice_url || null, notes: f.notes || null,
+          }))) form.reset()
+        }}>
+          <Field label="Számlaszám"><input name="invoice_number" required /></Field>
+          <Field label="Megnevezés"><input name="title" required placeholder="Weboldal fejlesztés" /></Field>
+          <Field label="Kapcsolódó projekt"><select name="project_id"><option value="">– nincs –</option>{db.projects.filter(x => x.contact_id === id).map(x => <option key={x.id} value={x.id}>{x.title}</option>)}</select></Field>
+          <Field label="Összeg"><input name="amount" type="number" min="0.01" step="0.01" required /></Field>
+          <Field label="Pénznem"><select name="currency"><option>HUF</option><option>EUR</option></select></Field>
+          <Field label="Kiállítás dátuma"><input name="issued_at" type="date" /></Field>
+          <Field label="Fizetési határidő"><input name="due_at" type="date" /></Field>
+          <Field label="Eddig fizetve"><input name="paid_amount" type="number" min="0" step="0.01" defaultValue="0" /></Field>
+          <Field label="Utolsó fizetés dátuma"><input name="paid_at" type="date" /></Field>
+          <Field label="Számla PDF / online link" wide><input name="invoice_url" type="url" placeholder="https://…" /></Field>
+          <Field label="Megjegyzés" wide><input name="notes" /></Field>
+          <div className="a-actions a-wide"><button className="a-primary" type="submit">Számla rögzítése</button></div>
+        </form>
+        <Table empty="Még nincs rögzített számla." head={['Számlaszám','Megnevezés','Összeg','Fizetve','Hátralék','Határidő','Állapot']}
+          rows={invoices.map(i => ({key:i.id,cells:[i.invoice_number,i.title,money(Number(i.amount),i.currency),money(Number(i.paid_amount),i.currency),money(Math.max(0,Number(i.amount)-Number(i.paid_amount)),i.currency),i.due_at || '–',Number(i.paid_amount)>=Number(i.amount)?'fizetve':Number(i.paid_amount)>0?'részben fizetve':'nyitott']}))} />
+        <p className="a-meta">Kézi CRM-rögzítés. A Számlázz.hu-integráció később automatikusan tölti majd ezeket az adatokat.</p>
       </Panel>
 
       <Requests contactId={id} />
