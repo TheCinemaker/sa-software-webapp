@@ -320,3 +320,6 @@
   .a-head-actions button { flex: 1; }
   .admin .a-panel { padding: 15px; }
 }
+
+.admin input:not([type='checkbox']), .admin select, .admin textarea, .a-login input { border-radius: 7px; }
+.a-eur-total { margin-top: 5px !important; color: #d7e5ff !important; font-size: 15px !important; font-weight: 700; }
