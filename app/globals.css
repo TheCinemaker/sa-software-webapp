@@ -1833,15 +1833,17 @@ em {
 .about-hero .actions { margin-top: 2rem; }
 
 .c16 { width: 100%; max-width: 40rem; justify-self: end; }
-.c16-screen { container-type: inline-size; padding: 1.4rem; background: #b4a7e0; color: #14141a; }
-.c16-screen svg { display: block; width: 100%; height: auto; background: #f1efe8; }
-.c16-screen circle, .c16-screen rect { fill: none; stroke: #1658d6; stroke-width: 3; stroke-linecap: square; stroke-dasharray: 1.02; animation: c16-draw 1s linear var(--d) both; }
-.c16-code { display: grid; justify-items: start; gap: 1.5cqw; padding: 3cqw; background: #f1efe8; border-top: 2px solid #14141a; font-size: 2.5cqw; line-height: 1.25; }
-.c16-code span { white-space: nowrap; animation: c16-type calc(var(--n) * 0.032s) steps(var(--n)) var(--d) both; }
-.c16-cursor { width: 1em; height: 1em; background: #14141a; animation: c16-blink 1s steps(1) var(--d) infinite both; }
-.c16 figcaption { margin-top: 0.9rem; font-family: var(--mono); font-size: 0.72rem; color: var(--muted); }
-@keyframes c16-type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
-@keyframes c16-draw { from { stroke-dashoffset: 1.02; opacity: 0; } 1% { opacity: 1; } to { stroke-dashoffset: 0; opacity: 1; } }
+.c16-screen { padding: 4%; background: #000; border: 1px solid var(--line-strong); cursor: pointer; }
+/* 320×200 képpont, 40×25 karakter, mint az eredeti gépen */
+.c16-display { position: relative; aspect-ratio: 8 / 5; background: #000; }
+.c16-display canvas, .c16-display svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.c16-display canvas { image-rendering: pixelated; }
+.c16-display svg { fill: #fff; }
+.c16-cursor { animation: c16-blink 1s steps(1) infinite; }
+.c16-off { visibility: hidden; }
+.c16 figcaption { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; margin-top: 1rem; font-family: var(--mono); font-size: 1rem; color: var(--text); }
+.c16 figcaption button { min-width: 5.5rem; padding: 0.45rem 1rem; border: 1px solid var(--line-strong); background: transparent; color: var(--soft); font: inherit; font-size: 0.8rem; cursor: pointer; }
+.c16 figcaption button:hover { border-color: var(--accent); color: var(--text); }
 @keyframes c16-blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
 
 .about-path, .about-own { background: var(--bg-2); border-bottom: 1px solid var(--line); }
@@ -1897,7 +1899,6 @@ em {
 }
 @media (max-width: 620px) {
   .about-hero { padding-block: 5.5rem 3rem; }
-  .c16-screen { padding: 0.7rem; }
   .about-steps, .about-photos { grid-template-columns: minmax(0, 1fr); }
   .about-places li { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
 }
