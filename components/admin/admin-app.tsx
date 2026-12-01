@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
 import { createStore, type Store } from '@/lib/crm/store'
 import type { Database } from '@/lib/crm/types'
 import { ContactDetail, Contacts } from './contacts'
+import { Dashboard } from './dashboard'
 import { Prices } from './prices'
 import { Projects } from './projects'
 import { Rentals, today } from './rentals'
@@ -14,7 +15,7 @@ import { Requests } from './requests'
 import { AdminContext, confirmDiscard, forgetUnsaved, hasUnsaved } from './ui'
 
 const TABS = [
-  ['#ugyfelek', 'Ügyfelek'], ['#projektek', 'Projektek'], ['#berlesek', 'Bérlések'],
+  ['#attekintes', 'Áttekintés'], ['#ugyfelek', 'Ügyfelek'], ['#projektek', 'Projektek'], ['#berlesek', 'Bérlések'],
   ['#keresek', 'Ajánlatkérések'], ['#ajanlatok', 'Árajánlatok'], ['#arlista', 'Árlista'],
 ]
 
@@ -43,13 +44,13 @@ export function AdminApp() {
   const [signedIn, setSignedIn] = useState<boolean>()
   const [db, setDb] = useState<Database>()
   const [error, setError] = useState('')
-  const [hash, setHash] = useState('#ugyfelek')
+  const [hash, setHash] = useState('#attekintes')
 
-  const shown = useRef('#ugyfelek')
+  const shown = useRef('#attekintes')
 
   useEffect(() => {
     const read = () => {
-      const next = window.location.hash || '#ugyfelek'
+      const next = window.location.hash || '#attekintes'
       if (next !== shown.current && hasUnsaved()) {
         // maradás: a címsor visszaáll, a szerkesztett oldal nem töltődik újra
         if (!confirmDiscard()) return window.history.replaceState(null, '', shown.current)
@@ -110,6 +111,7 @@ export function AdminApp() {
 
   const [view, a, b] = hash.slice(1).split('/')
   const content =
+    view === 'attekintes' ? <Dashboard /> :
     view === 'keresek' ? <Requests /> :
     view === 'ugyfel' ? <ContactDetail key={a} id={a} /> :
     view === 'projektek' ? <Projects /> :
@@ -119,7 +121,7 @@ export function AdminApp() {
     view === 'arlista' ? <Prices /> : <Contacts />
   // ismeretlen vagy régi cím az ügyfelekhez visz
   const page = view === 'ajanlat' ? '#ajanlatok' : `#${view}`
-  const active = TABS.some(([h]) => h === page) ? page : '#ugyfelek'
+  const active = TABS.some(([h]) => h === page) ? page : '#attekintes'
 
   const fresh = db.quote_requests.filter((r) => r.status === 'új').length
   const late = db.rentals.filter((r) => rentalDue(r, today()).amount > 0).length
