@@ -13,8 +13,10 @@ export type QuoteRequest = {
 export type Project = {
   id: string; created_at: string; contact_id: string | null; title: string; status: string; value: number | null
   currency: Currency; start_date: string | null; due_date: string | null; done_date: string | null; notes: string | null
+  website_url: string | null; order_details: string | null
 }
 export type Activity = { id: string; created_at: string; contact_id: string; kind: string; body: string }
+export type Invoice = { id: string; created_at: string; contact_id: string; project_id: string | null; invoice_number: string; title: string; amount: number; currency: Currency; issued_at: string | null; due_at: string | null; paid_amount: number; paid_at: string | null; status: string; invoice_url: string | null; notes: string | null }
 export type PriceItem = {
   id: string; sort: number; section: string; name: string; unit: string
   price_huf: number | null; price_eur: number | null; is_from: boolean; active: boolean
@@ -47,7 +49,7 @@ export type TrackEvent = { id: number; created_at: string; visitor_id: string; k
 
 export type Tables = {
   contacts: Contact; quote_requests: QuoteRequest; projects: Project; activities: Activity
-  price_items: PriceItem; quotes: Quote; visitors: Visitor; events: TrackEvent; rentals: Rental
+  price_items: PriceItem; quotes: Quote; visitors: Visitor; events: TrackEvent; rentals: Rental; invoices: Invoice
 }
 export type Database = { [K in keyof Tables]: Tables[K][] } & {
   /** táblák, amelyeket még nem hoztak létre az adatbázisban */
