@@ -24,6 +24,7 @@ function ProjectForm({ project, contactId, close, onDirty }: { project?: Project
       title: f.title, contact_id: f.contact_id || null, status, currency: f.currency as Currency,
       value: f.value ? Number(f.value) : null, start_date: f.start_date || null, due_date: f.due_date || null,
       done_date: f.done_date || (status === 'kész' ? today() : null), notes: f.notes || null,
+      website_url: f.website_url || null, order_details: f.order_details || null,
     }
     if (await run(() => (project ? store.update('projects', project.id, row) : store.insert('projects', row)))) close()
   }
@@ -43,7 +44,9 @@ function ProjectForm({ project, contactId, close, onDirty }: { project?: Project
       <Field label="Kezdés"><input name="start_date" type="date" defaultValue={project?.start_date ?? ''} /></Field>
       <Field label="Határidő"><input name="due_date" type="date" defaultValue={project?.due_date ?? ''} /></Field>
       <Field label="Átadás"><input name="done_date" type="date" defaultValue={project?.done_date ?? ''} /></Field>
-      <Field label="Műszaki tartalom, jegyzetek" wide><textarea name="notes" rows={4} defaultValue={project?.notes ?? ''} /></Field>
+      <Field label="Ügyfél weboldala / éles URL" wide><input name="website_url" type="url" placeholder="https://…" defaultValue={project?.website_url ?? ''} /></Field>
+      <Field label="Megrendelt szolgáltatás / vállalt tartalom" wide><textarea name="order_details" rows={3} defaultValue={project?.order_details ?? ''} /></Field>
+      <Field label="Projektjegyzetek" wide><textarea name="notes" rows={4} defaultValue={project?.notes ?? ''} /></Field>
       <div className="a-actions a-wide">
         <button type="submit" className="a-primary">Mentés</button>
         <button type="button" onClick={close}>Mégse</button>
@@ -83,7 +86,7 @@ export function Projects({ contactId }: { contactId?: string }) {
                     <button type="button" className="a-cardtitle" onClick={() => open(p.id)}>{p.title}</button>
                     <span>{db.contacts.find((c) => c.id === p.contact_id)?.name ?? 'nincs ügyfél'}</span>
                     {p.value != null && <strong>{money(Number(p.value), p.currency)}</strong>}
-                    {p.due_date && <small>Határidő: {p.due_date}</small>}
+                    {p.due_date && <small>Határidő: {p.due_date}</small>}{p.website_url && <a href={p.website_url} target="_blank" rel="noreferrer">Weboldal ↗</a>}
                     <Select label={`${p.title} állapota`} value={p.status} options={PROJECT_STATUSES}
                       onChange={(next) => run(() => store.update('projects', p.id, {
                       status: next,
