@@ -87,7 +87,7 @@ export default async function ServicePage({ params }: Props) {
   }
 
   return (
-    <main>
+    <main className="sa-service">
       <JsonLd data={breadcrumbJsonLd(service.nav, path)} />
       <JsonLd data={serviceJsonLd(service.eyebrow, service.description, path)} />
 

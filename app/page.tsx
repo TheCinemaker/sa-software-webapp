@@ -1,185 +1,220 @@
+import Image from 'next/image'
 import Link from 'next/link'
-import { ContactBand, Ongoing } from '@/components/blocks'
-import { Reveal, ScrollHeadline, SystemChapters, type ChapterItem } from '@/components/scroll-effects'
-import { WorkSwitcher } from '@/components/work-switcher'
-import { Products, SideProject } from '@/components/products'
-import { huf, RENTAL } from '@/lib/rental'
-import { NetworkTiers } from '@/components/network-tiers'
 
-const chapters: ChapterItem[] = [
+const disciplines = [
   {
-    num: '01',
-    label: 'KÁBEL',
-    title: 'A fizikai alap.',
-    text: 'Hálózatépítés, strukturált kábelezés, rendezett rack. És a hibakeresés, amikor valami „néha nem megy”.',
-    links: [['/halozati-megoldasok', 'Hálózati megoldások']],
+    number: '01',
+    label: 'SOFTWARE ENGINEERING',
+    title: 'Digitális termékek, amelyek valódi munkát végeznek.',
+    copy: 'Egyedi webalkalmazások, ügyfélportálok, foglalási és jegyértékesítő rendszerek. Az üzleti folyamatból indulunk, nem egy sablonból.',
+    image: '/work/visitkoszeg-desktop.jpg',
+    alt: 'A VisitKőszeg digitális platform asztali felülete',
+    href: '/szoftverfejlesztes',
+    link: 'Szoftverfejlesztés',
+    tags: 'NEXT.JS / REACT / TYPESCRIPT / SUPABASE',
   },
   {
-    num: '02',
-    label: 'JEL',
-    title: 'Lefedettség és szem.',
-    text: 'A range extender nem helyettesíti a jól megválasztott, jó helyre szerelt access pointot. A kamera pedig a kábelt szereti: egy vezetéken kap áramot és adatot, és nem szakad le, amikor a legnagyobb szükség lenne rá.',
-    links: [
-      ['/wifi-rendszerek', 'Wi-Fi rendszerek'],
-      ['/kamerarendszerek', 'Kamerarendszerek'],
-    ],
+    number: '02',
+    label: 'NETWORK & IT INFRASTRUCTURE',
+    title: 'Láthatatlan alap. Megbízható működés.',
+    copy: 'Strukturált kábelezés, optikai hálózatok, switching, routing, VLAN és vállalati Wi-Fi. Megtervezve, kiépítve, dokumentálva.',
+    image: '/terep/rack-utana.jpg',
+    alt: 'Rendezett, dokumentált hálózati rack',
+    href: '/halozati-megoldasok',
+    link: 'Hálózati infrastruktúra',
+    tags: 'LAN / WLAN / VLAN / FIBER / ROUTING',
   },
   {
-    num: '03',
-    label: 'KÓD',
-    title: 'Appok, amik élesben futnak.',
-    text: 'Időpontfoglaló? Jegyeladás? QR-kódos pincér? Nincs lehetetlen! Ne csak egy landing oldalban gondolkodj: lentebb a saját, élesben futó munkáinkat látod.',
-    links: [
-      ['/webalkalmazasok', 'Webalkalmazások'],
-      ['/szoftverfejlesztes', 'Szoftverfejlesztés'],
-    ],
-  },
-  {
-    num: '04',
-    label: 'AUTOMATIZÁLÁS',
-    title: 'Magától megy.',
-    text: 'Számla, jegyküldés, beléptetés, self check-in: amit ma még kézzel intézel, azt ezentúl a rendszer végzi el helyetted. Neked marad idő arra, ami tényleg számít.',
-    links: [['/automatizalas', 'Automatizálás']],
+    number: '03',
+    label: 'SYSTEM INTEGRATION',
+    title: 'Amikor minden rendszer egy irányba dolgozik.',
+    copy: 'PMS és hoteltechnológia, API-kapcsolatok, QR-jegyek, önkiszolgáló folyamatok és automatizálás. Kevesebb kézi munka, átláthatóbb működés.',
+    image: '/terep/checkin.jpg',
+    alt: 'Digitális szállodai check-in megoldás',
+    href: '/automatizalas',
+    link: 'Rendszerintegráció',
+    tags: 'API / PMS / AUTOMATION / QR / PAYMENTS',
   },
 ]
 
-const steps = [
-  { num: '01', title: 'Elmondod', text: 'Mi a gond, mit szeretnél elérni. Kész specifikáció nem kell.' },
-  { num: '02', title: 'Írásos ajánlatot kapsz', text: 'Mit építünk meg, mi nincs benne, és mennyibe kerül.' },
-  { num: '03', title: 'Lépésenként haladunk', text: 'Mérföldkövekre bontva, így mindig látod, hol tartunk és miért fizetsz.' },
+const projects = [
+  {
+    name: 'Aurora Hacienda',
+    type: 'HOTEL DIGITAL EXPERIENCE',
+    description: 'Nemzetközi szállodai weboldal saját arculattal, többnyelvű foglalási folyamattal és QR-kódos visszaigazolással.',
+    image: '/work/hacienda-desktop.jpg',
+    alt: 'Aurora Hacienda hotel weboldal',
+    url: 'https://aurorahaciendazanzibar.com',
+    number: '01',
+    className: 'project-wide',
+  },
+  {
+    name: 'VisitKőszeg',
+    type: 'TOURISM PLATFORM',
+    description: 'Városi turisztikai platform programokkal, látnivalókkal, térképpel és digitális kioszk nézettel.',
+    image: '/work/visitkoszeg-desktop.jpg',
+    alt: 'VisitKőszeg turisztikai platform',
+    url: 'https://visitkoszeg.hu',
+    number: '02',
+    className: 'project-tall',
+  },
+  {
+    name: 'TheTicket',
+    type: 'TICKETING & ENTRY',
+    description: 'Online jegyértékesítés, fizetés, QR-jegy és digitális beléptetés egy összefüggő rendszerben.',
+    image: '/work/theticket-desktop.jpg',
+    alt: 'TheTicket jegyértékesítő rendszer',
+    url: 'https://irottko.netlify.app',
+    number: '03',
+    className: 'project-tall',
+  },
+  {
+    name: 'Orsolya-nap',
+    type: 'EVENT APPLICATION',
+    description: 'Fesztiválapp standtérképpel, kereshető kínálattal, programokkal és közönségszavazással.',
+    image: '/work/orsolya-desktop.jpg',
+    alt: 'Orsolya-napi vásár digitális alkalmazás',
+    url: 'https://orsolya.visitkoszeg.hu',
+    number: '04',
+    className: 'project-wide',
+  },
 ]
-
-const landingPoints = ['Professzionális kivitel', 'Egyedi tervezés, nem sablon', 'Nem AI-kinézet', 'Keresőoptimalizálás (SEO)']
 
 export default function Page() {
   return (
-    <main>
-      <section className="hero-apple" aria-labelledby="hero-title">
-        <div className="hero-backdrop" aria-hidden="true" />
-        <div className="wrap hero-inner">
-          <div>
-            <p className="eyebrow">SZOFTVERFEJLESZTÉS ÉS IT INFRASTRUKTÚRA</p>
-            <h1 id="hero-title" className="hero-title">
-              <span className="hero-word">Kódtól</span>
-              <span className="hero-word hero-word-accent">kábelig.</span>
-            </h1>
-          </div>
-          <div className="hero-pitch">
-            <p className="hero-hook">Webalkalmazás vagy hálózat kell? Megtervezzük és megépítjük.</p>
-            <p className="hero-lead">
-              Nem sablont adunk el. A vállalkozásodra szabjuk a rendszert, hogy több ügyfelet szolgálj ki kevesebb kézi munkával, és az átadás után sem hagyunk magadra.
-            </p>
-            <ul className="hero-chips" aria-label="Amiben segítünk">
-              <li>Időpontfoglaló</li>
-              <li>Online jegy</li>
-              <li>Ügyfélfiók</li>
-              <li>Hálózat és Wi-Fi</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <SystemChapters chapters={chapters} />
-
-      <section id="munkak" className="section section-work" aria-labelledby="work-title">
-        <div className="wrap">
-          <div className="section-head">
-            <p className="eyebrow">REFERENCIÁK</p>
-            <ScrollHeadline as="h2" id="work-title">Élesben fut.</ScrollHeadline>
-            <p>Nem látványterv. Mindegyiket megnyithatod most.</p>
-          </div>
-          <Reveal>
-            <WorkSwitcher />
-          </Reveal>
-        </div>
-      </section>
-
-      <section id="szoftverek" className="section section-products" aria-labelledby="products-title">
-        <div className="wrap">
-          <div className="section-head">
-            <p className="eyebrow">SAAS TERMÉKEK</p>
-            <ScrollHeadline as="h2" id="products-title">Saját szoftvereink.</ScrollHeadline>
-            <p>Saját fejlesztések, kész és még készülő állapotban. A demókat kipróbálhatod, a végleges változatot a te vállalkozásodra szabjuk.</p>
-          </div>
-          <Reveal>
-            <Products />
-            <SideProject />
-          </Reveal>
-        </div>
-      </section>
-
-      <section id="halozat" className="section section-tiers" aria-labelledby="tiers-title">
-        <div className="wrap">
-          <div className="section-head">
-            <p className="eyebrow">HÁLÓZAT</p>
-            <ScrollHeadline as="h2" id="tiers-title">A családi háztól a luxushotelig.</ScrollHeadline>
-            <p>Mindenkinek a feladathoz illő rendszert tervezünk és építünk meg.</p>
-          </div>
-          <Reveal>
-            <NetworkTiers more />
-          </Reveal>
-        </div>
-      </section>
-
-      <section id="most" className="section" aria-labelledby="now-title">
-        <div className="wrap">
-          <div className="section-head">
-            <p className="eyebrow">ÚJDONSÁG</p>
-            <ScrollHeadline as="h2" id="now-title">Frissen élesedett.</ScrollHeadline>
-          </div>
-          <Reveal>
-            <Ongoing />
-          </Reveal>
-        </div>
-      </section>
-
-      <section id="arak" className="section" aria-labelledby="price-title">
-        <div className="wrap">
-          <div className="section-head">
-            <p className="eyebrow">ÁRAK</p>
-            <ScrollHeadline as="h2" id="price-title">Mibe kerül?</ScrollHeadline>
-            <p>Amennyibe a te feladatod. Ezt még a munka előtt megtudod, írásban.</p>
-          </div>
-          <Reveal>
-            <ol className="price-steps">
-              {steps.map((s) => (
-                <li key={s.num}>
-                  <span>{s.num}</span>
-                  <h3>{s.title}</h3>
-                  <p>{s.text}</p>
-                </li>
-              ))}
-            </ol>
-          </Reveal>
-          <Reveal delay={100}>
-            <div className="price-landing">
-              <div>
-                <h3>Egyoldalas landing page</h3>
-                <p>Egy oldal, egy cél. Minden más egyedi: webalkalmazás, hálózat, Wi-Fi.</p>
-                <ul>
-                  {landingPoints.map((p) => (
-                    <li key={p}>{p}</li>
-                  ))}
-                </ul>
-              </div>
-              <div className="price-side">
-                <strong>249 900 Ft</strong>
-                <Link href="/ajanlatkeres">
-                  <span>Kérek ajánlatot</span>
-                  <i aria-hidden="true">→</i>
-                </Link>
-              </div>
+    <main className="sa-v2-home">
+      <section className="v2-hero">
+        <Image className="v2-hero-image" src="/hero-poster.jpg" alt="SA Software and Network Solutions – technológiai infrastruktúra" fill priority sizes="100vw" />
+        <div className="v2-hero-shade" />
+        <div className="v2-hero-inner">
+          <div className="v2-eyebrow"><span className="v2-live-dot" /> INDEPENDENT TECHNOLOGY PARTNER <span>·</span> HUNGARY / AUSTRIA</div>
+          <h1>We build what<br /><span>moves business.</span></h1>
+          <div className="v2-hero-foot">
+            <p>Szoftver. Hálózat. Rendszerintegráció.<br />A digitális ötlettől a stabil működésig.</p>
+            <div className="v2-hero-actions">
+              <Link href="/ajanlatkeres" className="v2-button v2-button-accent">Indítsunk projektet <span>↗</span></Link>
+              <a href="#szakteruletek" className="v2-scroll-link">Fedezd fel <span>↓</span></a>
             </div>
-            <Link className="price-rental" href="/berelheto-weboldal">
-              <span>Inkább bérelnéd?</span>
-              <p>Weboldal {huf(RENTAL.setup)} belépő díjjal, havi {huf(RENTAL.monthly)}-ért, {RENTAL.minMonths} hónap hűségidővel.</p>
-              <i aria-hidden="true">→</i>
-            </Link>
-          </Reveal>
+          </div>
+          <div className="v2-hero-index"><span>SA / 2026</span><span>SOFTWARE AND NETWORK SOLUTIONS</span><span>SCROLL TO EXPLORE ↓</span></div>
         </div>
       </section>
 
-      <ContactBand />
+      <section className="v2-statement">
+        <div className="v2-section-kicker">01 — THE BIG PICTURE</div>
+        <div className="v2-statement-grid">
+          <h2>Nem különálló<br />megoldásokat.<br /><em>Összefüggő</em><br /><em>rendszereket.</em></h2>
+          <div className="v2-statement-copy">
+            <p className="v2-statement-lead">A jó technológia nem attól jó, hogy látványos. Hanem attól, hogy minden nap megbízhatóan működik.</p>
+            <p>Az alkalmazás, a hálózat és a fizikai infrastruktúra ugyanannak a rendszernek a része. Mi a teljes képet nézzük – a tervezéstől a kivitelezésen át az éles működésig.</p>
+            <Link href="/rolunk" className="v2-inline-link">Ismerd meg az SA-t <span>↗</span></Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="v2-disciplines" id="szakteruletek">
+        <div className="v2-section-top">
+          <div><div className="v2-section-kicker">02 — WHAT WE DO</div><h2>Három szakterület.<br /><em>Egy gondolkodásmód.</em></h2></div>
+          <p>Önállóan is erős területek. Együtt valódi versenyelőny.</p>
+        </div>
+        <div className="v2-discipline-list">
+          {disciplines.map((item) => (
+            <article className="v2-discipline" key={item.number}>
+              <div className="v2-discipline-visual">
+                <Image src={item.image} alt={item.alt} fill sizes="(max-width: 760px) 100vw, 58vw" />
+                <span className="v2-image-index">{item.number} / 03</span>
+              </div>
+              <div className="v2-discipline-copy">
+                <div className="v2-section-kicker">{item.label}</div>
+                <h3>{item.title}</h3>
+                <p>{item.copy}</p>
+                <div className="v2-tags">{item.tags}</div>
+                <Link className="v2-inline-link" href={item.href}>{item.link} <span>↗</span></Link>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="v2-work" id="referenciak">
+        <div className="v2-section-top">
+          <div><div className="v2-section-kicker">03 — SELECTED WORK</div><h2>Valódi projektek.<br /><em>Éles rendszerek.</em></h2></div>
+          <p>Nem látványtervek. Olyan digitális megoldások, amelyeket emberek használnak a mindennapokban.</p>
+        </div>
+        <div className="v2-project-grid">
+          {projects.map((project) => (
+            <a className={`v2-project ${project.className}`} href={project.url} target="_blank" rel="noreferrer" key={project.number}>
+              <div className="v2-project-image">
+                <Image src={project.image} alt={project.alt} fill sizes="(max-width: 760px) 100vw, 50vw" />
+                <span className="v2-project-open">↗</span>
+              </div>
+              <div className="v2-project-meta"><span>{project.number} / 04</span><span>{project.type}</span></div>
+              <div className="v2-project-caption"><h3>{project.name}</h3><p>{project.description}</p></div>
+            </a>
+          ))}
+        </div>
+        <div className="v2-work-bottom"><span>SELECTED DIGITAL PRODUCTS & SYSTEMS</span><span>MORE PROJECTS IN PROGRESS ↗</span></div>
+      </section>
+
+      <section className="v2-products">
+        <div className="v2-products-copy">
+          <div className="v2-section-kicker">04 — OUR OWN PRODUCTS</div>
+          <h2>Nem csak ügyfeleknek építünk.<br /><em>Saját rendszereket is.</em></h2>
+          <p>A fejlesztési tapasztalatból önálló termékek születnek: célzott eszközök, amelyek egy-egy iparág valós problémáira adnak választ.</p>
+          <Link href="/ajanlatkeres" className="v2-inline-link">Beszéljünk az ötletedről <span>↗</span></Link>
+        </div>
+        <div className="v2-product-stack">
+          <article className="v2-product-card">
+            <span className="v2-product-number">PRODUCT / 01</span>
+            <div className="v2-product-mark">V<span>D</span></div>
+            <div><h3>VoltDesk</h3><p>Mini CRM és munkanapló villanyszerelőknek. Feladatok, fotók, jegyzetek – egy helyen.</p></div>
+            <span className="v2-product-status">IN DEVELOPMENT</span>
+          </article>
+          <article className="v2-product-card">
+            <span className="v2-product-number">PRODUCT / 02</span>
+            <div className="v2-product-mark product-mark-ticket">T<span>↗</span></div>
+            <div><h3>Digital Operations</h3><p>Jegyértékesítés, beléptetés és adminisztráció összekapcsolt digitális folyamatai.</p></div>
+            <span className="v2-product-status">MODULAR SYSTEMS</span>
+          </article>
+        </div>
+      </section>
+
+      <section className="v2-field">
+        <div className="v2-field-image">
+          <Image src="/terep/rack-elotte.jpg" alt="Hálózati rack a rendezés előtt" fill sizes="(max-width: 760px) 100vw, 50vw" />
+          <span>BEFORE</span>
+        </div>
+        <div className="v2-field-image">
+          <Image src="/terep/rack-utana.jpg" alt="Rendezett hálózati rack a kivitelezés után" fill sizes="(max-width: 760px) 100vw, 50vw" />
+          <span>AFTER</span>
+        </div>
+        <div className="v2-field-overlay">
+          <div className="v2-section-kicker">05 — BUILT IN THE REAL WORLD</div>
+          <h2>A digitális világ<br />fizikai alapokon áll.</h2>
+          <p>Helyszíni felmérés. Precíz kivitelezés. Átlátható dokumentáció. A részletek számítanak.</p>
+          <Link href="/halozati-megoldasok" className="v2-button v2-button-light">Nézd meg a hálózati megoldásokat <span>↗</span></Link>
+        </div>
+      </section>
+
+      <section className="v2-process">
+        <div className="v2-section-kicker">06 — HOW WE WORK</div>
+        <div className="v2-process-head"><h2>Átgondolt folyamat.<br /><em>Kiszámítható eredmény.</em></h2><p>A projekt nem az első kódsorral vagy az első kábel behúzásával kezdődik. Hanem azzal, hogy pontosan értjük, mire van szükség.</p></div>
+        <div className="v2-process-grid">
+          <article><span>01</span><h3>Felmérés</h3><p>Üzleti célok, környezet, igények és műszaki korlátok.</p></article>
+          <article><span>02</span><h3>Tervezés</h3><p>Architektúra, technológia, ütemezés és tiszta műszaki tartalom.</p></article>
+          <article><span>03</span><h3>Megvalósítás</h3><p>Fejlesztés, telepítés, integráció és ellenőrzés.</p></article>
+          <article><span>04</span><h3>Támogatás</h3><p>Dokumentált átadás, karbantartás és továbbfejlesztés.</p></article>
+        </div>
+      </section>
+
+      <section className="v2-contact" id="kapcsolat">
+        <div className="v2-contact-orbit" aria-hidden="true" />
+        <div className="v2-section-kicker">07 — LET’S BUILD SOMETHING THAT WORKS</div>
+        <h2>Van egy projekted?<br /><em>Rakjuk össze.</em></h2>
+        <p>Mondd el, mit szeretnél megoldani. Megnézzük a lehetőségeket, és adunk egy világos műszaki irányt.</p>
+        <Link href="/ajanlatkeres" className="v2-button v2-button-accent">Projekt egyeztetése <span>↗</span></Link>
+        <div className="v2-contact-foot"><span>SA SOFTWARE AND NETWORK SOLUTIONS</span><span>KŐSZEG · HUNGARY · WORKING WORLDWIDE</span></div>
+      </section>
     </main>
   )
 }
