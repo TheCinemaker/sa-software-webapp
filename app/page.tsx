@@ -22,7 +22,6 @@ export default function Page() {
   return (
     <main className="sa-home">
       <section className="sa-hero" aria-labelledby="hero-title">
-        <div className="sa-hero-orbit" aria-hidden="true"><span /><span /><span /></div>
         <div className="wrap sa-hero-content">
           <p className="sa-kicker sa-reveal">SOFTWARE ENGINEERING · NETWORKING · INTEGRATION</p>
           <h1 id="hero-title" className="sa-hero-title">
@@ -83,11 +82,9 @@ export default function Page() {
           <div className="sa-story-sticky">
             <div className="sa-story-screen">
               <Image src="/terep/rack-utana.jpg" alt="Dokumentált hálózati infrastruktúra" width={1200} height={900} sizes="(max-width: 900px) 100vw, 52vw" />
-              <div className="sa-screen-overlay">
+              <div className="sa-photo-caption">
                 <span>SA / INFRASTRUCTURE</span>
-                <div className="sa-signal"><i /><i /><i /><i /><i /><i /><i /><i /></div>
-                <strong>CONNECTED<br />BY DESIGN.</strong>
-                <small>NETWORK STATUS · OPERATIONAL</small>
+                <span>Tervezés · Kivitelezés · Dokumentáció</span>
               </div>
             </div>
           </div>
