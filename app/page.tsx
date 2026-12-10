@@ -1,12 +1,10 @@
 import Link from 'next/link'
 import { ContactBand, Ongoing } from '@/components/blocks'
-import { Faults, Installs } from '@/components/field-work'
 import { Reveal, ScrollHeadline, SystemChapters, type ChapterItem } from '@/components/scroll-effects'
 import { WorkSwitcher } from '@/components/work-switcher'
 import { Products, SideProject } from '@/components/products'
 import { huf, RENTAL } from '@/lib/rental'
 import { NetworkTiers } from '@/components/network-tiers'
-import { RackCompare } from '@/components/rack-compare'
 
 const chapters: ChapterItem[] = [
   {
@@ -118,37 +116,7 @@ export default function Page() {
             <p>Mindenkinek a feladathoz illő rendszert tervezünk és építünk meg.</p>
           </div>
           <Reveal>
-            <NetworkTiers />
-          </Reveal>
-        </div>
-      </section>
-
-      <section id="rack" className="section section-rack" aria-labelledby="rack-title">
-        <div className="wrap rack-grid">
-          <div>
-            <p className="eyebrow">RACKRENDEZÉS</p>
-            <ScrollHeadline as="h2" id="rack-title">Rendet csinálunk a rackben is.</ScrollHeadline>
-            <p>Kábelrengetegben a hibát órákig keresed. Rendezett szekrényben látod, mi hova megy, és bővíteni sem rémálom.</p>
-            <p className="rack-hint">Húzd el a csúszkát: ugyanaz a szekrény, előtte és utána.</p>
-          </div>
-          <Reveal>
-            <RackCompare />
-          </Reveal>
-        </div>
-      </section>
-
-      <section id="terep" className="section section-field" aria-labelledby="field-title">
-        <div className="wrap">
-          <div className="section-head">
-            <p className="eyebrow">TEREPMUNKA</p>
-            <ScrollHeadline as="h2" id="field-title">A hiba a részletekben van.</ScrollHeadline>
-            <p>Saját képek a terepről: hibakeresés, beüzemelés, kiépítés.</p>
-          </div>
-          <Reveal>
-            <Faults />
-          </Reveal>
-          <Reveal delay={100}>
-            <Installs />
+            <NetworkTiers more />
           </Reveal>
         </div>
       </section>
@@ -156,8 +124,8 @@ export default function Page() {
       <section id="most" className="section" aria-labelledby="now-title">
         <div className="wrap">
           <div className="section-head">
-            <p className="eyebrow">FOLYAMATBAN</p>
-            <ScrollHeadline as="h2" id="now-title">Most ezen dolgozunk.</ScrollHeadline>
+            <p className="eyebrow">ÚJDONSÁG</p>
+            <ScrollHeadline as="h2" id="now-title">Frissen élesedett.</ScrollHeadline>
           </div>
           <Reveal>
             <Ongoing />

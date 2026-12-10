@@ -33,7 +33,16 @@ function ProofBlock({ kind }: { kind: Proof }) {
     rental: ['Mennyibe kerül?', <RentalPricing key="b" />],
     work: ['Élesben futó munkáink', <WorkSwitcher key="w" />],
     tiers: ['A családi háztól a luxushotelig', <NetworkTiers key="r" />],
-    rack: ['Rackrendezés: előtte és utána', <RackCompare key="x" />],
+    rack: [
+      'Rackrendezés: előtte és utána',
+      <div key="x" className="rack-grid">
+        <div>
+          <p>Kábelrengetegben a hibát órákig keresed. Rendezett szekrényben látod, mi hova megy, és bővíteni sem rémálom.</p>
+          <p className="rack-hint">Húzd el a csúszkát: ugyanaz a szekrény, előtte és utána.</p>
+        </div>
+        <RackCompare />
+      </div>,
+    ],
     network: [
       'Jelerősítő-káoszból egy hálózat',
       <div key="n" className="story">
@@ -48,7 +57,7 @@ function ProofBlock({ kind }: { kind: Proof }) {
     cameras: ['Kiépítés és bontás', <Installs key="c" only={['build', 'removal']} />],
     hotel: ['Önkiszolgálás a gyakorlatban', <Installs key="h" only={['hotel']} />],
     terep: ['Képek a terepről', <Installs key="t" />],
-    ongoing: ['Most ezen dolgozunk', <Ongoing key="o" />],
+    ongoing: ['Frissen élesedett', <Ongoing key="o" />],
   }
   const [title, content] = blocks[kind]
   return (
@@ -107,7 +116,7 @@ export default async function ServicePage({ params }: Props) {
       <section className="section section-tight" aria-label="Mit tartalmaz">
         <ul className="features wrap">
           {service.features.map((f) => (
-            <li key={f.title}><ScrollHeadline>{f.title}</ScrollHeadline><p>{f.text}</p></li>
+            <li key={f.title}><h2>{f.title}</h2><p>{f.text}</p></li>
           ))}
         </ul>
       </section>

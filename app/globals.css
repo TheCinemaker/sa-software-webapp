@@ -97,7 +97,7 @@ em {
     90deg,
     #f5f5f7 calc(var(--scroll-p, 1) * 128% - 28%),
     #2997ff calc(var(--scroll-p, 1) * 128% - 16%),
-    #3a3a3f calc(var(--scroll-p, 1) * 128%)
+    #6e6e78 calc(var(--scroll-p, 1) * 128%)
   );
   -webkit-background-clip: text;
   background-clip: text;
@@ -460,7 +460,7 @@ em {
 .hero-pitch {
   max-width: 34rem;
   margin-top: 2rem;
-  animation: hero-pitch-in 1.2s cubic-bezier(0.16, 1, 0.3, 1) 1.1s both;
+  animation: hero-pitch-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
 }
 .hero-hook {
   font-size: clamp(1.3rem, min(2vw, 3.6svh), 1.85rem);
@@ -475,7 +475,7 @@ em {
 .hero-chips li { padding: 0.35rem 0.75rem; border: 1px solid var(--line); font-family: var(--mono); font-size: 0.72rem; color: var(--soft); }
 
 @keyframes hero-pitch-in {
-  from { opacity: 0; transform: translateX(3rem); }
+  from { opacity: 0; transform: translateY(1rem); }
   to { opacity: 1; transform: none; }
 }
 
@@ -736,7 +736,7 @@ em {
 /* Munkák (lapos, éles stúdió-megjelenés) */
 .work-tabs {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   border: 1px solid var(--line);
   border-bottom: 0;
 }
@@ -1671,11 +1671,6 @@ em {
   .hero-word { font-size: clamp(2.3rem, 12vw, 4.4rem); }
   .hero-apple .actions .btn { width: 100%; }
   .hero-apple .actions .btn span { flex: 1; }
-  .work-tabs { grid-template-columns: repeat(2, 1fr); }
-  .work-tabs button { padding: 0.85rem 0.65rem; }
-  .work-tabs button:nth-child(odd) { border-left: 0; }
-  .work-tabs button:nth-child(n + 3) { border-top: 1px solid var(--line); }
-  .work-tabs button:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .work-tabs strong { font-size: 0.85rem; }
   .work-tabs span { display: none; }
   .work-visual { padding: 1.15rem; }
@@ -1744,7 +1739,7 @@ em {
 .ongoing-link:hover { background: var(--text); color: #000; }
 .ongoing article ul.ongoing-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: auto; }
 @media (min-width: 961px) {
-  #most { display: flex; flex-direction: column; justify-content: center; min-height: 100svh; padding-block: min(6rem, 10.5svh) min(2.5rem, 4svh); scroll-margin-top: 0; }
+  #most { padding-block: min(6rem, 10.5svh) min(4rem, 6svh); }
   #most .section-head { gap: 0.4rem; margin-bottom: min(1.75rem, 3svh); }
   #most h2 { font-size: min(3.6rem, 7svh); }
   #most .ongoing article { gap: min(0.85rem, 1.5svh); padding: min(2rem, 3.2svh) 2rem; }
@@ -1952,3 +1947,62 @@ em {
   .about-places li { grid-template-columns: auto minmax(0, 1fr); gap: 0.25rem 0.75rem; }
   .about-work { grid-column: 1 / -1; }
 }
+
+/* ---------- görgethetőség, olvashatóság ---------- */
+.ongoing { grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); }
+.ongoing article:only-child { max-width: 46rem; }
+.work-tabs button { padding: 1rem 1.1rem; }
+.footer nav, .footer-brand, .footer-legal { color: var(--soft); }
+.form-more summary { cursor: pointer; padding: 0.8rem 1rem; border: 1px solid var(--line-strong); font-size: 0.9rem; font-weight: 600; color: var(--soft); }
+.form-more summary:hover { color: var(--text); border-color: var(--accent); }
+.form-more > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr)); gap: 1rem; padding-top: 1rem; }
+
+/* asztali gépen a referenciák egy képernyőre férnek */
+@media (min-width: 961px) {
+  .section.section-work { padding-block: min(5.5rem, 10svh) min(2.5rem, 4svh); }
+  .section-work .section-head { gap: 0.3rem; margin-bottom: min(1.25rem, 2svh); }
+  .section-work .section-head h2 { font-size: min(3.2rem, 6svh); }
+  .section-work .work-visual { gap: 0.75rem; padding: 0.9rem 1.25rem 1.25rem; }
+  .section-work .work-toolbar { padding-bottom: 0.6rem; }
+  .section-work .work-info { gap: min(1.1rem, 1.6svh); padding: 1.25rem 1.75rem; }
+  .section-work .work-lead { font-size: 1.02rem; }
+  .section-work .work-info li { padding-block: min(0.55rem, 0.8svh); font-size: 0.86rem; }
+  .section-work .work-info li::before { top: 1.05rem; }
+  .section-work .work-stat strong { font-size: 1.8rem; }
+  .section-work .section-head { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 2rem; align-items: end; max-width: none; }
+  .section-work .section-head .eyebrow { grid-column: 1 / -1; }
+  .section-work .work-tabs button { padding-block: min(0.8rem, 1.4svh); }
+  .section-work .work-gallery { grid-template-columns: minmax(0, 1fr) min(11rem, 19svh); }
+}
+
+@media (max-width: 760px) {
+  /* a fülek egy sorban lapozhatók */
+  .work-tabs { display: flex; overflow-x: auto; scrollbar-width: none; }
+  .work-tabs button { flex: 0 0 auto; padding: 0.85rem 1rem; }
+  .work-tabs strong { font-size: 0.9rem; }
+  .work-tabs span { display: none; }
+  /* a telefonos kép telefon méretű marad */
+  .work-gallery .shot-mobile { width: min(100%, 13rem); margin-inline: auto; }
+  /* kártyasorok: oldalra lapozhatók, hogy ne legyen kilométeres az oldal */
+  .products, .tiers, .price-steps { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; gap: 0.75rem; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); }
+  .products > *, .tiers > *, .price-steps > * { flex: 0 0 83%; scroll-snap-align: start; }
+  .rail-label { font-size: 0.66rem; letter-spacing: 0; }
+  .footer nav a, .footer address a { padding-block: 0.45rem; }
+  .footer-legal a { display: inline-block; padding-block: 0.45rem; }
+  .to-top { right: 0.6rem; bottom: 0.6rem; width: 2.5rem; height: 2.5rem; }
+}
+
+.tiers-more { margin-top: 1.25rem; }
+.tiers-more a { color: var(--accent); font-weight: 600; }
+.tiers-more a:hover { text-decoration: underline; }
+.footer address a { color: var(--soft); }
+
+/* telefonon a sütisáv ne takarja el a fél képernyőt */
+@media (max-width: 620px) {
+  .consent { gap: 0.6rem; padding: 0.8rem 0.9rem; }
+  .consent h2 { margin-bottom: 0.2rem; font-size: 0.85rem; }
+  .consent p { font-size: 0.72rem; line-height: 1.45; }
+  .consent-actions button { flex: 1; padding-block: 0.6rem; }
+}
+
+.section-head + .rack-grid { align-items: start; }

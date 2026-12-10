@@ -90,11 +90,16 @@ export function QuoteForm() {
       <label className="field">Név *<input name="name" required maxLength={120} autoComplete="name" /></label>
       <label className="field">Telefonszám *<input name="phone" type="tel" required maxLength={40} autoComplete="tel" /></label>
       <label className="field">E-mail *<input name="email" type="email" required maxLength={160} autoComplete="email" /></label>
-      <label className="field">Település<input name="city" maxLength={120} autoComplete="address-level2" /></label>
-      <label className="field">Cégnév<input name="company" maxLength={160} autoComplete="organization" /></label>
-      <label className="field">Adószám (cég esetén)<input name="taxNumber" maxLength={40} /></label>
-      <label className="field">Mikorra kellene?<input name="deadline" maxLength={120} /></label>
-      <label className="field">Tervezett keret<input name="budget" maxLength={120} /></label>
+      <details className="form-more wide">
+        <summary>Cégadatok, határidő, keret (nem kötelező)</summary>
+        <div>
+          <label className="field">Település<input name="city" maxLength={120} autoComplete="address-level2" /></label>
+          <label className="field">Cégnév<input name="company" maxLength={160} autoComplete="organization" /></label>
+          <label className="field">Adószám (cég esetén)<input name="taxNumber" maxLength={40} /></label>
+          <label className="field">Mikorra kellene?<input name="deadline" maxLength={120} /></label>
+          <label className="field">Tervezett keret<input name="budget" maxLength={120} /></label>
+        </div>
+      </details>
 
       <label className="honey" aria-hidden="true">Weboldal<input name="website" tabIndex={-1} autoComplete="off" /></label>
 

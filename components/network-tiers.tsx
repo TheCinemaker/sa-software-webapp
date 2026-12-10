@@ -18,7 +18,8 @@ const tiers = [
   },
 ]
 
-export function NetworkTiers() {
+/** more: a főoldalon a rendbetételek és terepképek oldalára is visz */
+export function NetworkTiers({ more = false }: { more?: boolean }) {
   return (
     <>
       <ol className="tiers">
@@ -40,6 +41,11 @@ export function NetworkTiers() {
           </li>
         ))}
       </ol>
+      {more && (
+        <p className="tiers-more">
+          <Link href="/halozati-megoldasok">Rackrendezés előtte–utána, valódi hibák és terepképek →</Link>
+        </p>
+      )}
       <div className="tiers-foot">
         <p>
           <strong>Komplett tervezés és kivitelezés.</strong> Egyedi árazás, a részleteket megbeszéljük.

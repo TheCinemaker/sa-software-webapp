@@ -14,11 +14,12 @@ export function SplitButton({ href, children, ghost = false }: { href: string; c
     : <a className={className} href={href}>{content}</a>
 }
 
-// Futó munkák, az ügyfél megnevezése nélkül. Ha egy oldal élesedett, add meg az url mezőt.
+// Legfrissebb és futó munkák. Ha egy oldal élesedett, add meg az url mezőt.
 const ongoing: { title: string; status: string; progress?: number; url?: string; text: string; done: string[]; next?: string; tags: string[] }[] = [
   {
     title: 'Rendezvény jegyoldala, a kapuig',
-    status: 'Hamarosan élesedik',
+    status: 'December 6. óta élesben',
+    url: 'https://irottko.netlify.app',
     text: 'Egy zenés esemény teljes jegyrendszere: vásárlástól a beléptetésig, saját kezelőfelülettel.',
     done: [
       'Online kártyás fizetés és automatikus számla',
@@ -26,19 +27,6 @@ const ongoing: { title: string; status: string; progress?: number; url?: string;
       'Beléptető szkenner, amely internet nélkül is működik',
     ],
     tags: ['React', 'Supabase', 'Barion', 'Számlázz.hu'],
-  },
-  {
-    title: 'Butikhotel nyolcnyelvű weboldala',
-    status: 'Kb. 70% kész',
-    progress: 70,
-    text: 'Közvetlen megkeresésekre épített szállodai oldal, saját arculattal és képekkel.',
-    done: [
-      'Nyolc nyelv, a jobbról balra írt arab is',
-      'Foglalási érdeklődés saját dátumválasztóval',
-      'Alapos keresőoptimalizálás',
-    ],
-    next: 'Még készül: foglalási rendszer és admin felület.',
-    tags: ['Astro', 'Többnyelvű', 'SEO'],
   },
 ]
 

@@ -36,6 +36,22 @@ const projects: Project[] = [
     extra: { src: '/work/kiosk.jpg', label: 'Kioszk mód' },
   },
   {
+    id: 'hacienda',
+    name: 'Aurora Hacienda',
+    kind: 'Szállodai oldal',
+    domain: 'aurorahaciendazanzibar.com',
+    url: 'https://aurorahaciendazanzibar.com',
+    lead: 'Butikhotel weboldala Zanzibáron, saját arculattal: a vendég körbenéz, és a nyitóoldalról kér foglalást.',
+    facts: [
+      'Nyolc nyelven, a jobbról balra írt arab is',
+      'Foglalási kérés saját dátumválasztóval',
+      'Szobák, étterem, élmények és utazási információk',
+      'Telefonra szabott nézet',
+    ],
+    desktop: '/work/hacienda-desktop.jpg',
+    mobile: '/work/hacienda-mobile.jpg',
+  },
+  {
     id: 'orsolya',
     name: 'Orsolya-nap',
     kind: 'Fesztivál app',
