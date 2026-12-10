@@ -78,6 +78,28 @@ export default function Page() {
         </div>
       </section>
 
+      <section className="sa-story-section">
+        <div className="wrap sa-story-layout">
+          <div className="sa-story-sticky">
+            <div className="sa-story-screen">
+              <Image src="/terep/rack-utana.jpg" alt="Dokumentált hálózati infrastruktúra" width={1200} height={900} sizes="(max-width: 900px) 100vw, 52vw" />
+              <div className="sa-screen-overlay">
+                <span>SA / INFRASTRUCTURE</span>
+                <div className="sa-signal"><i /><i /><i /><i /><i /><i /><i /><i /></div>
+                <strong>CONNECTED<br />BY DESIGN.</strong>
+                <small>NETWORK STATUS · OPERATIONAL</small>
+              </div>
+            </div>
+          </div>
+          <div className="sa-story-copy">
+            <article><span>01 / ARCHITECTURE</span><h3>Először a teljes rendszert látjuk.</h3><p>Felmérjük a környezetet, a felhasználókat, az adatfolyamokat és a műszaki korlátokat. A jó megoldás a megfelelő tervezéssel kezdődik.</p></article>
+            <article><span>02 / ENGINEERING</span><h3>Az elemek összeállnak.</h3><p>Hardver, hálózat, alkalmazás és külső szolgáltatások egy átgondolt architektúrában kapcsolódnak össze.</p></article>
+            <article><span>03 / DEPLOYMENT</span><h3>Nem csak elkészül. Működik.</h3><p>Telepítés, konfigurálás, tesztelés és dokumentáció. A rendszer átadásakor nem maradnak nyitott kérdések.</p></article>
+            <article><span>04 / CONTINUITY</span><h3>A támogatás az átadás után is tart.</h3><p>Hibajavítás, karbantartás és továbbfejlesztés – a technológia együtt változik a vállalkozással.</p></article>
+          </div>
+        </div>
+      </section>
+
       <section className="sa-work-section" id="referenciak">
         <div className="wrap">
           <div className="sa-section-heading sa-work-heading">
