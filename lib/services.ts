@@ -47,7 +47,7 @@ export const services: Service[] = [
   {
     slug: 'webalkalmazasok',
     nav: 'Webalkalmazások',
-    title: 'Webalkalmazás fejlesztés: foglalás, jegyeladás, rendelés | SA',
+    title: 'Webalkalmazás fejlesztés: foglalás, jegyeladás, rendelés | SA Software and Network Solutions',
     description: 'Webalkalmazás fejlesztés időpontfoglalóval, online jegyeladással és QR-kódos rendeléssel. Élő referenciák: visitkoszeg.hu, kiemet.hu.',
     keywords: ['webalkalmazás fejlesztés', 'időpontfoglaló fejlesztés', 'online jegyértékesítő rendszer', 'QR kódos rendelés'],
     eyebrow: 'Webalkalmazás fejlesztés',
@@ -100,7 +100,7 @@ export const services: Service[] = [
   {
     slug: 'halozati-megoldasok',
     nav: 'Hálózat',
-    title: 'Hálózatépítés és hálózati hibakeresés Vas vármegyében | SA',
+    title: 'Hálózatépítés és hálózati hibakeresés Vas vármegyében | SA Software and Network Solutions',
     description: 'Hálózatépítés, IT infrastruktúra tervezés, strukturált kábelezés, rack rendszerek és hibakeresés. Szombathely, Vas vármegye.',
     keywords: ['hálózatépítés', 'IT infrastruktúra tervezés', 'hálózati rendszerek telepítése', 'hálózatépítés Vas vármegye'],
     eyebrow: 'Hálózati infrastruktúra',
@@ -124,7 +124,7 @@ export const services: Service[] = [
   {
     slug: 'wifi-rendszerek',
     nav: 'Wi-Fi',
-    title: 'Vállalati Wi-Fi rendszerek szállásoknak, irodáknak, otthonra | SA',
+    title: 'Vállalati Wi-Fi rendszerek szállásoknak, irodáknak, otthonra | SA Software and Network Solutions',
     description: 'Vállalati Wi-Fi rendszerek kiépítése központi kezeléssel, TP-Link Omada hozzáférési pontokkal. Jelerősítő-káosz helyett egy hálózat.',
     keywords: ['vállalati Wi-Fi rendszerek', 'Wi-Fi kiépítés Szombathely', 'TP-Link Omada', 'szállodai Wi-Fi'],
     eyebrow: 'Wi-Fi rendszerek',
@@ -148,7 +148,7 @@ export const services: Service[] = [
   {
     slug: 'kamerarendszerek',
     nav: 'Kamerarendszerek',
-    title: 'IP kamerarendszerek kiépítése, cseréje és hibakeresése | SA',
+    title: 'IP kamerarendszerek kiépítése, cseréje és hibakeresése | SA Software and Network Solutions',
     description: 'IP kamerarendszerek hálózati kiépítése, analóg rendszerek bontása és hibakeresés. Terepmunka szállodai környezetben.',
     keywords: ['IP kamerarendszerek', 'kamerarendszer kiépítés', 'kamerarendszer hibakeresés', 'analóg kamerarendszer csere'],
     eyebrow: 'IP kamerarendszerek',
@@ -171,7 +171,7 @@ export const services: Service[] = [
   {
     slug: 'automatizalas',
     nav: 'Automatizálás',
-    title: 'Üzleti folyamatok automatizálása egyedi szoftverrel | SA',
+    title: 'Üzleti folyamatok automatizálása egyedi szoftverrel | SA Software and Network Solutions',
     description: 'Üzleti folyamatok automatizálása: számlázás, jegyküldés, értesítések, beléptetés, self check-in. Egyedi megoldások Magyarországon.',
     keywords: ['üzleti folyamatok automatizálása', 'számlázási integráció', 'self check-in rendszer', 'üzleti automatizálás'],
     eyebrow: 'Üzleti automatizálás',
