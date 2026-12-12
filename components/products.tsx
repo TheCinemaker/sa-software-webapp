@@ -1,43 +1,15 @@
 import Link from 'next/link'
+import { DEFAULT_LOCALE, type Locale } from '@/lib/i18n/config'
+import { localePath } from '@/lib/i18n/routes'
+import { UI_COPY } from '@/lib/i18n/ui'
 
-// Saját szoftverek. A státuszt és a demó címét itt módosítsd.
-const products: { name: string; audience: string; status: string; demo?: string; text: string; features: string[] }[] = [
-  {
-    name: 'VoltDesk',
-    audience: 'Szerelőcégeknek',
-    status: 'Kész',
-    text: 'Munkakezelő napelemes és villanyszerelő vállalkozásoknak: projektek, napi munkalap és helyszíni dokumentáció telefonon.',
-    features: ['Fotós dokumentáció és hibajelentés', 'Ügyfélaláírás QR-kóddal', 'Pénzügyi modul az adminnak'],
-  },
-  {
-    name: 'QR Pincér',
-    audience: 'Éttermeknek',
-    status: 'Készül',
-    text: 'A vendég az asztalnál beolvassa a kódot, nézi az étlapot és rendel. A pincér látja, melyik asztal mit kér.',
-    features: ['Asztalonkénti QR-kód', 'Pincérhívás és fizetési kérés', 'Étlapszerkesztő, elfogyott tételek jelölése'],
-  },
-  {
-    name: 'KőszegEats',
-    audience: 'Online ételrendelés',
-    status: 'Demó',
-    demo: 'https://koszegeats.hu/',
-    text: 'Helyi éttermek rendelőfelülete egy címen: a vendég választ, rendel, és követheti, hol tart a rendelése.',
-    features: ['Napi és állandó menü, akciók', 'Rendelés élő követése', 'Rendeléskezelő felület az étteremnek'],
-  },
-  {
-    name: 'TheTicket',
-    audience: 'Rendezvényszervezőknek',
-    status: 'Demó',
-    demo: 'https://theticket.hu/',
-    text: 'Online jegyértékesítés koncerthez, színházhoz, fesztiválhoz vagy bármilyen eseményhez, QR-kódos beléptetéssel.',
-    features: ['Kártyás fizetés (Stripe) vagy helyszíni', 'QR-jegy e-mailben', 'Apple és Google Wallet'],
-  },
-]
+export function Products({ lang = DEFAULT_LOCALE }: { lang?: Locale }) {
+  const { items, tryDemo, interested } = UI_COPY[lang].products
+  const quoteHref = localePath(lang, 'quote')
 
-export function Products() {
   return (
     <div className="products">
-      {products.map((p) => (
+      {items.map((p) => (
         <article key={p.name}>
           <p className="products-audience">
             {p.audience}
@@ -53,12 +25,12 @@ export function Products() {
           <div className="products-links">
             {p.demo && (
               <a href={p.demo} target="_blank" rel="noreferrer">
-                <span>Kipróbálom</span>
+                <span>{tryDemo}</span>
                 <i aria-hidden="true">↗</i>
               </a>
             )}
-            <Link href="/ajanlatkeres">
-              <span>Érdekel</span>
+            <Link href={quoteHref}>
+              <span>{interested}</span>
               <i aria-hidden="true">→</i>
             </Link>
           </div>
@@ -68,13 +40,13 @@ export function Products() {
   )
 }
 
-/** Szabadidős ötlet: nem termék, ezért külön, egy sorban. */
-export function SideProject() {
+export function SideProject({ lang = DEFAULT_LOCALE }: { lang?: Locale }) {
+  const { sideProject } = UI_COPY[lang].products
   return (
     <a className="side-project" href="https://emomap.pages.dev/" target="_blank" rel="noreferrer">
-      <span>Szabadidős ötlet</span>
-      <strong>Pulse</strong>
-      <p>A világ hangulata élőben, térképen. Egyszer még ebből lehet a következő nagy app.</p>
+      <span>{sideProject.tag}</span>
+      <strong>{sideProject.name}</strong>
+      <p>{sideProject.text}</p>
       <i aria-hidden="true">↗</i>
     </a>
   )

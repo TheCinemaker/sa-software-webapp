@@ -1,39 +1,30 @@
 import Link from 'next/link'
+import { DEFAULT_LOCALE, type Locale } from '@/lib/i18n/config'
+import { localePath } from '@/lib/i18n/routes'
+import { UI_COPY } from '@/lib/i18n/ui'
 
-const tiers = [
-  {
-    name: 'Családi ház',
-    text: 'Stabil Wi-Fi minden szobában és a kertben is, egyetlen hálózatnévvel, jelerősítő-halmok nélkül.',
-    brands: ['UniFi', 'TP-Link Omada'],
-  },
-  {
-    name: 'Szálloda, vendéglátás',
-    text: 'Sok vendég egyszerre, elkülönített hálózatok és központi felügyelet, hogy a recepción ne a Wi-Fi legyen a téma.',
-    brands: ['HPE Aruba', 'Cisco Meraki', 'UniFi'],
-  },
-  {
-    name: 'Luxushotel',
-    text: 'Felhőből menedzselt, nagy rendelkezésre állású infrastruktúra, ahol a vendég a hibát sosem láthatja.',
-    brands: ['Cisco Meraki'],
-  },
-]
+export function NetworkTiers({
+  lang = DEFAULT_LOCALE,
+  more = false,
+}: {
+  lang?: Locale
+  more?: boolean
+}) {
+  const ui = UI_COPY[lang].networkTiers
 
-/** more: a főoldalon a rendbetételek és terepképek oldalára is visz */
-export function NetworkTiers({ more = false }: { more?: boolean }) {
   return (
     <>
       <ol className="tiers">
-        {tiers.map((t, i) => (
+        {ui.tiers.map((t, i) => (
           <li key={t.name}>
-            {/* a sávok száma mutatja a rendszer léptékét */}
             <div className="tier-scale" aria-hidden="true">
-              {tiers.map((s, level) => (
+              {ui.tiers.map((s, level) => (
                 <i key={s.name} className={level <= i ? 'is-on' : ''} />
               ))}
             </div>
             <h3>{t.name}</h3>
             <p>{t.text}</p>
-            <ul aria-label="Ajánlott rendszerek">
+            <ul aria-label={ui.brandsAria}>
               {t.brands.map((b) => (
                 <li key={b}>{b}</li>
               ))}
@@ -43,15 +34,15 @@ export function NetworkTiers({ more = false }: { more?: boolean }) {
       </ol>
       {more && (
         <p className="tiers-more">
-          <Link href="/halozati-megoldasok">Rackrendezés előtte–utána, valódi hibák és terepképek →</Link>
+          <Link href={localePath(lang, 'network')}>{ui.moreLink}</Link>
         </p>
       )}
       <div className="tiers-foot">
         <p>
-          <strong>Komplett tervezés és kivitelezés.</strong> Egyedi árazás, a részleteket megbeszéljük.
+          <strong>{ui.footStrong}</strong> {ui.footText}
         </p>
-        <Link href="/ajanlatkeres">
-          <span>Beszéljünk róla</span>
+        <Link href={localePath(lang, 'quote')}>
+          <span>{ui.footCta}</span>
           <i aria-hidden="true">→</i>
         </Link>
       </div>

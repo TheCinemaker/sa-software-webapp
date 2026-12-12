@@ -3,8 +3,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { drawingSteps, HEIGHT, textPath, WIDTH } from './c16-picture'
 
-// Futtatható Commodore BASIC 3.5. A rajzot a c16-picture.ts ugyanezekből a számokból állítja elő:
-// módosításkor a kettőt együtt kell átírni.
 const PROGRAM = [
   '10 GRAPHIC 1,1',
   '20 COLOR 0,1',
@@ -24,10 +22,9 @@ const PROGRAM = [
 ]
 const HEADER = [' COMMODORE BASIC V3.5 12277 BYTES FREE', '', 'READY.']
 const TYPED = [...PROGRAM, 'RUN']
-// gépelés: minden karakter egy ütem, a sorvégi RETURN is
 const KEYSTROKES = TYPED.reduce((sum, line) => sum + line.length + 1, 0)
 const ROW = 11
-const FOREGROUND = '#8f9bff' // COLOR 1,7,7
+const FOREGROUND = '#8f9bff'
 const DRAWING_MS = 6000
 
 type Phase = 'typing' | 'picture' | 'list'
@@ -42,17 +39,23 @@ function typedLines(keys: number) {
   return lines
 }
 
-export function BasicScreen() {
+export function BasicScreen({
+  caption = 'Minden itt kezdődött!',
+  ariaLabel = 'Commodore 16 BASIC program, amely keretet, koncentrikus köröket, egy ponton átmenő vonalakat és a Commodore 16 feliratot rajzolja ki',
+}: {
+  caption?: string
+  ariaLabel?: string
+}) {
   const [phase, setPhase] = useState<Phase>('typing')
   const [keys, setKeys] = useState(0)
   const canvas = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
     if (phase !== 'typing') return
-    // a RUN még egy ideig a képernyőn marad, mielőtt a program elindul
-    const timer = keys < KEYSTROKES
-      ? window.setTimeout(() => setKeys(keys + 1), keys ? 22 : 400)
-      : window.setTimeout(() => setPhase('picture'), 2000)
+    const timer =
+      keys < KEYSTROKES
+        ? window.setTimeout(() => setKeys(keys + 1), keys ? 22 : 400)
+        : window.setTimeout(() => setPhase('picture'), 2000)
     return () => window.clearTimeout(timer)
   }, [phase, keys])
 
@@ -68,7 +71,9 @@ export function BasicScreen() {
     let frame = 0
     const draw = (now: number) => {
       start ??= now
-      const target = still ? steps.length : Math.min(steps.length, Math.ceil(((now - start) / DRAWING_MS) * steps.length))
+      const target = still
+        ? steps.length
+        : Math.min(steps.length, Math.ceil(((now - start) / DRAWING_MS) * steps.length))
       for (; done < target; done++) {
         const [x, y, on] = steps[done]
         if (on) ctx.fillRect(x, y, 1, 1)
@@ -80,25 +85,36 @@ export function BasicScreen() {
     return () => cancelAnimationFrame(frame)
   }, [phase])
 
-  // a GETKEY itt a kattintás: a rajzból vissza a szöveges képernyőre, onnan újra futtatás
   const toggle = () => setPhase(phase === 'picture' ? 'list' : 'picture')
-
   const screen = [...HEADER, ...(phase === 'typing' ? typedLines(keys) : [...TYPED, '', 'READY.'])]
 
   return (
     <figure className="c16">
       <div className="c16-screen" onClick={toggle}>
-        <div className="c16-display" role="img" aria-label="Commodore 16 BASIC program, amely keretet, koncentrikus köröket, egy ponton átmenő vonalakat és a Commodore 16 feliratot rajzolja ki">
-          <canvas ref={canvas} width={WIDTH} height={HEIGHT} className={phase === 'picture' ? undefined : 'c16-off'} />
-          <svg viewBox="0 0 400 250" className={phase === 'picture' ? 'c16-off' : undefined} aria-hidden="true">
+        <div className="c16-display" role="img" aria-label={ariaLabel}>
+          <canvas
+            ref={canvas}
+            width={WIDTH}
+            height={HEIGHT}
+            className={phase === 'picture' ? undefined : 'c16-off'}
+          />
+          <svg
+            viewBox="0 0 400 250"
+            className={phase === 'picture' ? 'c16-off' : undefined}
+            aria-hidden="true"
+          >
             <path d={textPath(screen, ROW)} />
-            {phase === 'list' && <rect className="c16-cursor" x="0" y={screen.length * ROW} width="8" height="8" />}
+            {phase === 'list' && (
+              <rect className="c16-cursor" x="0" y={screen.length * ROW} width="8" height="8" />
+            )}
           </svg>
         </div>
       </div>
       <figcaption>
-        Minden itt kezdődött!
-        <button type="button" onClick={toggle}>{phase === 'picture' ? 'LIST' : 'RUN'}</button>
+        {caption}
+        <button type="button" onClick={toggle}>
+          {phase === 'picture' ? 'LIST' : 'RUN'}
+        </button>
       </figcaption>
     </figure>
   )

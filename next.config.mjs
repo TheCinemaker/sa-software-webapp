@@ -11,13 +11,34 @@ const nextConfig = {
     NEXT_PUBLIC_SITE_URL:
       process.env.NEXT_PUBLIC_SITE_URL ||
       process.env.URL ||
-      (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'http://localhost:3000'),
+      (process.env.VERCEL_PROJECT_PRODUCTION_URL
+        ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+        : 'http://localhost:3000'),
   },
   turbopack: {
     root: rootDir,
   },
   images: {
     unoptimized: true,
+  },
+  async redirects() {
+    const legacyHungarianSlugs = [
+      'szoftverfejlesztes',
+      'webalkalmazasok',
+      'berelheto-weboldal',
+      'halozati-megoldasok',
+      'wifi-rendszerek',
+      'kamerarendszerek',
+      'automatizalas',
+      'rolunk',
+      'ajanlatkeres',
+      'impresszum',
+    ]
+    return legacyHungarianSlugs.map((slug) => ({
+      source: `/${slug}`,
+      destination: `/hu/${slug}`,
+      permanent: true,
+    }))
   },
 }
 

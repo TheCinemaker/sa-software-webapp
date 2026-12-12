@@ -2,127 +2,18 @@
 
 import Image from 'next/image'
 import { useEffect, useState, type KeyboardEvent } from 'react'
+import { DEFAULT_LOCALE, type Locale } from '@/lib/i18n/config'
+import { HOME_COPY } from '@/lib/i18n/home'
+import { UI_COPY } from '@/lib/i18n/ui'
 
-type Project = {
-  id: string
-  name: string
-  kind: string
-  domain: string
-  url: string
-  lead: string
-  facts: string[]
-  desktop: string
-  mobile: string
-  extra?: { src: string; label: string }
-  stat?: { value: string; label: string }
-}
+export function WorkSwitcher({ lang = DEFAULT_LOCALE }: { lang?: Locale }) {
+  const ui = UI_COPY[lang].workSwitcher
+  const projects = HOME_COPY[lang].work.projects.filter((p) => p.mobile)
 
-const projects: Project[] = [
-  {
-    id: 'visitkoszeg',
-    name: 'visitKőszeg',
-    kind: 'Turisztikai app',
-    domain: 'visitkoszeg.hu',
-    url: 'https://visitkoszeg.hu',
-    lead: 'Szerelemprojekt: kis turistaappnak indult, ma már a városi szórólapokon is ott a helye. Programok, látnivalók és térképek a látogató telefonján.',
-    facts: [
-      'Programok és események, visszaszámlálóval a következőig',
-      'Látnivalók, gasztronómia, szállások és szabadidő',
-      'Térképek, parkolás és élő időjárás',
-      'Magyar, angol és német nyelven, kioszk módban is',
-    ],
-    desktop: '/work/visitkoszeg-desktop.jpg',
-    mobile: '/work/visitkoszeg-mobile.jpg',
-    extra: { src: '/work/kiosk.jpg', label: 'Kioszk mód' },
-  },
-  {
-    id: 'hacienda',
-    name: 'Aurora Hacienda',
-    kind: 'Szállodai oldal',
-    domain: 'aurorahaciendazanzibar.com',
-    url: 'https://aurorahaciendazanzibar.com',
-    lead: 'Butikhotel weboldala Zanzibáron, saját arculattal: a vendég körbenéz, és a nyitóoldalról kér foglalást.',
-    facts: [
-      'Nyolc nyelven, a jobbról balra írt arab is',
-      'Foglalási kérés saját dátumválasztóval',
-      'Szobák, étterem, élmények és utazási információk',
-      'Telefonra szabott nézet',
-    ],
-    desktop: '/work/hacienda-desktop.jpg',
-    mobile: '/work/hacienda-mobile.jpg',
-  },
-  {
-    id: 'orsolya',
-    name: 'Orsolya-nap',
-    kind: 'Fesztivál app',
-    domain: 'orsolya.visitkoszeg.hu',
-    url: 'https://orsolya.visitkoszeg.hu',
-    lead: 'Az Orsolya-napi gasztrofesztivál appja: standok, ételek, térkép és programok a látogató telefonján.',
-    facts: [
-      '38 civil szervezet standjai, közel 190 étel és ital',
-      'Térkép a standokkal, mosdókkal és ingyenes parkolókkal',
-      'Keresés, kedvencek és napokra bontott programok',
-      'Főzőverseny és közönségszavazás',
-    ],
-    desktop: '/work/orsolya-desktop.jpg',
-    mobile: '/work/orsolya-mobile.jpg',
-    stat: { value: '2 500+', label: 'megnyitás 1 400+ készülékről, az app számlálója szerint (2026. december)' },
-  },
-  {
-    id: 'kiemet',
-    name: 'kiemet.hu',
-    kind: 'Telepíthető időjárás app',
-    domain: 'kiemet.hu',
-    url: 'https://kiemet.hu',
-    lead: 'Kőszegi időjárás élő mérőállomás-adatokkal és saját, kézzel írt előrejelzéssel. Telefonra telepíthető.',
-    facts: [
-      'Élő mérések, webkamerák, radar és felhőtérkép',
-      'Többmodelles hóelőrejelzés: ICON-D2, ICON-EU, ECMWF, GFS',
-      'Viharjelző értesítés, játékok, támogatói felület',
-    ],
-    desktop: '/work/kiemet-desktop.jpg',
-    mobile: '/work/kiemet-mobile.jpg',
-    stat: { value: '250 000+', label: 'megnyitás az oldal számlálója szerint (2026. november)' },
-  },
-  {
-    id: 'ktsze',
-    name: 'KTSZE',
-    kind: 'Egyesületi portál',
-    domain: 'ktsze.hu',
-    url: 'https://ktsze.hu',
-    lead: 'A Kőszegi Turisztikai Szövetség portálja: nyilvános oldal a látogatóknak, zárt munkafelület a tagoknak és az elnökségnek.',
-    facts: [
-      'Hírek, munkacsoportok és online jelentkezés',
-      'Tagi felület: adatlap, tagdíj, dokumentumok',
-      'Elnökségi admin: tagnyilvántartás, határozatok, hírlevél',
-      'Szerepkörökhöz kötött jogosultságok',
-    ],
-    desktop: '/work/ktsze-desktop.jpg',
-    mobile: '/work/ktsze-mobile.jpg',
-  },
-  {
-    id: 'arcticclean',
-    name: 'Arctic Clean',
-    kind: 'Landing oldal',
-    domain: 'arcticclean.hu',
-    url: 'https://arcticclean.hu',
-    lead: 'Klímatisztító vállalkozás bemutatkozó oldala, amelynek egy dolga van: a látogatóból hívás legyen.',
-    facts: [
-      'Egy koppintásos hívás és időpont-egyeztetés',
-      'Előtte–utána csúszka, átlátható árak, GYIK',
-      'Helyi keresésre hangolva, impresszummal és sütikezeléssel',
-    ],
-    desktop: '/work/arcticclean-desktop.jpg',
-    mobile: '/work/arcticclean-mobile.jpg',
-  },
-]
-
-export function WorkSwitcher() {
-  const [active, setActive] = useState(projects[0].id)
+  const [active, setActive] = useState(projects[0]?.id ?? '')
   const [viewMode, setViewMode] = useState<'web' | 'kiosk'>('web')
 
   useEffect(() => {
-    // A "#kiemet" típusú linkek kiválasztják a projektet és odagörgetnek.
     const open = (hash: string) => {
       const id = hash.slice(1)
       if (!projects.some((p) => p.id === id)) return false
@@ -149,7 +40,7 @@ export function WorkSwitcher() {
       document.removeEventListener('click', onClick)
       window.removeEventListener('hashchange', onHashChange)
     }
-  }, [])
+  }, [projects])
 
   const selectProject = (id: string) => {
     setActive(id)
@@ -167,7 +58,7 @@ export function WorkSwitcher() {
 
   return (
     <div className="work">
-      <div className="work-tabs" role="tablist" aria-label="Referenciamunkák">
+      <div className="work-tabs" role="tablist" aria-label={ui.tablistAria}>
         {projects.map((p, i) => (
           <button
             key={p.id}
@@ -181,13 +72,14 @@ export function WorkSwitcher() {
             onKeyDown={(e) => onKeyDown(e, i)}
           >
             <strong>{p.name}</strong>
-            <span>{p.kind}</span>
+            <span>{p.type}</span>
           </button>
         ))}
       </div>
 
       {projects.map((p) => {
-        const showKiosk = Boolean(p.extra && viewMode === 'kiosk')
+        const hasKiosk = Boolean(p.kioskBadge)
+        const showKiosk = hasKiosk && viewMode === 'kiosk'
         return (
           <article
             key={p.id}
@@ -200,35 +92,35 @@ export function WorkSwitcher() {
             <div className="work-visual">
               <div className="work-toolbar">
                 <span className="work-domain">{p.domain}</span>
-                {p.extra && (
-                  <div className="work-view-toggle" role="group" aria-label="Nézet választása">
+                {hasKiosk && (
+                  <div className="work-view-toggle" role="group" aria-label={ui.viewGroupAria}>
                     <button
                       type="button"
                       aria-pressed={viewMode === 'web'}
                       onClick={() => setViewMode('web')}
                     >
-                      Asztali és mobil
+                      {ui.webViewLabel}
                     </button>
                     <button
                       type="button"
                       aria-pressed={viewMode === 'kiosk'}
                       onClick={() => setViewMode('kiosk')}
                     >
-                      {p.extra.label}
+                      {p.kioskBadge ?? ui.kioskLabel}
                     </button>
                   </div>
                 )}
               </div>
 
-              {showKiosk && p.extra ? (
+              {showKiosk ? (
                 <div className="work-kiosk-stage">
                   <figure className="shot-frame shot-kiosk">
                     <div className="shot-bar">
-                      <span>KIOSZK · 1080×1920</span>
+                      <span>KIOSK · 1080×1920</span>
                     </div>
                     <Image
-                      src={p.extra.src}
-                      alt={`${p.name}: ${p.extra.label}`}
+                      src="/work/kiosk.jpg"
+                      alt={`${p.name}: ${ui.kioskLabel}`}
                       width={1080}
                       height={1920}
                       sizes="(max-width: 900px) 70vw, 24vw"
@@ -239,35 +131,37 @@ export function WorkSwitcher() {
                 <div className="work-gallery">
                   <figure className="shot-frame shot-desktop">
                     <div className="shot-bar">
-                      <span>ASZTALI NÉZET</span>
+                      <span>{ui.desktopLabel}</span>
                       <span>{p.domain}</span>
                     </div>
                     <Image
                       src={p.desktop}
-                      alt={`${p.name} asztali nézet`}
+                      alt={`${p.name} – ${ui.desktopLabel}`}
                       width={1440}
                       height={900}
                       sizes="(max-width: 900px) 100vw, 48vw"
                     />
                   </figure>
-                  <figure className="shot-frame shot-mobile">
-                    <div className="shot-bar">
-                      <span>MOBIL</span>
-                    </div>
-                    <Image
-                      src={p.mobile}
-                      alt={`${p.name} mobil nézet`}
-                      width={780}
-                      height={1688}
-                      sizes="(max-width: 900px) 40vw, 16vw"
-                    />
-                  </figure>
+                  {p.mobile && (
+                    <figure className="shot-frame shot-mobile">
+                      <div className="shot-bar">
+                        <span>{ui.mobileLabel}</span>
+                      </div>
+                      <Image
+                        src={p.mobile}
+                        alt={`${p.name} – ${ui.mobileLabel}`}
+                        width={780}
+                        height={1688}
+                        sizes="(max-width: 900px) 40vw, 16vw"
+                      />
+                    </figure>
+                  )}
                 </div>
               )}
             </div>
 
             <div className="work-info">
-              <p className="work-lead">{p.lead}</p>
+              <p className="work-lead">{p.description}</p>
               <ul>
                 {p.facts.map((fact) => (
                   <li key={fact}>{fact}</li>
@@ -280,7 +174,7 @@ export function WorkSwitcher() {
                 </p>
               )}
               <a className="btn" href={p.url} target="_blank" rel="noreferrer">
-                <span>Megnyitás élőben</span>
+                <span>{ui.openLive}</span>
                 <i aria-hidden="true">↗</i>
               </a>
             </div>

@@ -1,10 +1,13 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { DEFAULT_LOCALE, type Locale } from '@/lib/i18n/config'
+import { UI_COPY } from '@/lib/i18n/ui'
 
-export function BackToTop() {
+export function BackToTop({ lang = DEFAULT_LOCALE }: { lang?: Locale }) {
   const [progress, setProgress] = useState(0)
   const [visible, setVisible] = useState(false)
+  const ui = UI_COPY[lang].backToTop
 
   useEffect(() => {
     const onScroll = () => {
@@ -23,7 +26,7 @@ export function BackToTop() {
       <button
         type="button"
         className={visible ? 'to-top is-visible' : 'to-top'}
-        aria-label="Vissza az oldal tetejére"
+        aria-label={ui.ariaLabel}
         tabIndex={visible ? 0 : -1}
         onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
       >

@@ -1,7 +1,18 @@
 import Link from 'next/link'
 import { ScrollHeadline } from '@/components/scroll-effects'
+import { DEFAULT_LOCALE, type Locale } from '@/lib/i18n/config'
+import { localePath } from '@/lib/i18n/routes'
+import { UI_COPY } from '@/lib/i18n/ui'
 
-export function SplitButton({ href, children, ghost = false }: { href: string; children: React.ReactNode; ghost?: boolean }) {
+export function SplitButton({
+  href,
+  children,
+  ghost = false,
+}: {
+  href: string
+  children: React.ReactNode
+  ghost?: boolean
+}) {
   const className = ghost ? 'btn btn-ghost' : 'btn'
   const content = (
     <>
@@ -9,35 +20,30 @@ export function SplitButton({ href, children, ghost = false }: { href: string; c
       <i aria-hidden="true">→</i>
     </>
   )
-  return href.startsWith('/')
-    ? <Link className={className} href={href}>{content}</Link>
-    : <a className={className} href={href}>{content}</a>
+  return href.startsWith('/') ? (
+    <Link className={className} href={href}>
+      {content}
+    </Link>
+  ) : (
+    <a className={className} href={href}>
+      {content}
+    </a>
+  )
 }
 
-// Legfrissebb és futó munkák. Ha egy oldal élesedett, add meg az url mezőt.
-const ongoing: { title: string; status: string; progress?: number; url?: string; text: string; done: string[]; next?: string; tags: string[] }[] = [
-  {
-    title: 'Rendezvény jegyoldala, a kapuig',
-    status: 'December 6. óta élesben',
-    url: 'https://irottko.netlify.app',
-    text: 'Egy zenés esemény teljes jegyrendszere: vásárlástól a beléptetésig, saját kezelőfelülettel.',
-    done: [
-      'Online kártyás fizetés és automatikus számla',
-      'QR-kódos jegy Apple és Google Walletbe',
-      'Beléptető szkenner, amely internet nélkül is működik',
-    ],
-    tags: ['React', 'Supabase', 'Barion', 'Számlázz.hu'],
-  },
-]
-
-export function Ongoing() {
+export function Ongoing({ lang = DEFAULT_LOCALE }: { lang?: Locale }) {
+  const { items, openLive } = UI_COPY[lang].ongoing
   return (
     <div className="ongoing">
-      {ongoing.map((item) => (
+      {items.map((item) => (
         <article key={item.title}>
           <p className="eyebrow eyebrow-accent">{item.status}</p>
           {item.progress !== undefined && (
-            <div className="ongoing-progress" role="img" aria-label={`Készültség: körülbelül ${item.progress} százalék`}>
+            <div
+              className="ongoing-progress"
+              role="img"
+              aria-label={`${item.progress}%`}
+            >
               <i style={{ width: `${item.progress}%` }} />
             </div>
           )}
@@ -51,7 +57,7 @@ export function Ongoing() {
           {item.next && <p className="ongoing-next">{item.next}</p>}
           {item.url && (
             <a className="ongoing-link" href={item.url} target="_blank" rel="noreferrer">
-              Megnézem élőben ↗
+              {openLive}
             </a>
           )}
           <ul className="ongoing-tags">
@@ -65,17 +71,18 @@ export function Ongoing() {
   )
 }
 
-export function ContactBand() {
+export function ContactBand({ lang = DEFAULT_LOCALE }: { lang?: Locale }) {
+  const ui = UI_COPY[lang].contactBand
   return (
     <section id="kapcsolat" className="contact" aria-labelledby="contact-title">
       <div className="contact-glow" aria-hidden="true" />
       <div className="wrap">
-        <p className="eyebrow">KÖVETKEZŐ LÉPÉS</p>
+        <p className="eyebrow">{ui.eyebrow}</p>
         <ScrollHeadline as="h2" id="contact-title">
-          Mondd el, mi a baj. Megmondjuk a megoldást.
+          {ui.title}
         </ScrollHeadline>
         <div className="actions">
-          <SplitButton href="/ajanlatkeres">Ajánlatot kérek</SplitButton>
+          <SplitButton href={localePath(lang, 'quote')}>{ui.cta}</SplitButton>
         </div>
       </div>
     </section>
