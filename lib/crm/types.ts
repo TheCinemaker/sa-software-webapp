@@ -63,4 +63,4 @@ export const QUOTE_STATUSES = ['vázlat', 'elküldve', 'elfogadva', 'elutasítva
 export const RENTAL_STATUSES = ['előkészítés', 'aktív', 'szünetel', 'lemondva']
 export const ACTIVITY_KINDS = ['jegyzet', 'telefon', 'e-mail', 'találkozó', 'teendő']
 // az ajánlatkérő űrlap választható témái
-export const SERVICE_OPTIONS = ['Bérelhető weboldal', 'Weboldal / landing', 'Webalkalmazás', 'Integráció', 'Automatizálás', 'Hálózat, kábelezés', 'Wi-Fi', 'Kamerarendszer', 'Hibakeresés', 'Üzemeltetés', 'Még nem tudom']
+export const SERVICE_OPTIONS = ['Bérelhető weboldal', 'Weboldal / landing', 'Webalkalmazás', 'Integráció', 'Automatizálás', 'Hálózat, kábelezés', 'Wi-Fi', 'Kamerarendszer', 'Villanyszerelés, világítás', 'Hibakeresés', 'Üzemeltetés', 'Még nem tudom']

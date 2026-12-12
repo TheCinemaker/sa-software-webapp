@@ -75,3 +75,42 @@ export function Installs({
     </div>
   )
 }
+
+export function ElectricalGallery({ lang = DEFAULT_LOCALE }: { lang?: Locale }) {
+  const { eyebrow, lead, items } = UI_COPY[lang].fieldWork.electricalGallery
+
+  return (
+    <div className="elec-wrap">
+      <div className="elec-intro">
+        <p className="eyebrow eyebrow-accent">{eyebrow}</p>
+        <p>{lead}</p>
+      </div>
+      <div className="elec-gallery">
+        {items.map((item) => (
+          <figure key={item.src} className={`elec-card elec-card-${item.variant}`}>
+            <div
+              className="elec-photo"
+              style={{ aspectRatio: item.variant === 'tall' ? '9 / 16' : '16 / 9' }}
+            >
+              <Image
+                src={item.src}
+                alt={item.alt}
+                width={item.width}
+                height={item.height}
+                sizes={
+                  item.variant === 'wide'
+                    ? '(max-width: 960px) 100vw, 66vw'
+                    : '(max-width: 960px) 100vw, 33vw'
+                }
+              />
+            </div>
+            <figcaption>
+              <strong>{item.title}</strong>
+              <span>{item.place}</span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  )
+}

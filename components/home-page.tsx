@@ -101,7 +101,9 @@ export function HomePage({ lang }: { lang: Locale }) {
                     fill
                     sizes="(max-width: 900px) 100vw, 55vw"
                   />
-                  <span className="ql-image-index">{item.number} / 03</span>
+                  <span className="ql-image-index">
+                    {item.number} / {String(copy.disciplines.items.length).padStart(2, '0')}
+                  </span>
                 </div>
                 <div className="ql-discipline-copy">
                   <div className="ql-kicker">{item.label}</div>

@@ -157,6 +157,19 @@ export type UiDictionary = {
     causeLabel: string
     faults: FaultItem[]
     installs: Record<'hotel' | 'build' | 'removal', InstallItem>
+    electricalGallery: {
+      eyebrow: string
+      lead: string
+      items: {
+        src: string
+        width: number
+        height: number
+        alt: string
+        title: string
+        place: string
+        variant: 'wide' | 'standard' | 'tall'
+      }[]
+    }
   }
   ongoing: {
     openLive: string
@@ -210,6 +223,7 @@ export type UiDictionary = {
       cameras: string
       hotel: string
       terep: string
+      electrical: string
       ongoing: string
     }
   }
@@ -236,7 +250,7 @@ export const UI_COPY: Record<Locale, UiDictionary> = {
       langSwitcherAria: 'Nyelvválasztó',
     },
     footer: {
-      tagline: 'Szoftverfejlesztés · Hálózati infrastruktúra · Rendszerintegráció',
+      tagline: 'Szoftverfejlesztés · Hálózati infrastruktúra · Villanyszerelés · Rendszerintegráció',
       servicesAria: 'Szolgáltatások',
       quoteCta: 'Projekt egyeztetése ↗',
       location: 'Kőszeg, Magyarország · Ausztria',
@@ -262,10 +276,10 @@ export const UI_COPY: Record<Locale, UiDictionary> = {
       cta: 'Ajánlatot kérek',
     },
     quote: {
-      metaTitle: 'Ajánlatkérés: szoftver, hálózat, Wi-Fi | SA',
+      metaTitle: 'Ajánlatkérés: szoftver, hálózat, villanyszerelés | SA',
       metaDescription:
-        'Kérj árajánlatot egyedi szoftverre, webalkalmazásra, hálózatépítésre, Wi-Fi vagy kamerarendszerre. Vas vármegye, Magyarország és Ausztria.',
-      metaKeywords: ['árajánlat szoftverfejlesztés', 'árajánlat hálózatépítés', 'IT ajánlatkérés'],
+        'Kérj árajánlatot egyedi szoftverre, webalkalmazásra, hálózatépítésre, Wi-Fi-re, kamerarendszerre vagy villanyszerelésre. Vas vármegye, Magyarország és Ausztria.',
+      metaKeywords: ['árajánlat szoftverfejlesztés', 'árajánlat hálózatépítés', 'árajánlat villanyszerelés', 'IT ajánlatkérés'],
       eyebrow: 'AJÁNLATKÉRÉS',
       h1: 'Írd le,',
       h1Accent: 'mire van szükséged.',
@@ -282,6 +296,7 @@ export const UI_COPY: Record<Locale, UiDictionary> = {
         'Hálózat, kábelezés': 'Hálózat, kábelezés',
         'Wi-Fi': 'Wi-Fi',
         Kamerarendszer: 'Kamerarendszer',
+        'Villanyszerelés, világítás': 'Villanyszerelés, világítás',
         Hibakeresés: 'Hibakeresés',
         Üzemeltetés: 'Üzemeltetés',
         'Még nem tudom': 'Még nem tudom',
@@ -428,6 +443,48 @@ export const UI_COPY: Record<Locale, UiDictionary> = {
           wide: false,
         },
       },
+      electricalGallery: {
+        eyebrow: 'REFERENCIA · KŐSZEG',
+        lead: 'Bútorba mart, vakításmentes melegfényű LED-profilok egy kőszegi borkereskedés teljes polcrendszerében – esztétikus vezetékezéssel, láthatatlan tápegységekkel és kapcsolással.',
+        items: [
+          {
+            src: '/terep/vilagitas-ter.jpg',
+            width: 1024,
+            height: 576,
+            alt: 'Borkereskedés megvilágított polcrendszerei sötét enteriőrben',
+            title: 'Teljes üzlettér egyenletes polcvilágítása',
+            place: 'Borkereskedés · Kőszeg',
+            variant: 'wide',
+          },
+          {
+            src: '/terep/vilagitas-polc.jpg',
+            width: 1024,
+            height: 576,
+            alt: 'Háromrészes borospolc melegfényű süllyesztett LED világítással',
+            title: 'Háromoszlopos bemutatófal rejtett LED-profilokkal',
+            place: 'Kivitelezés · Kőszeg',
+            variant: 'standard',
+          },
+          {
+            src: '/terep/vilagitas-reszlet.jpg',
+            width: 1024,
+            height: 576,
+            alt: 'Közelkép borosüvegek meleg árnyalatú felső élvilágításáról',
+            title: 'Vakításmentes, pontosan pozicionált fénysáv',
+            place: 'Részletfotó · 3000K',
+            variant: 'standard',
+          },
+          {
+            src: '/terep/vilagitas-allo.jpg',
+            width: 576,
+            height: 1024,
+            alt: 'Álló nézet a többszintes megvilágított borospolcról',
+            title: 'Többszintes tápegység-elosztás és rejtett kábelvezetés',
+            place: 'Bútorvilágítás · Kőszeg',
+            variant: 'tall',
+          },
+        ],
+      },
     },
     ongoing: {
       openLive: 'Megnézem élőben ↗',
@@ -534,6 +591,7 @@ export const UI_COPY: Record<Locale, UiDictionary> = {
         cameras: 'Kiépítés és bontás',
         hotel: 'Önkiszolgálás a gyakorlatban',
         terep: 'Képek a terepről',
+        electrical: 'Egyedi LED- és látványvilágítás a gyakorlatban',
         ongoing: 'Frissen élesedett',
       },
     },
@@ -558,7 +616,7 @@ export const UI_COPY: Record<Locale, UiDictionary> = {
       langSwitcherAria: 'Language selector',
     },
     footer: {
-      tagline: 'Software Engineering · Network Infrastructure · System Integration',
+      tagline: 'Software Engineering · Network Infrastructure · Electrical · System Integration',
       servicesAria: 'Services',
       quoteCta: 'Discuss a project ↗',
       location: 'Kőszeg, Hungary · Austria',
@@ -584,10 +642,10 @@ export const UI_COPY: Record<Locale, UiDictionary> = {
       cta: 'Request a quote',
     },
     quote: {
-      metaTitle: 'Request a quote: Software, Networks, Wi-Fi | SA',
+      metaTitle: 'Request a quote: Software, Networks, Electrical | SA',
       metaDescription:
-        'Request a custom quote for bespoke software, web applications, network cabling, enterprise Wi-Fi or IP camera systems in Hungary and Austria.',
-      metaKeywords: ['software development quote', 'network installation quote', 'IT infrastructure inquiry'],
+        'Request a custom quote for bespoke software, web applications, network cabling, enterprise Wi-Fi, IP cameras or electrical & LED lighting in Hungary and Austria.',
+      metaKeywords: ['software development quote', 'network installation quote', 'electrical contractor quote', 'IT infrastructure inquiry'],
       eyebrow: 'PROJECT INQUIRY',
       h1: 'Tell us',
       h1Accent: 'what you need.',
@@ -604,6 +662,7 @@ export const UI_COPY: Record<Locale, UiDictionary> = {
         'Hálózat, kábelezés': 'Network & cabling',
         'Wi-Fi': 'Enterprise Wi-Fi',
         Kamerarendszer: 'IP cameras',
+        'Villanyszerelés, világítás': 'Electrical & lighting',
         Hibakeresés: 'Troubleshooting',
         Üzemeltetés: 'Operations & support',
         'Még nem tudom': 'Not sure yet',
@@ -750,6 +809,48 @@ export const UI_COPY: Record<Locale, UiDictionary> = {
           wide: false,
         },
       },
+      electricalGallery: {
+        eyebrow: 'PROJECT · KŐSZEG WINE SHOP',
+        lead: 'Flush-milled aluminum LED channels across an entire bespoke wine shop display system—warm glare-free illumination with concealed drivers, clean cabling, and unified switching.',
+        items: [
+          {
+            src: '/terep/vilagitas-ter.jpg',
+            width: 1024,
+            height: 576,
+            alt: 'Illuminated custom wine shop shelving across the retail interior',
+            title: 'Full interior retail display illumination',
+            place: 'Wine shop · Kőszeg',
+            variant: 'wide',
+          },
+          {
+            src: '/terep/vilagitas-polc.jpg',
+            width: 1024,
+            height: 576,
+            alt: 'Three-bay oak wine display with recessed warm LED lighting',
+            title: 'Three-bay display wall with recessed LED channels',
+            place: 'Installation · Kőszeg',
+            variant: 'standard',
+          },
+          {
+            src: '/terep/vilagitas-reszlet.jpg',
+            width: 1024,
+            height: 576,
+            alt: 'Close-up of wine bottles lit from above by warm recessed LED strip',
+            title: 'Glare-free warm accent distribution',
+            place: 'Detail · 3000K warm LED',
+            variant: 'standard',
+          },
+          {
+            src: '/terep/vilagitas-allo.jpg',
+            width: 576,
+            height: 1024,
+            alt: 'Vertical view of multi-tier illuminated wine shelving',
+            title: 'Multi-tier concealed power routing & drivers',
+            place: 'Architectural lighting · Kőszeg',
+            variant: 'tall',
+          },
+        ],
+      },
     },
     ongoing: {
       openLive: 'View live ↗',
@@ -856,6 +957,7 @@ export const UI_COPY: Record<Locale, UiDictionary> = {
         cameras: 'Deployment & decommissioning',
         hotel: 'Self-service in real operation',
         terep: 'Field documentation',
+        electrical: 'Custom LED & architectural lighting in practice',
         ongoing: 'Recently launched',
       },
     },
@@ -880,7 +982,7 @@ export const UI_COPY: Record<Locale, UiDictionary> = {
       langSwitcherAria: 'Sprachauswahl',
     },
     footer: {
-      tagline: 'Softwareentwicklung · Netzwerkinfrastruktur · Systemintegration',
+      tagline: 'Softwareentwicklung · Netzwerkinfrastruktur · Elektrotechnik · Systemintegration',
       servicesAria: 'Leistungen',
       quoteCta: 'Projekt anfragen ↗',
       location: 'Kőszeg, Ungarn · Österreich',
@@ -906,10 +1008,10 @@ export const UI_COPY: Record<Locale, UiDictionary> = {
       cta: 'Angebot anfordern',
     },
     quote: {
-      metaTitle: 'Anfrage: Software, Netzwerk, WLAN | SA',
+      metaTitle: 'Anfrage: Software, Netzwerk, Elektrotechnik | SA',
       metaDescription:
-        'Unverbindliches Angebot für individuelle Software, Webanwendungen, strukturierte Verkabelung, Enterprise-WLAN oder IP-Kameras in Österreich und Ungarn.',
-      metaKeywords: ['Softwareentwicklung Angebot', 'Netzwerkinstallation Österreich', 'IT Infrastruktur Anfrage'],
+        'Unverbindliches Angebot für individuelle Software, Webanwendungen, strukturierte Verkabelung, Enterprise-WLAN, IP-Kameras oder Elektrotechnik & LED-Licht in Österreich und Ungarn.',
+      metaKeywords: ['Softwareentwicklung Angebot', 'Netzwerkinstallation Österreich', 'Elektrotechnik LED Beleuchtung', 'IT Infrastruktur Anfrage'],
       eyebrow: 'PROJEKTANFRAGE',
       h1: 'Beschreiben Sie,',
       h1Accent: 'was Sie brauchen.',
@@ -926,6 +1028,7 @@ export const UI_COPY: Record<Locale, UiDictionary> = {
         'Hálózat, kábelezés': 'Netzwerk & Verkabelung',
         'Wi-Fi': 'Enterprise WLAN',
         Kamerarendszer: 'IP-Kamerasysteme',
+        'Villanyszerelés, világítás': 'Elektrotechnik & Licht',
         Hibakeresés: 'Fehlersuche',
         Üzemeltetés: 'Betrieb & Support',
         'Még nem tudom': 'Noch unsicher',
@@ -1072,6 +1175,48 @@ export const UI_COPY: Record<Locale, UiDictionary> = {
           wide: false,
         },
       },
+      electricalGallery: {
+        eyebrow: 'REFERENZ · WEINFACHHANDEL KŐSZEG',
+        lead: 'Flächenbündig eingefräste Aluminium-LED-Profile für die gesamte Regalanlage eines Weinfachgeschäfts – blendfreies warmes Licht mit unsichtbarer Kabelführung und zentraler Schaltung.',
+        items: [
+          {
+            src: '/terep/vilagitas-ter.jpg',
+            width: 1024,
+            height: 576,
+            alt: 'Beleuchtete Weinregalanlage im gesamten Verkaufsraum',
+            title: 'Gleichmäßige Ausleuchtung des gesamten Verkaufsraums',
+            place: 'Weinhandlung · Kőszeg',
+            variant: 'wide',
+          },
+          {
+            src: '/terep/vilagitas-polc.jpg',
+            width: 1024,
+            height: 576,
+            alt: 'Dreiteilige Regalsektion mit warmweißer LED-Beleuchtung',
+            title: 'Dreiteilige Präsentationswand mit eingelassenen LED-Profilen',
+            place: 'Umsetzung · Kőszeg',
+            variant: 'standard',
+          },
+          {
+            src: '/terep/vilagitas-reszlet.jpg',
+            width: 1024,
+            height: 576,
+            alt: 'Detailaufnahme der warm ausgeleuchteten Weinflaschen im Holzregal',
+            title: 'Blendfreie Akzentbeleuchtung ohne sichtbare Lichtpunkte',
+            place: 'Detail · 3000K Warmweiß',
+            variant: 'standard',
+          },
+          {
+            src: '/terep/vilagitas-allo.jpg',
+            width: 576,
+            height: 1024,
+            alt: 'Hochformat-Ansicht der mehrstöckigen beleuchteten Regale',
+            title: 'Mehrstufige Stromversorgung und verdeckte Netzteile',
+            place: 'Möbel- & Objektlicht · Kőszeg',
+            variant: 'tall',
+          },
+        ],
+      },
     },
     ongoing: {
       openLive: 'Live ansehen ↗',
@@ -1178,6 +1323,7 @@ export const UI_COPY: Record<Locale, UiDictionary> = {
         cameras: 'Aufbau & Rückbau',
         hotel: 'Self-Service im Praxiseinsatz',
         terep: 'Einblicke aus dem Einsatz',
+        electrical: 'Individuelle LED- & Architekturbeleuchtung in der Praxis',
         ongoing: 'Kürzlich gestartet',
       },
     },

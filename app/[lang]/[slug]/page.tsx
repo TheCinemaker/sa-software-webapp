@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import type { ReactNode } from 'react'
 import { ContactBand, Ongoing, SplitButton } from '@/components/blocks'
-import { Faults, Installs } from '@/components/field-work'
+import { ElectricalGallery, Faults, Installs } from '@/components/field-work'
 import { FounderStory } from '@/components/founder-story'
 import { NetworkCompare } from '@/components/network-compare'
 import { NetworkTiers } from '@/components/network-tiers'
@@ -112,6 +112,7 @@ function ProofBlock({ kind, lang }: { kind: Proof; lang: Locale }) {
     cameras: [t.cameras, <Installs key="c" lang={lang} only={['build', 'removal']} />],
     hotel: [t.hotel, <Installs key="h" lang={lang} only={['hotel']} />],
     terep: [t.terep, <Installs key="t" lang={lang} />],
+    electrical: [t.electrical, <ElectricalGallery key="e" lang={lang} />],
     ongoing: [t.ongoing, <Ongoing key="o" lang={lang} />],
   }
   const [title, content] = blocks[kind]

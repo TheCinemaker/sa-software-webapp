@@ -74,6 +74,7 @@ const knowsAboutByLocale: Record<Locale, string[]> = {
     'Hálózatépítés',
     'Wi-Fi rendszerek',
     'IP kamerarendszerek',
+    'Villanyszerelés és egyedi LED világítás',
     'Üzleti automatizálás',
   ],
   en: [
@@ -82,6 +83,7 @@ const knowsAboutByLocale: Record<Locale, string[]> = {
     'Enterprise Network Infrastructure',
     'Commercial Wi-Fi Systems',
     'IP Surveillance Systems',
+    'Electrical Engineering & Custom LED Lighting',
     'Business Process Automation',
   ],
   de: [
@@ -90,6 +92,7 @@ const knowsAboutByLocale: Record<Locale, string[]> = {
     'Netzwerkinfrastruktur',
     'Enterprise WLAN-Systeme',
     'IP-Videosysteme',
+    'Elektrotechnik & individuelle LED-Beleuchtung',
     'Prozessautomatisierung',
   ],
 }

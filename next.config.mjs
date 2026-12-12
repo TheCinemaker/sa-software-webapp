@@ -29,6 +29,7 @@ const nextConfig = {
       'halozati-megoldasok',
       'wifi-rendszerek',
       'kamerarendszerek',
+      'villanyszereles',
       'automatizalas',
       'rolunk',
       'ajanlatkeres',

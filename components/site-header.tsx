@@ -9,7 +9,7 @@ import { localePath, switchLocalePath, type ServiceId } from '@/lib/i18n/routes'
 import { UI_COPY } from '@/lib/i18n/ui'
 import { getServices } from '@/lib/services'
 
-const primaryIds: ServiceId[] = ['software', 'webapps', 'network', 'automation']
+const primaryIds: ServiceId[] = ['software', 'webapps', 'network', 'electrical', 'automation']
 
 function LanguageSwitcher({
   lang,
@@ -67,7 +67,7 @@ export function SiteHeader({ lang = DEFAULT_LOCALE }: { lang?: Locale }) {
     },
     {
       title: ui.menuGroups.infrastructure,
-      links: (['network', 'wifi', 'cameras'] as ServiceId[]).map(linkFor),
+      links: (['network', 'wifi', 'cameras', 'electrical'] as ServiceId[]).map(linkFor),
     },
     {
       title: ui.menuGroups.company,

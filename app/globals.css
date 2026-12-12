@@ -241,11 +241,12 @@ em {
 
 .header-nav {
   display: flex;
-  gap: 1.8rem;
-  margin-left: 1rem;
-  font-size: 0.86rem;
+  gap: 1.35rem;
+  margin-left: 0.75rem;
+  font-size: 0.84rem;
   font-weight: 500;
   color: var(--soft);
+  white-space: nowrap;
 }
 
 .header-nav a { transition: color 0.2s ease; }
@@ -1660,7 +1661,7 @@ em {
 .legal dd a { color: var(--accent); }
 
 /* Reszponzivitás */
-@media (max-width: 1180px) {
+@media (max-width: 1280px) {
   .header-nav { display: none; }
 }
 
@@ -3070,4 +3071,101 @@ em {
   .hw-sticky { position: relative; height: auto; padding-block: 4.5rem 2.75rem; }
   .hw-viewport { overflow-x: auto; scroll-snap-type: x mandatory; }
   .hw-card { flex: 0 0 min(86vw, 44rem); scroll-snap-align: start; }
+}
+
+/* Electrical & LED Lighting Reference Gallery */
+.elec-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+.elec-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  max-width: 44rem;
+}
+.elec-intro p:not(.eyebrow) {
+  color: var(--soft);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+.elec-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+  align-items: stretch;
+}
+.elec-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.elec-card-wide {
+  grid-column: 1 / 3;
+}
+.elec-card-tall {
+  grid-column: 3;
+  grid-row: 1 / 3;
+}
+.elec-photo {
+  position: relative;
+  overflow: hidden;
+  background: #090908;
+  flex: 1 1 auto;
+}
+.elec-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.elec-card:hover .elec-photo img {
+  transform: scale(1.03);
+}
+.elec-card figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem 0.9rem;
+  padding: 0.95rem 1.2rem;
+  background: #121210;
+  border-top: 1px solid var(--line);
+}
+.elec-card figcaption strong {
+  font-family: var(--display);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text);
+}
+.elec-card figcaption span {
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+@media (max-width: 900px) {
+  .elec-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .elec-card-wide {
+    grid-column: 1 / -1;
+  }
+  .elec-card-tall {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+  .elec-card-tall .elec-photo {
+    aspect-ratio: 4 / 3 !important;
+  }
+}
+@media (max-width: 620px) {
+  .elec-gallery {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

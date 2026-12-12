@@ -118,13 +118,15 @@ export const HOME_COPY: Record<Locale, HomeDictionary> = {
     meta: {
       title: 'SA Software and Network Solutions | Egyedi szoftverfejlesztés & IT infrastruktúra',
       description:
-        'Egyedi webalkalmazások, vállalati hálózati infrastruktúra és rendszerintegráció. Tervezés, kivitelezés és támogatás Magyarországon és Ausztriában.',
+        'Egyedi webalkalmazások, vállalati hálózati infrastruktúra, villanyszerelés és rendszerintegráció. Tervezés, kivitelezés és támogatás Magyarországon és Ausztriában.',
       keywords: [
         'SA Software and Network Solutions',
         'egyedi szoftverfejlesztés',
         'webalkalmazás fejlesztés',
         'IT infrastruktúra',
         'hálózatépítés',
+        'villanyszerelés',
+        'egyedi LED világítás',
         'vállalati Wi-Fi',
         'rendszerintegráció',
         'üzleti automatizálás',
@@ -135,11 +137,11 @@ export const HOME_COPY: Record<Locale, HomeDictionary> = {
       titleLine1: 'Szoftvert és infrastruktúrát',
       titleAccent: 'építünk, ami működik.',
       subtitle:
-        'Egyedi webalkalmazások, tervezett hálózatok és összekapcsolt rendszerek. A digitális ötlettől a stabil, dokumentált üzemig.',
+        'Egyedi webalkalmazások, tervezett hálózatok, villanyszerelés és összekapcsolt rendszerek. A digitális ötlettől a stabil, dokumentált üzemig.',
       primaryCta: 'Indítsunk projektet',
       secondaryCta: 'Fedezd fel',
       indexLeft: 'SA / 2026',
-      indexCenter: 'SZOFTVER · HÁLÓZAT · INTEGRÁCIÓ',
+      indexCenter: 'SZOFTVER · HÁLÓZAT · VILLANYSZERELÉS · INTEGRÁCIÓ',
       indexRight: 'GÖRGESS TOVÁBB ↓',
       imageAlt: 'Sötét antracit és szálcsiszolt bronz technológiai szerverszekrény építészeti környezetben',
     },
@@ -155,7 +157,7 @@ export const HOME_COPY: Record<Locale, HomeDictionary> = {
     },
     disciplines: {
       kicker: '02 — SZAKTERÜLETEK',
-      title: 'Három szakterület.',
+      title: 'Négy szakterület.',
       titleAccent: 'Egy felelős partner.',
       lead: 'Önállóan is erős területek. Együtt valódi üzleti előny.',
       items: [
@@ -183,6 +185,17 @@ export const HOME_COPY: Record<Locale, HomeDictionary> = {
         },
         {
           number: '03',
+          label: 'VILLANYSZERELÉS ÉS VILÁGÍTÁS',
+          title: 'Tiszta erősáram. Egyedi fénytechnika.',
+          copy: 'Erősáramú szerelés, elosztók, hibakeresés és bútorba mart, vakításmentes egyedi LED-világítás – összehangolva a gyengeáramú hálózattal.',
+          image: '/terep/vilagitas-ter.jpg',
+          alt: 'Egyedi melegfényű LED-polcvilágítás egy kőszegi borkereskedésben',
+          pageId: 'electrical',
+          link: 'Villanyszerelés',
+          tags: 'ERŐSÁRAM / ELOSZTÓK / EGYEDI LED / HIBAKERESÉS',
+        },
+        {
+          number: '04',
           label: 'RENDSZERINTEGRÁCIÓ',
           title: 'Amikor minden eszköz egy irányba dolgozik.',
           copy: 'Szállodai és üzleti technológia, API-összeköttetések, QR-jegyek, önkiszolgáló kioszkok és automatizálás. Kevesebb kézi munka, átláthatóbb folyamat.',
@@ -398,13 +411,15 @@ export const HOME_COPY: Record<Locale, HomeDictionary> = {
     meta: {
       title: 'SA Software and Network Solutions | Bespoke Software & IT Infrastructure',
       description:
-        'Custom web applications, enterprise network infrastructure, and system integration. Architecture, deployment, and long-term support in Hungary and Austria.',
+        'Custom web applications, enterprise network infrastructure, electrical engineering, and system integration. Architecture, deployment, and long-term support in Hungary and Austria.',
       keywords: [
         'SA Software and Network Solutions',
         'bespoke software development',
         'web application engineering',
         'IT infrastructure',
         'enterprise networking',
+        'electrical engineering',
+        'custom LED lighting',
         'commercial Wi-Fi',
         'system integration',
         'business automation',
@@ -415,11 +430,11 @@ export const HOME_COPY: Record<Locale, HomeDictionary> = {
       titleLine1: 'Software and infrastructure',
       titleAccent: 'engineered to last.',
       subtitle:
-        'Bespoke web applications, structured networks, and unified system integration. From initial architecture to documented production.',
+        'Bespoke web applications, structured networks, electrical engineering, and unified system integration. From initial architecture to documented production.',
       primaryCta: 'Start a project',
       secondaryCta: 'Explore disciplines',
       indexLeft: 'SA / 2026',
-      indexCenter: 'SOFTWARE · NETWORK · INTEGRATION',
+      indexCenter: 'SOFTWARE · NETWORK · ELECTRICAL · INTEGRATION',
       indexRight: 'SCROLL TO EXPLORE ↓',
       imageAlt: 'Dark graphite and brushed bronze architectural enterprise server alcove',
     },
@@ -435,7 +450,7 @@ export const HOME_COPY: Record<Locale, HomeDictionary> = {
     },
     disciplines: {
       kicker: '02 — DISCIPLINES',
-      title: 'Three disciplines.',
+      title: 'Four disciplines.',
       titleAccent: 'One accountable partner.',
       lead: 'Capable on their own. Unstoppable when engineered together.',
       items: [
@@ -463,6 +478,17 @@ export const HOME_COPY: Record<Locale, HomeDictionary> = {
         },
         {
           number: '03',
+          label: 'ELECTRICAL & LIGHTING',
+          title: 'Clean power. Bespoke architectural light.',
+          copy: 'Electrical wiring, distribution boards, fault finding, and recessed glare-free LED lighting for retail displays and interiors—coordinated with your low-voltage cabling.',
+          image: '/terep/vilagitas-ter.jpg',
+          alt: 'Custom warm LED shelf lighting in a Kőszeg wine shop',
+          pageId: 'electrical',
+          link: 'Electrical Engineering',
+          tags: 'POWER / PANELS / CUSTOM LED / DIAGNOSTICS',
+        },
+        {
+          number: '04',
           label: 'SYSTEM INTEGRATION',
           title: 'When every system pulls in one direction.',
           copy: 'Hospitality hardware, API integrations, QR ticketing, self-service kiosks, and automated invoicing. Less manual work, clear visibility.',
@@ -678,13 +704,15 @@ export const HOME_COPY: Record<Locale, HomeDictionary> = {
     meta: {
       title: 'SA Software and Network Solutions | Individuelle Software & IT-Infrastruktur',
       description:
-        'Maßgeschneiderte Webanwendungen, Unternehmensnetzwerke und Systemintegration. Planung, Umsetzung und Support in Österreich und Ungarn.',
+        'Maßgeschneiderte Webanwendungen, Unternehmensnetzwerke, Elektrotechnik und Systemintegration. Planung, Umsetzung und Support in Österreich und Ungarn.',
       keywords: [
         'SA Software and Network Solutions',
         'individuelle Softwareentwicklung',
         'Webanwendungen',
         'IT-Infrastruktur',
         'Netzwerktechnik',
+        'Elektrotechnik',
+        'LED Beleuchtung',
         'Enterprise WLAN',
         'Systemintegration',
         'Prozessautomatisierung',
@@ -695,11 +723,11 @@ export const HOME_COPY: Record<Locale, HomeDictionary> = {
       titleLine1: 'Software und Infrastruktur,',
       titleAccent: 'die einfach funktioniert.',
       subtitle:
-        'Maßgeschneiderte Webanwendungen, geplante Netzwerke und vernetzte Systeme. Vom ersten Konzept bis zum dokumentierten Produktivbetrieb.',
+        'Maßgeschneiderte Webanwendungen, geplante Netzwerke, Elektrotechnik und vernetzte Systeme. Vom ersten Konzept bis zum dokumentierten Produktivbetrieb.',
       primaryCta: 'Projekt starten',
       secondaryCta: 'Bereiche entdecken',
       indexLeft: 'SA / 2026',
-      indexCenter: 'SOFTWARE · NETZWERK · INTEGRATION',
+      indexCenter: 'SOFTWARE · NETZWERK · ELEKTROTECHNIK · INTEGRATION',
       indexRight: 'WEITER SCROLLEN ↓',
       imageAlt: 'Dunkler Titan-Serverschrank mit gebürstetem Bronzerahmen in architektonischer Wandnische',
     },
@@ -715,7 +743,7 @@ export const HOME_COPY: Record<Locale, HomeDictionary> = {
     },
     disciplines: {
       kicker: '02 — KOMPETENZEN',
-      title: 'Drei Disziplinen.',
+      title: 'Vier Disziplinen.',
       titleAccent: 'Ein verantwortlicher Partner.',
       lead: 'Jeder Bereich stark für sich. Gemeinsam ein echter Wettbewerbsvorteil.',
       items: [
@@ -743,6 +771,17 @@ export const HOME_COPY: Record<Locale, HomeDictionary> = {
         },
         {
           number: '03',
+          label: 'ELEKTROTECHNIK & LICHT',
+          title: 'Saubere Starkstromtechnik. Maßgefertigtes Licht.',
+          copy: 'Elektroinstallationen, Verteilerschränke, Fehlersuche und blendfreie Möbel- & Laden-LED-Beleuchtung – direkt abgestimmt auf Ihr Datennetz.',
+          image: '/terep/vilagitas-ter.jpg',
+          alt: 'Maßgefertigte warmweiße LED-Regalbeleuchtung in einer Weinhandlung in Kőszeg',
+          pageId: 'electrical',
+          link: 'Elektrotechnik',
+          tags: 'STARKSTROM / VERTEILER / LED-LICHT / DIAGNOSE',
+        },
+        {
+          number: '04',
           label: 'SYSTEMINTEGRATION',
           title: 'Wenn jedes System in dieselbe Richtung arbeitet.',
           copy: 'Hoteltechnologie, API-Schnittstellen, QR-Tickets, Self-Check-in-Terminals und Automatisierung. Weniger Handarbeit, klare Prozesse.',

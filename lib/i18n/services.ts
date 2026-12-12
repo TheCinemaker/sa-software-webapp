@@ -8,6 +8,7 @@ export type Proof =
   | 'work'
   | 'network'
   | 'cameras'
+  | 'electrical'
   | 'faults'
   | 'hotel'
   | 'terep'
@@ -224,6 +225,60 @@ export const SERVICES_COPY: Record<Locale, LocalizedService[]> = {
         { q: 'Miért áll le egy kültéri kamera egy év után?', a: 'Gyakori ok a védelem nélküli csatlakozó oxidációja. A lenti fotón látható aljzat pontosan így járt.' },
       ],
       related: ['network', 'wifi', 'automation'],
+    },
+    {
+      id: 'electrical',
+      nav: 'Villanyszerelés',
+      title: 'Villanyszerelés és egyedi LED világítás | SA Software and Network Solutions',
+      description:
+        'Erősáramú villanyszerelés, elosztószekrények, hibakeresés és egyedi bútor- vagy üzlethelyiség-LED világítás tervezése és kivitelezése Vas vármegyében.',
+      keywords: [
+        'villanyszerelés Vas vármegye',
+        'villanyszerelés Kőszeg',
+        'villanyszerelés Szombathely',
+        'egyedi LED világítás',
+        'bútorvilágítás',
+      ],
+      eyebrow: 'Villanyszerelés & Világítás',
+      h1: 'Tiszta erősáram,',
+      accent: 'precíz kivitelezéssel.',
+      lead: 'Erősáramú szerelés, elosztók, hibakeresés és egyedi építészeti vagy bútor-LED világítás – amikor a villanyszerelés és a gyengeáram ugyanattól a csapattól, összehangolva készül.',
+      image: {
+        src: '/terep/vilagitas-ter.jpg',
+        alt: 'Egyedi melegfényű LED-polcvilágítás egy kőszegi borkereskedésben',
+        width: 1024,
+        height: 576,
+      },
+      features: [
+        {
+          title: 'Egyedi LED- és bútorvilágítás',
+          text: 'Süllyesztett alumínium profilok, vakításmentes meleg vagy szabályozható fény üzletekbe, polcrendszerekbe és otthonokba.',
+        },
+        {
+          title: 'Erősáramú hálózat és elosztók',
+          text: 'Új áramkörök, szerelvényezés, kismegszakító-táblák, ÁVK (Fi-relé) és túlfeszültség-védelem szakszerű kiépítése.',
+        },
+        {
+          title: 'Hibakeresés és javítás',
+          text: 'Leverő biztosíték, melegedő kötések, régi vagy rosszul átlátható hálózatok műszeres felderítése és rendbetétele.',
+        },
+        {
+          title: 'Erős- és gyengeáram egyben',
+          text: 'A tápellátás, az UTP/optikai hálózat, a Wi-Fi és a kamerák nyomvonalai már a tervezésnél együtt futnak.',
+        },
+      ],
+      proof: ['electrical'],
+      faq: [
+        {
+          q: 'Miért előnyös, ha ugyanaz végzi a villanyszerelést és a hálózatépítést?',
+          a: 'Nincs egymásra mutogatás az alvállalkozók között: a konnektorok, tápegységek, rack szekrény és gyengeáramú kábelek pontosan oda és úgy kerülnek, ahogy az egész rendszer igényli.',
+        },
+        {
+          q: 'Üzlethelyiségek és bemutatótermek világítását is vállaljátok?',
+          a: 'Igen. A fenti kőszegi borkereskedés teljes polcvilágítása is így készült: pontos fényelosztással, rejtett tápegységekkel és letisztult kapcsolással.',
+        },
+      ],
+      related: ['network', 'wifi', 'cameras'],
     },
     {
       id: 'automation',
@@ -470,6 +525,59 @@ export const SERVICES_COPY: Record<Locale, LocalizedService[]> = {
       related: ['network', 'wifi', 'automation'],
     },
     {
+      id: 'electrical',
+      nav: 'Electrical',
+      title: 'Electrical Engineering & Custom LED Lighting | SA Software and Network Solutions',
+      description:
+        'Commercial and residential electrical installations, distribution boards, fault diagnostics, and custom architectural LED lighting in Hungary and Austria.',
+      keywords: [
+        'electrical engineering',
+        'custom LED lighting',
+        'retail shelf lighting',
+        'distribution board upgrade',
+      ],
+      eyebrow: 'Electrical & Lighting',
+      h1: 'Clean power,',
+      accent: 'precision execution.',
+      lead: 'Electrical wiring, distribution boards, fault finding, and bespoke architectural or retail LED lighting—coordinated seamlessly alongside your network and low-voltage systems.',
+      image: {
+        src: '/terep/vilagitas-ter.jpg',
+        alt: 'Bespoke warm LED shelf lighting inside a Kőszeg wine shop',
+        width: 1024,
+        height: 576,
+      },
+      features: [
+        {
+          title: 'Architectural & Display LED',
+          text: 'Flush-recessed aluminum profiles and glare-free warm illumination engineered for retail displays, hospitality, and modern interiors.',
+        },
+        {
+          title: 'Power Circuits & Panels',
+          text: 'Dedicated circuits, outlets, distribution board upgrades, RCD protection, and surge suppression built to code.',
+        },
+        {
+          title: 'Fault Diagnostics',
+          text: 'Tracking down tripping breakers, overheating junctions, and undocumented legacy wiring with clean remediation.',
+        },
+        {
+          title: 'Power + Low Voltage Unified',
+          text: 'Mains power, Cat6/Cat7 cabling, Wi-Fi access points, and IP cameras planned and routed together without contractor friction.',
+        },
+      ],
+      proof: ['electrical'],
+      faq: [
+        {
+          q: 'Why combine electrical and network engineering under one partner?',
+          a: 'Power outlets, LED drivers, PoE racks, and data drops belong in one coordinated blueprint—no finger-pointing between separate trades.',
+        },
+        {
+          q: 'Do you build custom LED lighting for shops and showrooms?',
+          a: 'Yes. The Kőszeg wine shop below is a complete custom build with concealed power routing, even light distribution, and unified switching.',
+        },
+      ],
+      related: ['network', 'wifi', 'cameras'],
+    },
+    {
       id: 'automation',
       nav: 'Automation',
       title: 'Business Process Automation & System Integration | SA Software',
@@ -712,6 +820,59 @@ export const SERVICES_COPY: Record<Locale, LocalizedService[]> = {
         { q: 'Warum fällt eine Außenkamera nach einem Winter aus?', a: 'Häufige Ursache ist Korrosion an ungeschützten RJ45-Verbindungen – wie im Praxisfall unten dokumentiert.' },
       ],
       related: ['network', 'wifi', 'automation'],
+    },
+    {
+      id: 'electrical',
+      nav: 'Elektrotechnik',
+      title: 'Elektrotechnik & individuelle LED-Beleuchtung | SA Software and Network Solutions',
+      description:
+        'Elektroinstallationen, Verteilerschränke, Fehlersuche und maßgeschneiderte Architektur- und Möbel-LED-Beleuchtung in Österreich und Ungarn.',
+      keywords: [
+        'Elektrotechnik',
+        'LED Beleuchtung Maßanfertigung',
+        'Ladenbeleuchtung',
+        'Verteilerschrank',
+      ],
+      eyebrow: 'Elektrotechnik & Licht',
+      h1: 'Saubere Starkstromtechnik,',
+      accent: 'präzise umgesetzt.',
+      lead: 'Elektroinstallationen, Verteilerbau, Störungsbehebung sowie maßgeschneiderte Architektur- und Möbel-LED-Beleuchtung – perfekt abgestimmt auf Netzwerk- und Schwachstromtechnik.',
+      image: {
+        src: '/terep/vilagitas-ter.jpg',
+        alt: 'Maßgefertigte warmweiße LED-Regalbeleuchtung in einer Weinhandlung in Kőszeg',
+        width: 1024,
+        height: 576,
+      },
+      features: [
+        {
+          title: 'Individuelle LED-Beleuchtung',
+          text: 'Flächenbündig eingelassene Aluminiumprofile und blendfreies Licht für Ladenbau, Gastronomie und Wohnräume.',
+        },
+        {
+          title: 'Leitungen & Verteilerschränke',
+          text: 'Neue Stromkreise, Steckdosen, sauber aufgebaute Verteiler, FI-Schutzschalter und Überspannungsschutz.',
+        },
+        {
+          title: 'Fehlersuche & Sanierung',
+          text: 'Auslösende Sicherungen, thermische Kontaktfehler und unübersichtliche Altinstallationen gezielt lokalisieren und beheben.',
+        },
+        {
+          title: 'Stark- & Schwachstrom aus einer Hand',
+          text: 'Stromversorgung, Cat6/Cat7-Verkabelung, WLAN und IP-Kameras greifen von Anfang an sauber ineinander.',
+        },
+      ],
+      proof: ['electrical'],
+      faq: [
+        {
+          q: 'Welchen Vorteil bietet Elektrotechnik und Netzwerktechnik aus einer Hand?',
+          a: 'Steckdosen, LED-Netzteile, Netzwerkschrank und Datenleitungen werden gemeinsam geplant – ohne Abstimmungsverluste zwischen verschiedenen Gewerken.',
+        },
+        {
+          q: 'Übernehmen Sie auch individuelle Beleuchtung für Geschäfte?',
+          a: 'Ja. Die unten gezeigte Weinhandlung in Kőszeg wurde komplett mit verdeckter Stromführung und blendfreien Regalleuchten umgesetzt.',
+        },
+      ],
+      related: ['network', 'wifi', 'cameras'],
     },
     {
       id: 'automation',

@@ -7,6 +7,7 @@ export type ServiceId =
   | 'network'
   | 'wifi'
   | 'cameras'
+  | 'electrical'
   | 'automation'
   | 'about'
 
@@ -42,6 +43,11 @@ export const PAGE_SLUGS: Record<Exclude<PageId, 'home'>, Record<Locale, string>>
     hu: 'kamerarendszerek',
     en: 'camera-systems',
     de: 'kamerasysteme',
+  },
+  electrical: {
+    hu: 'villanyszereles',
+    en: 'electrical-engineering',
+    de: 'elektrotechnik',
   },
   automation: {
     hu: 'automatizalas',
