@@ -61,7 +61,10 @@ export function HorizontalWorkShowcase({ lang }: { lang: Locale }) {
       const scrolled = Math.min(Math.max(0, -rect.top), maxTranslate)
       const ratio = maxTranslate > 0 ? scrolled / maxTranslate : 0
 
-      track.style.transform = `translate3d(${-scrolled}px, 0, 0)`
+      // egész kártyára ugrik, hogy megálláskor sose látsszon két fél csempe
+      const step = count > 1 ? maxTranslate / (count - 1) : 0
+      const snapped = step > 0 ? Math.round(scrolled / step) * step : 0
+      track.style.transform = `translate3d(${-snapped}px, 0, 0)`
       if (progressEl) {
         progressEl.style.transform = `scaleX(${Math.max(0.08, ratio)})`
       }

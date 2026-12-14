@@ -3412,7 +3412,7 @@ em {
   .hw-section[data-pinned] .hw-card-foot { padding-top: 0; }
 }
 /* alacsonyabb telefonon a felsorolás helyét a kép és a gomb kapja */
-@media (max-width: 899px) and (max-height: 740px) {
+@media (max-width: 899px) and (max-height: 660px) {
   .hw-section[data-pinned] .hw-facts { display: none; }
 }
 
@@ -3422,3 +3422,55 @@ em {
 }
 /* a nem törő jogi linksor tágította szét a telefonos oldalt, ettől lógott le a Menü gomb */
 .footer .footer-legal p { flex-wrap: wrap; }
+
+/* rögzített bemutató: a kártya mindig elfér a képernyőn, a gomb sosem vágódik le;
+   ha szűk a hely, a leírás és a felsorolás húzódik össze */
+.hw-section[data-pinned] .hw-track { max-height: 100%; }
+.hw-section[data-pinned] .hw-card { min-height: 0; }
+.hw-section[data-pinned] .hw-card-stage { min-height: 0; overflow: hidden; }
+.hw-section[data-pinned] .hw-card-body { min-height: 0; overflow: hidden; justify-content: flex-start; }
+.hw-section[data-pinned] .hw-card-body > * { flex: 0 0 auto; }
+.hw-section[data-pinned] .hw-card-body > p,
+.hw-section[data-pinned] .hw-card-body > .hw-facts { flex: 0 1 auto; min-height: 0; overflow: hidden; }
+.hw-section[data-pinned] .hw-card-foot { margin-top: auto; }
+
+@media (min-width: 900px) {
+  .hw-section[data-pinned] .hw-card { grid-template-rows: minmax(0, 1fr); }
+  .hw-section[data-pinned] .hw-card-body { gap: 0.7rem; padding-block: 1.25rem; }
+  .hw-section[data-pinned] .hw-dots button:not(.is-active) em { display: none; }
+}
+@media (min-width: 900px) and (max-height: 760px) {
+  .hw-section[data-pinned] .hw-sticky { gap: 0.6rem; padding-block: 5rem 0.6rem; }
+  .hw-section[data-pinned] .hw-lead { display: none; }
+}
+@media (min-width: 900px) and (max-height: 640px) {
+  .hw-section[data-pinned] .hw-facts,
+  .hw-section[data-pinned] .hw-foot { display: none; }
+}
+@media (max-width: 899px) {
+  .hw-section[data-pinned] .hw-browser-screen { max-height: 24svh; }
+  .hw-section[data-pinned] .hw-live-link { justify-content: center; width: 100%; min-height: 2.75rem; }
+}
+
+/* teljes képernyős csempe: rögzített módban a fejléc alatt csak a kártya látszik
+   (a számláló a kártyán van, a cím a képernyőolvasóknak megmarad) */
+.hw-section[data-pinned] .hw-sticky { gap: 0; padding-block: 5rem 0.6rem; }
+.hw-section[data-pinned] .hw-head { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.hw-section[data-pinned] .hw-foot { display: none; }
+.hw-section[data-pinned] .hw-viewport { align-items: stretch; }
+.hw-section[data-pinned] .hw-track { height: 100%; max-height: none; gap: 0.75rem; padding-inline: 0.75rem; }
+.hw-section[data-pinned] .hw-card { flex-basis: calc(100vw - 1.5rem); }
+@media (min-width: 900px) {
+  .hw-section[data-pinned] .hw-card { grid-template-columns: minmax(0, 1.5fr) minmax(19rem, 0.5fr); }
+  .hw-section[data-pinned] .hw-card-stage { container-type: size; }
+  .hw-section[data-pinned] .hw-browser { width: min(100%, calc((100cqh - 4rem) * 1.6)); }
+  .hw-section[data-pinned] .hw-card-body { justify-content: center; }
+  .hw-section[data-pinned] .hw-card-foot { margin-top: 0; }
+}
+@media (max-width: 899px) {
+  .hw-section[data-pinned] .hw-sticky { padding-block: 4.6rem 0.5rem; }
+  .hw-section[data-pinned] .hw-browser-screen { max-height: 38svh; }
+  /* a jobb alsó sarok a "vissza a tetejére" gombé */
+  .hw-section[data-pinned] .hw-live-link { width: calc(100% - 3.4rem); }
+}
+.hw-section[data-pinned] .hw-track { transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1); }
