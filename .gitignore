@@ -16,3 +16,7 @@ node_modules
 # Titkok (a repó nyilvános!)
 .env
 *.tsbuildinfo
+
+# Generált WebP képek (scripts/convert-images.mjs készíti buildkor)
+public/work/*.webp
+public/terep/*.webp

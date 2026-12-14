@@ -161,6 +161,18 @@ export default async function LocalizedSubPage({ params }: Props) {
             {q.h1} <em>{q.h1Accent}</em>
           </h1>
           <p>{q.lead}</p>
+          <div className="quote-trust">
+            <h2>{q.trustTitle}</h2>
+            <ul>
+              {q.trustItems.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+            <div className="quote-direct">
+              <span>{q.trustEmailLabel}</span>
+              <a href={`mailto:${company.email}`}>{company.email}</a>
+            </div>
+          </div>
         </div>
         <QuoteForm lang={lang} />
       </main>
