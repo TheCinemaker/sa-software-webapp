@@ -3,9 +3,9 @@ import { company } from './company'
 import { DEFAULT_LOCALE, LOCALE_META, type Locale } from './i18n/config'
 
 const ogImage = {
-  url: '/terep/rack-utana.webp',
-  width: 1920,
-  height: 1080,
+  url: '/og.jpg',
+  width: 1200,
+  height: 630,
   alt: company.brand,
 }
 
@@ -110,7 +110,7 @@ export const businessJsonLd = (locale: Locale = DEFAULT_LOCALE) => ({
   name: company.name,
   alternateName: company.brand,
   url: `${company.url}/${locale}`,
-  image: `${company.url}/terep/rack-utana.webp`,
+  image: `${company.url}/og.jpg`,
   email: company.email,
   taxID: company.taxNumber,
   address,

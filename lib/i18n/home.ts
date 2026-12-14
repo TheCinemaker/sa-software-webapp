@@ -387,12 +387,12 @@ export const HOME_COPY: Record<Locale, HomeDictionary> = {
       faultsKicker: 'HIBANAPLÓ · TEREPRŐL',
     },
     founder: {
-      kicker: '07 — ALAPÍTÓ',
-      role: 'alapító',
+      kicker: '07 — HONNAN INDULT',
+      role: 'Egy C16-tal kezdődött.',
       sentence:
-        '1989-ben egy Commodore 16-oson kezdtem programozni. Ma szállodák, városi platformok és jegyrendszerek futnak élesben a kezem alatt — ugyanazzal a kíváncsisággal, évtizedek tapasztalatával.',
+        'Egy Commodore 16-oson kezdtem programozni, BASIC-ben. Ma szállodai rendszereket, városi platformokat és jegyértékesítést építek, ugyanazzal a kíváncsisággal.',
       cta: 'A teljes történet és a C16 demó',
-      meta: 'KŐSZEG · 1989 → 2026',
+      meta: 'KŐSZEG',
     },
     process: {
       kicker: '06 — MUNKAFOLYAMAT',
@@ -696,12 +696,12 @@ export const HOME_COPY: Record<Locale, HomeDictionary> = {
       faultsKicker: 'FAULT LOG · FROM THE FIELD',
     },
     founder: {
-      kicker: '07 — FOUNDER',
-      role: 'founder',
+      kicker: '07 — WHERE IT STARTED',
+      role: 'It started on a C16.',
       sentence:
-        'I started programming on a Commodore 16 in 1989. Today hotels, city platforms and ticketing systems run in production under my hand — with the same curiosity, backed by decades of experience.',
+        'I started programming in BASIC on a Commodore 16. Today I build hotel systems, city platforms and ticketing, with the same curiosity.',
       cta: 'The full story and the C16 demo',
-      meta: 'KŐSZEG · 1989 → 2026',
+      meta: 'KŐSZEG',
     },
     process: {
       kicker: '06 — HOW WE WORK',
@@ -1005,12 +1005,12 @@ export const HOME_COPY: Record<Locale, HomeDictionary> = {
       faultsKicker: 'FEHLERPROTOKOLL · AUS DER PRAXIS',
     },
     founder: {
-      kicker: '07 — GRÜNDER',
-      role: 'Gründer',
+      kicker: '07 — WIE ES BEGANN',
+      role: 'Angefangen hat es am C16.',
       sentence:
-        '1989 begann ich auf einem Commodore 16 zu programmieren. Heute laufen Hotels, Stadtplattformen und Ticketsysteme unter meiner Hand im Produktivbetrieb — mit derselben Neugier, gestützt auf Jahrzehnte Erfahrung.',
+        'Ich habe auf einem Commodore 16 in BASIC programmieren gelernt. Heute baue ich Hotelsysteme, Stadtplattformen und Ticketing, mit derselben Neugier.',
       cta: 'Die ganze Geschichte und die C16-Demo',
-      meta: 'KŐSZEG · 1989 → 2026',
+      meta: 'KŐSZEG',
     },
     process: {
       kicker: '06 — ARBEITSWEISE',

@@ -38,17 +38,8 @@ export function HomePage({ lang }: { lang: Locale }) {
                   {copy.hero.secondaryCta} <span aria-hidden="true">↓</span>
                 </a>
               </div>
-              <ul className="ql-proof">
-                {copy.hero.proof.map((item) => (
-                  <li key={item.label}>
-                    <strong>{item.value}</strong>
-                    <span>{item.label}</span>
-                  </li>
-                ))}
-              </ul>
             </div>
             <figure className="ql-hero-compare">
-              <span className="ql-hero-stamp">{copy.hero.stamp}</span>
               <RackCompare lang={lang} />
               <figcaption>{copy.hero.compareCaption}</figcaption>
             </figure>
@@ -213,14 +204,10 @@ export function HomePage({ lang }: { lang: Locale }) {
         <div className="wrap ql-founder-grid">
           <div>
             <div className="ql-kicker">{copy.founder.kicker}</div>
-            <h2 className="ql-founder-name">Avar Szilveszter</h2>
-            <p className="ql-founder-role">{copy.founder.role}</p>
+            <h2 className="ql-founder-name">{copy.founder.role}</h2>
           </div>
           <div className="ql-founder-copy">
             <p>{copy.founder.sentence}</p>
-            <span className="ql-c16-chip" aria-hidden="true">
-              LOAD &quot;SA&quot;,8,1 · RUN
-            </span>
             <div className="ql-founder-foot">
               <Link href={aboutHref} className="ql-inline-link">
                 {copy.founder.cta} <span aria-hidden="true">↗</span>

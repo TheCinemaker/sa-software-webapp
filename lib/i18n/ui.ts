@@ -318,8 +318,6 @@ export const UI_COPY: Record<Locale, UiDictionary> = {
         'Pl.: 40 szobás szállodában akadozik a Wi-Fi, és online foglalást is szeretnénk. Határidő: tavasz.',
       trustTitle: 'Mire számíthatsz?',
       trustItems: [
-        'Válasz egy munkanapon belül',
-        '7 élesben futó rendszer',
         'Kőszeg · Magyarország és Ausztria',
         'Írásos műszaki tartalom és árajánlat a munka előtt',
       ],
@@ -538,8 +536,7 @@ export const UI_COPY: Record<Locale, UiDictionary> = {
         },
         {
           name: 'QR Pincér',
-          image: '/terep/checkin.webp',
-          imageAlt: 'Érintőképernyős terminálok egy szállodai pulton',
+          monogram: 'QR',
           audience: 'Éttermeknek',
           status: 'Készül',
           text: 'A vendég az asztalnál beolvassa a kódot, nézi az étlapot és rendel. A pincér látja, melyik asztal mit kér.',
@@ -700,8 +697,6 @@ export const UI_COPY: Record<Locale, UiDictionary> = {
         'E.g.: Wi-Fi keeps dropping in our 40-room hotel, and we would like online booking too. Timeline: spring.',
       trustTitle: 'What to expect',
       trustItems: [
-        'Reply within one business day',
-        '7 systems running in production',
         'Kőszeg · Hungary and Austria',
         'Written technical scope and quote before work begins',
       ],
@@ -920,8 +915,7 @@ export const UI_COPY: Record<Locale, UiDictionary> = {
         },
         {
           name: 'QR Pincér',
-          image: '/terep/checkin.webp',
-          imageAlt: 'Touchscreen terminals on a hotel counter',
+          monogram: 'QR',
           audience: 'Hospitality',
           status: 'In progress',
           text: 'Guests scan a table QR code, browse the menu, and place orders directly while staff track table requests in real time.',
@@ -1082,8 +1076,6 @@ export const UI_COPY: Record<Locale, UiDictionary> = {
         'Z. B.: In unserem Hotel mit 40 Zimmern bricht das WLAN ab, und wir möchten auch Online-Buchung. Zeitrahmen: Frühjahr.',
       trustTitle: 'Womit Sie rechnen können',
       trustItems: [
-        'Antwort innerhalb eines Werktages',
-        '7 Systeme im Produktivbetrieb',
         'Kőszeg · Ungarn und Österreich',
         'Schriftlicher technischer Umfang und Angebot vor Arbeitsbeginn',
       ],
@@ -1302,8 +1294,7 @@ export const UI_COPY: Record<Locale, UiDictionary> = {
         },
         {
           name: 'QR Pincér',
-          image: '/terep/checkin.webp',
-          imageAlt: 'Touchscreen-Terminals an einer Hoteltheke',
+          monogram: 'QR',
           audience: 'Gastronomie',
           status: 'In Arbeit',
           text: 'Gäste scannen den Tisch-QR-Code, sehen die Speisekarte und bestellen direkt – der Service behält alle Tische im Blick.',
