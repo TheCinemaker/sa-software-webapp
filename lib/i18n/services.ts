@@ -52,7 +52,7 @@ export const SERVICES_COPY: Record<Locale, LocalizedService[]> = {
       accent: 'tervezett szoftverek.',
       lead: 'Egyedi webalkalmazásokat és üzleti rendszereket tervezünk a vállalkozásod folyamataihoz. Az igényfelméréstől az éles üzemig.',
       image: {
-        src: '/work/visitkoszeg-desktop.jpg',
+        src: '/work/visitkoszeg-desktop.webp',
         alt: 'A visitKőszeg egyedi webalkalmazás nyitóoldala',
         width: 1440,
         height: 900,
@@ -82,7 +82,7 @@ export const SERVICES_COPY: Record<Locale, LocalizedService[]> = {
       accent: 'üzleti használatra.',
       lead: 'Böngészőből elérhető rendszerek foglaláshoz, jegyértékesítéshez, rendeléshez és ügyfélkiszolgáláshoz – adminisztrációval és integrációkkal.',
       image: {
-        src: '/work/theticket-desktop.jpg',
+        src: '/work/theticket-desktop.webp',
         alt: 'A TheTicket online jegyértékesítő rendszer nyitóoldala',
         width: 1440,
         height: 940,
@@ -113,7 +113,7 @@ export const SERVICES_COPY: Record<Locale, LocalizedService[]> = {
       accent: 'üzemeltetési konstrukcióban.',
       lead: 'Kisvállalkozásoknak készített, saját domainen működő bemutatkozó weboldal, tárhellyel és meghatározott havi karbantartással.',
       image: {
-        src: '/work/arcticclean-desktop.jpg',
+        src: '/work/arcticclean-desktop.webp',
         alt: 'Az Arctic Clean landing oldala',
         width: 1440,
         height: 900,
@@ -149,7 +149,7 @@ export const SERVICES_COPY: Record<Locale, LocalizedService[]> = {
       accent: 'infrastruktúra.',
       lead: 'Vállalati és intézményi hálózatok felmérése, tervezése, kiépítése és hibakeresése. Dokumentált, bővíthető műszaki megoldások.',
       image: {
-        src: '/terep/zarlat.jpg',
+        src: '/terep/zarlat.webp',
         alt: 'Cat6 csatlakozó hibakeresés közben',
         width: 923,
         height: 692,
@@ -179,7 +179,7 @@ export const SERVICES_COPY: Record<Locale, LocalizedService[]> = {
       accent: 'tervezéstől az üzemeltetésig.',
       lead: 'Helyszíni felmérésre és kapacitásigényre épülő vezeték nélküli hálózatok, központi menedzsmenttel, vendéghálózattal és megfelelő kábeles háttérrel.',
       image: {
-        src: '/terep/checkin.jpg',
+        src: '/terep/checkin.webp',
         alt: 'Hálózatra kötött self check-in terminálok szállodában',
         width: 1280,
         height: 520,
@@ -209,7 +209,7 @@ export const SERVICES_COPY: Record<Locale, LocalizedService[]> = {
       accent: 'hálózati alapokon.',
       lead: 'IP-kamerarendszerek hálózati tervezése, kábelezése, telepítése és meglévő rendszerek hibakeresése, dokumentált kivitelezéssel.',
       image: {
-        src: '/terep/kamera-kiepites.jpg',
+        src: '/terep/kamera-kiepites.webp',
         alt: 'Dómkamera szerelése alagsorban',
         width: 1545,
         height: 869,
@@ -244,7 +244,7 @@ export const SERVICES_COPY: Record<Locale, LocalizedService[]> = {
       accent: 'precíz kivitelezéssel.',
       lead: 'Erősáramú szerelés, elosztók, hibakeresés és egyedi építészeti vagy bútor-LED világítás – amikor a villanyszerelés és a gyengeáram ugyanattól a csapattól, összehangolva készül.',
       image: {
-        src: '/terep/vilagitas-ter.jpg',
+        src: '/terep/vilagitas-ter.webp',
         alt: 'Egyedi melegfényű LED-polcvilágítás egy kőszegi borkereskedésben',
         width: 1024,
         height: 576,
@@ -292,7 +292,7 @@ export const SERVICES_COPY: Record<Locale, LocalizedService[]> = {
       accent: 'rendszerek között.',
       lead: 'Ismétlődő üzleti feladatok automatizálása API-integrációkkal, értesítésekkel, fizetési és számlázási kapcsolatokkal, valamint önkiszolgáló felületekkel.',
       image: {
-        src: '/work/kiosk.jpg',
+        src: '/work/kiosk.webp',
         alt: 'Kioszk üzemmód álló érintőkijelzőn',
         width: 1080,
         height: 1920,
@@ -321,7 +321,7 @@ export const SERVICES_COPY: Record<Locale, LocalizedService[]> = {
       accent: 'Network Solutions.',
       lead: 'Szoftverfejlesztés, hálózati infrastruktúra és rendszerintegráció egy szakmai partnerrel. Közvetlen tervezés, kivitelezés és támogatás.',
       image: {
-        src: '/terep/kamera-bontas.jpg',
+        src: '/terep/kamera-bontas.webp',
         alt: 'Terepmunka egy szálloda épületénél',
         width: 1545,
         height: 869,
@@ -350,7 +350,7 @@ export const SERVICES_COPY: Record<Locale, LocalizedService[]> = {
       accent: 'your business workflow.',
       lead: 'We design and engineer custom web applications and internal tools mapped directly to how your business operates—from discovery to production support.',
       image: {
-        src: '/work/visitkoszeg-desktop.jpg',
+        src: '/work/visitkoszeg-desktop.webp',
         alt: 'VisitKőszeg custom web application interface',
         width: 1440,
         height: 900,
@@ -380,7 +380,7 @@ export const SERVICES_COPY: Record<Locale, LocalizedService[]> = {
       accent: 'for real operations.',
       lead: 'Browser-based systems for reservations, ticket sales, table ordering, and customer portals—complete with admin dashboards and integrations.',
       image: {
-        src: '/work/theticket-desktop.jpg',
+        src: '/work/theticket-desktop.webp',
         alt: 'TheTicket online ticketing platform',
         width: 1440,
         height: 940,
@@ -411,7 +411,7 @@ export const SERVICES_COPY: Record<Locale, LocalizedService[]> = {
       accent: 'as a managed service.',
       lead: 'A fast, custom-domain showcase website built for small businesses—including hosting and predictable monthly maintenance.',
       image: {
-        src: '/work/arcticclean-desktop.jpg',
+        src: '/work/arcticclean-desktop.webp',
         alt: 'Arctic Clean landing page',
         width: 1440,
         height: 900,
@@ -447,7 +447,7 @@ export const SERVICES_COPY: Record<Locale, LocalizedService[]> = {
       accent: 'infrastructure.',
       lead: 'Site surveys, structured cabling, rack reorganization, and deep fault diagnostics for businesses and hospitality venues—documented for long-term growth.',
       image: {
-        src: '/terep/zarlat.jpg',
+        src: '/terep/zarlat.webp',
         alt: 'Cat6 termination under fault investigation',
         width: 923,
         height: 692,
@@ -477,7 +477,7 @@ export const SERVICES_COPY: Record<Locale, LocalizedService[]> = {
       accent: 'from survey to uptime.',
       lead: 'Wireless networks engineered from wall structure and client density—featuring centralized controllers, isolated guest VLANs, and rock-solid wired uplinks.',
       image: {
-        src: '/terep/checkin.jpg',
+        src: '/terep/checkin.webp',
         alt: 'Networked hotel self check-in terminals',
         width: 1280,
         height: 520,
@@ -507,7 +507,7 @@ export const SERVICES_COPY: Record<Locale, LocalizedService[]> = {
       accent: 'built on solid networks.',
       lead: 'Network planning, PoE cabling, commissioning, legacy analog removal, and troubleshooting for commercial and hospitality properties.',
       image: {
-        src: '/terep/kamera-kiepites.jpg',
+        src: '/terep/kamera-kiepites.webp',
         alt: 'Dome IP camera mounted in a hotel basement',
         width: 1545,
         height: 869,
@@ -541,7 +541,7 @@ export const SERVICES_COPY: Record<Locale, LocalizedService[]> = {
       accent: 'precision execution.',
       lead: 'Electrical wiring, distribution boards, fault finding, and bespoke architectural or retail LED lighting—coordinated seamlessly alongside your network and low-voltage systems.',
       image: {
-        src: '/terep/vilagitas-ter.jpg',
+        src: '/terep/vilagitas-ter.webp',
         alt: 'Bespoke warm LED shelf lighting inside a Kőszeg wine shop',
         width: 1024,
         height: 576,
@@ -589,7 +589,7 @@ export const SERVICES_COPY: Record<Locale, LocalizedService[]> = {
       accent: 'across your systems.',
       lead: 'Eliminate repetitive manual tasks with custom API integrations, payment-to-invoice pipelines, QR gate entry, and self-service kiosks.',
       image: {
-        src: '/work/kiosk.jpg',
+        src: '/work/kiosk.webp',
         alt: 'Portrait touchscreen kiosk mode',
         width: 1080,
         height: 1920,
@@ -618,7 +618,7 @@ export const SERVICES_COPY: Record<Locale, LocalizedService[]> = {
       accent: 'Network Solutions.',
       lead: 'Software engineering, network infrastructure, and system integration under one accountable partner.',
       image: {
-        src: '/terep/kamera-bontas.jpg',
+        src: '/terep/kamera-bontas.webp',
         alt: 'On-site field work at a hotel property',
         width: 1545,
         height: 869,
@@ -647,7 +647,7 @@ export const SERVICES_COPY: Record<Locale, LocalizedService[]> = {
       accent: 'Ihre Abläufe.',
       lead: 'Wir planen und entwickeln individuelle Webanwendungen und interne Systeme exakt entlang Ihrer Geschäftsprozesse – von der Analyse bis zum Live-Betrieb.',
       image: {
-        src: '/work/visitkoszeg-desktop.jpg',
+        src: '/work/visitkoszeg-desktop.webp',
         alt: 'Oberfläche der individuellen Webanwendung VisitKőszeg',
         width: 1440,
         height: 900,
@@ -677,7 +677,7 @@ export const SERVICES_COPY: Record<Locale, LocalizedService[]> = {
       accent: 'für den Praxiseinsatz.',
       lead: 'Browserbasierte Systeme für Terminbuchung, Ticketverkauf, Bestellungen und Kundenservice – inklusive Adminbereich und Schnittstellen.',
       image: {
-        src: '/work/theticket-desktop.jpg',
+        src: '/work/theticket-desktop.webp',
         alt: 'Startseite des Online-Ticketsystems TheTicket',
         width: 1440,
         height: 940,
@@ -708,7 +708,7 @@ export const SERVICES_COPY: Record<Locale, LocalizedService[]> = {
       accent: 'im Betreiber-Modell.',
       lead: 'Professionelle Firmenwebsite auf eigener Domain für kleine Unternehmen – inklusive Hosting und planbarer monatlicher Wartung.',
       image: {
-        src: '/work/arcticclean-desktop.jpg',
+        src: '/work/arcticclean-desktop.webp',
         alt: 'Landingpage von Arctic Clean',
         width: 1440,
         height: 900,
@@ -744,7 +744,7 @@ export const SERVICES_COPY: Record<Locale, LocalizedService[]> = {
       accent: 'infrastruktur.',
       lead: 'Bestandsaufnahme, Planung, strukturierte Verkabelung und Fehlersuche für Unternehmen und Hotels – sauber dokumentiert und zukunftssicher.',
       image: {
-        src: '/terep/zarlat.jpg',
+        src: '/terep/zarlat.webp',
         alt: 'Cat6-Stecker während der Fehlersuche',
         width: 923,
         height: 692,
@@ -774,7 +774,7 @@ export const SERVICES_COPY: Record<Locale, LocalizedService[]> = {
       accent: 'von der Ausleuchtung bis zum Betrieb.',
       lead: 'Funknetze auf Basis realer Bausubstanz und Nutzerdichte – mit zentralem Management, getrennten Gastnetzen und stabiler Kabelbasis.',
       image: {
-        src: '/terep/checkin.jpg',
+        src: '/terep/checkin.webp',
         alt: 'Vernetzte Self-Check-in-Terminals im Hotel',
         width: 1280,
         height: 520,
@@ -804,7 +804,7 @@ export const SERVICES_COPY: Record<Locale, LocalizedService[]> = {
       accent: 'auf sauberer Netzwerkbasis.',
       lead: 'Netzwerkplanung, PoE-Verkabelung, Inbetriebnahme, Rückbau alter Analoganlagen und Störungsbehebung mit klarer Dokumentation.',
       image: {
-        src: '/terep/kamera-kiepites.jpg',
+        src: '/terep/kamera-kiepites.webp',
         alt: 'Montage einer IP-Dome-Kamera im Hoteluntergeschoss',
         width: 1545,
         height: 869,
@@ -838,7 +838,7 @@ export const SERVICES_COPY: Record<Locale, LocalizedService[]> = {
       accent: 'präzise umgesetzt.',
       lead: 'Elektroinstallationen, Verteilerbau, Störungsbehebung sowie maßgeschneiderte Architektur- und Möbel-LED-Beleuchtung – perfekt abgestimmt auf Netzwerk- und Schwachstromtechnik.',
       image: {
-        src: '/terep/vilagitas-ter.jpg',
+        src: '/terep/vilagitas-ter.webp',
         alt: 'Maßgefertigte warmweiße LED-Regalbeleuchtung in einer Weinhandlung in Kőszeg',
         width: 1024,
         height: 576,
@@ -886,7 +886,7 @@ export const SERVICES_COPY: Record<Locale, LocalizedService[]> = {
       accent: 'zwischen Ihren Systemen.',
       lead: 'Wiederkehrende Routineaufgaben automatisieren – durch API-Integrationen, Zahlungs- und Rechnungsanbindung, QR-Einlass und Self-Service-Terminals.',
       image: {
-        src: '/work/kiosk.jpg',
+        src: '/work/kiosk.webp',
         alt: 'Kiosk-Modus auf vertikalem Touchscreen',
         width: 1080,
         height: 1920,
@@ -915,7 +915,7 @@ export const SERVICES_COPY: Record<Locale, LocalizedService[]> = {
       accent: 'Network Solutions.',
       lead: 'Softwareentwicklung, Netzwerkinfrastruktur und Systemintegration mit einem einzigen verantwortlichen Ansprechpartner.',
       image: {
-        src: '/terep/kamera-bontas.jpg',
+        src: '/terep/kamera-bontas.webp',
         alt: 'Praxiseinsatz an einem Hotelgebäude',
         width: 1545,
         height: 869,
