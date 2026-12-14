@@ -526,8 +526,7 @@ export const UI_COPY: Record<Locale, UiDictionary> = {
       items: [
         {
           name: 'VoltDesk',
-          image: '/terep/vilagitas-polc.webp',
-          imageAlt: 'Háromrészes borospolc melegfényű süllyesztett LED világítással',
+          monogram: 'VD',
           audience: 'Szerelőcégeknek',
           status: 'Kész',
           text: 'Munkakezelő napelemes és villanyszerelő vállalkozásoknak: projektek, napi munkalap és helyszíni dokumentáció telefonon.',
@@ -909,8 +908,7 @@ export const UI_COPY: Record<Locale, UiDictionary> = {
       items: [
         {
           name: 'VoltDesk',
-          image: '/terep/vilagitas-polc.webp',
-          imageAlt: 'Three-section wine shelf with warm recessed LED lighting',
+          monogram: 'VD',
           audience: 'Field & electrical teams',
           status: 'Ready',
           text: 'Operations CRM and job log built for solar and electrical contractors: projects, daily sheets, and mobile site documentation.',
@@ -1292,8 +1290,7 @@ export const UI_COPY: Record<Locale, UiDictionary> = {
       items: [
         {
           name: 'VoltDesk',
-          image: '/terep/vilagitas-polc.webp',
-          imageAlt: 'Dreiteiliges Weinregal mit warmweißer Einbau-LED-Beleuchtung',
+          monogram: 'VD',
           audience: 'Montage- & Elektrobetriebe',
           status: 'Fertig',
           text: 'Auftrags-CRM und Baustellentagebuch für Solar- und Elektrofachbetriebe: Projekte, Tagesberichte und mobile Fotodokumentation.',

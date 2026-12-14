@@ -51,7 +51,7 @@ export function SiteFooter({ lang = DEFAULT_LOCALE }: { lang?: Locale }) {
 
       <div className="wrap footer-legal">
         <p>
-          © 2026 {company.name} · {ui.copyrightSuffix}
+          {`© 2026 ${company.name} · ${ui.copyrightSuffix}`}
         </p>
         <p>
           <Link href={legalHref}>{ui.imprint}</Link>
