@@ -28,6 +28,9 @@ export type ProductItem = {
   demo?: string
   text: string
   features: string[]
+  image?: string
+  imageAlt?: string
+  monogram?: string
 }
 
 export type UiDictionary = {
@@ -92,6 +95,10 @@ export type UiDictionary = {
     domainLabel: string
     domainPlaceholder: string
     messageLabel: string
+    messagePlaceholder: string
+    trustTitle: string
+    trustItems: string[]
+    trustEmailLabel: string
     nameLabel: string
     phoneLabel: string
     emailLabel: string
@@ -307,6 +314,16 @@ export const UI_COPY: Record<Locale, UiDictionary> = {
       domainLabel: 'Milyen domain címet szeretnél?',
       domainPlaceholder: 'pl. cegnev.hu',
       messageLabel: 'Mi a feladat vagy a probléma? *',
+      messagePlaceholder:
+        'Pl.: 40 szobás szállodában akadozik a Wi-Fi, és online foglalást is szeretnénk. Határidő: tavasz.',
+      trustTitle: 'Mire számíthatsz?',
+      trustItems: [
+        'Válasz egy munkanapon belül',
+        '7 élesben futó rendszer',
+        'Kőszeg · Magyarország és Ausztria',
+        'Írásos műszaki tartalom és árajánlat a munka előtt',
+      ],
+      trustEmailLabel: 'Inkább e-mailben írnál?',
       nameLabel: 'Név *',
       phoneLabel: 'Telefonszám *',
       emailLabel: 'E-mail *',
@@ -396,7 +413,7 @@ export const UI_COPY: Record<Locale, UiDictionary> = {
       faults: [
         {
           code: 'ESET 01',
-          src: '/terep/zarlat.jpg',
+          src: '/terep/zarlat.webp',
           width: 923,
           height: 692,
           alt: 'Cat6 csatlakozó bekötése, az erek között egy elszabadult árnyékolószál',
@@ -406,7 +423,7 @@ export const UI_COPY: Record<Locale, UiDictionary> = {
         },
         {
           code: 'ESET 02',
-          src: '/terep/oxidacio.jpg',
+          src: '/terep/oxidacio.webp',
           width: 487,
           height: 582,
           alt: 'Eloxidálódott, elkoszolódott Cat6 aljzat érintkezői',
@@ -416,7 +433,7 @@ export const UI_COPY: Record<Locale, UiDictionary> = {
       ],
       installs: {
         hotel: {
-          src: '/terep/checkin.jpg',
+          src: '/terep/checkin.webp',
           width: 1280,
           height: 520,
           alt: 'Két érintőképernyős self check-in terminál kártyaolvasókkal egy pulton',
@@ -425,7 +442,7 @@ export const UI_COPY: Record<Locale, UiDictionary> = {
           wide: true,
         },
         build: {
-          src: '/terep/kamera-kiepites.jpg',
+          src: '/terep/kamera-kiepites.webp',
           width: 1545,
           height: 869,
           alt: 'Mennyezeti tartóra szerelt dómkamera egy alagsorban',
@@ -434,7 +451,7 @@ export const UI_COPY: Record<Locale, UiDictionary> = {
           wide: false,
         },
         removal: {
-          src: '/terep/kamera-bontas.jpg',
+          src: '/terep/kamera-bontas.webp',
           width: 1545,
           height: 869,
           alt: 'Régi analóg kamerák egy épület tetőperemén',
@@ -448,7 +465,7 @@ export const UI_COPY: Record<Locale, UiDictionary> = {
         lead: 'Bútorba mart, vakításmentes melegfényű LED-profilok egy kőszegi borkereskedés teljes polcrendszerében – esztétikus vezetékezéssel, láthatatlan tápegységekkel és kapcsolással.',
         items: [
           {
-            src: '/terep/vilagitas-ter.jpg',
+            src: '/terep/vilagitas-ter.webp',
             width: 1024,
             height: 576,
             alt: 'Borkereskedés megvilágított polcrendszerei sötét enteriőrben',
@@ -457,7 +474,7 @@ export const UI_COPY: Record<Locale, UiDictionary> = {
             variant: 'wide',
           },
           {
-            src: '/terep/vilagitas-polc.jpg',
+            src: '/terep/vilagitas-polc.webp',
             width: 1024,
             height: 576,
             alt: 'Háromrészes borospolc melegfényű süllyesztett LED világítással',
@@ -466,7 +483,7 @@ export const UI_COPY: Record<Locale, UiDictionary> = {
             variant: 'standard',
           },
           {
-            src: '/terep/vilagitas-reszlet.jpg',
+            src: '/terep/vilagitas-reszlet.webp',
             width: 1024,
             height: 576,
             alt: 'Közelkép borosüvegek meleg árnyalatú felső élvilágításáról',
@@ -475,7 +492,7 @@ export const UI_COPY: Record<Locale, UiDictionary> = {
             variant: 'standard',
           },
           {
-            src: '/terep/vilagitas-allo.jpg',
+            src: '/terep/vilagitas-allo.webp',
             width: 576,
             height: 1024,
             alt: 'Álló nézet a többszintes megvilágított borospolcról',
@@ -509,6 +526,8 @@ export const UI_COPY: Record<Locale, UiDictionary> = {
       items: [
         {
           name: 'VoltDesk',
+          image: '/terep/vilagitas-polc.webp',
+          imageAlt: 'Háromrészes borospolc melegfényű süllyesztett LED világítással',
           audience: 'Szerelőcégeknek',
           status: 'Kész',
           text: 'Munkakezelő napelemes és villanyszerelő vállalkozásoknak: projektek, napi munkalap és helyszíni dokumentáció telefonon.',
@@ -520,6 +539,8 @@ export const UI_COPY: Record<Locale, UiDictionary> = {
         },
         {
           name: 'QR Pincér',
+          image: '/terep/checkin.webp',
+          imageAlt: 'Érintőképernyős terminálok egy szállodai pulton',
           audience: 'Éttermeknek',
           status: 'Készül',
           text: 'A vendég az asztalnál beolvassa a kódot, nézi az étlapot és rendel. A pincér látja, melyik asztal mit kér.',
@@ -532,6 +553,7 @@ export const UI_COPY: Record<Locale, UiDictionary> = {
         {
           name: 'KőszegEats',
           audience: 'Online ételrendelés',
+          monogram: 'KE',
           status: 'Demó',
           demo: 'https://koszegeats.hu/',
           text: 'Helyi éttermek rendelőfelülete egy címen: a vendég választ, rendel, és követheti, hol tart a rendelése.',
@@ -543,6 +565,8 @@ export const UI_COPY: Record<Locale, UiDictionary> = {
         },
         {
           name: 'TheTicket',
+          image: '/work/theticket-desktop.webp',
+          imageAlt: 'A TheTicket jegyértékesítő felület képernyőképe',
           audience: 'Rendezvényszervezőknek',
           status: 'Demó',
           demo: 'https://theticket.hu/',
@@ -673,6 +697,16 @@ export const UI_COPY: Record<Locale, UiDictionary> = {
       domainLabel: 'Which domain name would you like?',
       domainPlaceholder: 'e.g. yourcompany.com',
       messageLabel: 'Describe the task or problem *',
+      messagePlaceholder:
+        'E.g.: Wi-Fi keeps dropping in our 40-room hotel, and we would like online booking too. Timeline: spring.',
+      trustTitle: 'What to expect',
+      trustItems: [
+        'Reply within one business day',
+        '7 systems running in production',
+        'Kőszeg · Hungary and Austria',
+        'Written technical scope and quote before work begins',
+      ],
+      trustEmailLabel: 'Prefer email?',
       nameLabel: 'Name *',
       phoneLabel: 'Phone number *',
       emailLabel: 'Email *',
@@ -762,7 +796,7 @@ export const UI_COPY: Record<Locale, UiDictionary> = {
       faults: [
         {
           code: 'CASE 01',
-          src: '/terep/zarlat.jpg',
+          src: '/terep/zarlat.webp',
           width: 923,
           height: 692,
           alt: 'Cat6 connector termination with a loose shielding strand causing a short',
@@ -772,7 +806,7 @@ export const UI_COPY: Record<Locale, UiDictionary> = {
         },
         {
           code: 'CASE 02',
-          src: '/terep/oxidacio.jpg',
+          src: '/terep/oxidacio.webp',
           width: 487,
           height: 582,
           alt: 'Corroded outdoor Cat6 keystone contacts',
@@ -782,7 +816,7 @@ export const UI_COPY: Record<Locale, UiDictionary> = {
       ],
       installs: {
         hotel: {
-          src: '/terep/checkin.jpg',
+          src: '/terep/checkin.webp',
           width: 1280,
           height: 520,
           alt: 'Two touchscreen self check-in terminals with card readers on a hotel counter',
@@ -791,7 +825,7 @@ export const UI_COPY: Record<Locale, UiDictionary> = {
           wide: true,
         },
         build: {
-          src: '/terep/kamera-kiepites.jpg',
+          src: '/terep/kamera-kiepites.webp',
           width: 1545,
           height: 869,
           alt: 'Ceiling-mounted IP dome camera in a hotel basement',
@@ -800,7 +834,7 @@ export const UI_COPY: Record<Locale, UiDictionary> = {
           wide: false,
         },
         removal: {
-          src: '/terep/kamera-bontas.jpg',
+          src: '/terep/kamera-bontas.webp',
           width: 1545,
           height: 869,
           alt: 'Legacy analog cameras mounted on a building facade',
@@ -814,7 +848,7 @@ export const UI_COPY: Record<Locale, UiDictionary> = {
         lead: 'Flush-milled aluminum LED channels across an entire bespoke wine shop display system—warm glare-free illumination with concealed drivers, clean cabling, and unified switching.',
         items: [
           {
-            src: '/terep/vilagitas-ter.jpg',
+            src: '/terep/vilagitas-ter.webp',
             width: 1024,
             height: 576,
             alt: 'Illuminated custom wine shop shelving across the retail interior',
@@ -823,7 +857,7 @@ export const UI_COPY: Record<Locale, UiDictionary> = {
             variant: 'wide',
           },
           {
-            src: '/terep/vilagitas-polc.jpg',
+            src: '/terep/vilagitas-polc.webp',
             width: 1024,
             height: 576,
             alt: 'Three-bay oak wine display with recessed warm LED lighting',
@@ -832,7 +866,7 @@ export const UI_COPY: Record<Locale, UiDictionary> = {
             variant: 'standard',
           },
           {
-            src: '/terep/vilagitas-reszlet.jpg',
+            src: '/terep/vilagitas-reszlet.webp',
             width: 1024,
             height: 576,
             alt: 'Close-up of wine bottles lit from above by warm recessed LED strip',
@@ -841,7 +875,7 @@ export const UI_COPY: Record<Locale, UiDictionary> = {
             variant: 'standard',
           },
           {
-            src: '/terep/vilagitas-allo.jpg',
+            src: '/terep/vilagitas-allo.webp',
             width: 576,
             height: 1024,
             alt: 'Vertical view of multi-tier illuminated wine shelving',
@@ -875,6 +909,8 @@ export const UI_COPY: Record<Locale, UiDictionary> = {
       items: [
         {
           name: 'VoltDesk',
+          image: '/terep/vilagitas-polc.webp',
+          imageAlt: 'Three-section wine shelf with warm recessed LED lighting',
           audience: 'Field & electrical teams',
           status: 'Ready',
           text: 'Operations CRM and job log built for solar and electrical contractors: projects, daily sheets, and mobile site documentation.',
@@ -886,6 +922,8 @@ export const UI_COPY: Record<Locale, UiDictionary> = {
         },
         {
           name: 'QR Pincér',
+          image: '/terep/checkin.webp',
+          imageAlt: 'Touchscreen terminals on a hotel counter',
           audience: 'Hospitality',
           status: 'In progress',
           text: 'Guests scan a table QR code, browse the menu, and place orders directly while staff track table requests in real time.',
@@ -898,6 +936,7 @@ export const UI_COPY: Record<Locale, UiDictionary> = {
         {
           name: 'KőszegEats',
           audience: 'Local food ordering',
+          monogram: 'KE',
           status: 'Demo',
           demo: 'https://koszegeats.hu/',
           text: 'Unified local restaurant ordering portal: guests browse daily menus, place orders, and track preparation status live.',
@@ -909,6 +948,8 @@ export const UI_COPY: Record<Locale, UiDictionary> = {
         },
         {
           name: 'TheTicket',
+          image: '/work/theticket-desktop.webp',
+          imageAlt: 'Screenshot of TheTicket ticketing interface',
           audience: 'Event organizers',
           status: 'Demo',
           demo: 'https://theticket.hu/',
@@ -1039,6 +1080,16 @@ export const UI_COPY: Record<Locale, UiDictionary> = {
       domainLabel: 'Welche Domain wünschen Sie sich?',
       domainPlaceholder: 'z. B. ihrbetrieb.at',
       messageLabel: 'Aufgabe oder Problemstellung *',
+      messagePlaceholder:
+        'Z. B.: In unserem Hotel mit 40 Zimmern bricht das WLAN ab, und wir möchten auch Online-Buchung. Zeitrahmen: Frühjahr.',
+      trustTitle: 'Womit Sie rechnen können',
+      trustItems: [
+        'Antwort innerhalb eines Werktages',
+        '7 Systeme im Produktivbetrieb',
+        'Kőszeg · Ungarn und Österreich',
+        'Schriftlicher technischer Umfang und Angebot vor Arbeitsbeginn',
+      ],
+      trustEmailLabel: 'Lieber per E-Mail?',
       nameLabel: 'Name *',
       phoneLabel: 'Telefonnummer *',
       emailLabel: 'E-Mail *',
@@ -1128,7 +1179,7 @@ export const UI_COPY: Record<Locale, UiDictionary> = {
       faults: [
         {
           code: 'FALL 01',
-          src: '/terep/zarlat.jpg',
+          src: '/terep/zarlat.webp',
           width: 923,
           height: 692,
           alt: 'Cat6-Steckermontage mit loser Schirmungsader als Kurzschlussursache',
@@ -1138,7 +1189,7 @@ export const UI_COPY: Record<Locale, UiDictionary> = {
         },
         {
           code: 'FALL 02',
-          src: '/terep/oxidacio.jpg',
+          src: '/terep/oxidacio.webp',
           width: 487,
           height: 582,
           alt: 'Korrodierte Kontakte einer ungeschützten Außen-Cat6-Buchse',
@@ -1148,7 +1199,7 @@ export const UI_COPY: Record<Locale, UiDictionary> = {
       ],
       installs: {
         hotel: {
-          src: '/terep/checkin.jpg',
+          src: '/terep/checkin.webp',
           width: 1280,
           height: 520,
           alt: 'Zwei Self-Check-in-Terminals mit Kartenlesern auf einer Hotelrezeption',
@@ -1157,7 +1208,7 @@ export const UI_COPY: Record<Locale, UiDictionary> = {
           wide: true,
         },
         build: {
-          src: '/terep/kamera-kiepites.jpg',
+          src: '/terep/kamera-kiepites.webp',
           width: 1545,
           height: 869,
           alt: 'Deckenmontierte IP-Dome-Kamera in einem Hoteluntergeschoss',
@@ -1166,7 +1217,7 @@ export const UI_COPY: Record<Locale, UiDictionary> = {
           wide: false,
         },
         removal: {
-          src: '/terep/kamera-bontas.jpg',
+          src: '/terep/kamera-bontas.webp',
           width: 1545,
           height: 869,
           alt: 'Demontage veralteter Analogkameras an einer Gebäudefassade',
@@ -1180,7 +1231,7 @@ export const UI_COPY: Record<Locale, UiDictionary> = {
         lead: 'Flächenbündig eingefräste Aluminium-LED-Profile für die gesamte Regalanlage eines Weinfachgeschäfts – blendfreies warmes Licht mit unsichtbarer Kabelführung und zentraler Schaltung.',
         items: [
           {
-            src: '/terep/vilagitas-ter.jpg',
+            src: '/terep/vilagitas-ter.webp',
             width: 1024,
             height: 576,
             alt: 'Beleuchtete Weinregalanlage im gesamten Verkaufsraum',
@@ -1189,7 +1240,7 @@ export const UI_COPY: Record<Locale, UiDictionary> = {
             variant: 'wide',
           },
           {
-            src: '/terep/vilagitas-polc.jpg',
+            src: '/terep/vilagitas-polc.webp',
             width: 1024,
             height: 576,
             alt: 'Dreiteilige Regalsektion mit warmweißer LED-Beleuchtung',
@@ -1198,7 +1249,7 @@ export const UI_COPY: Record<Locale, UiDictionary> = {
             variant: 'standard',
           },
           {
-            src: '/terep/vilagitas-reszlet.jpg',
+            src: '/terep/vilagitas-reszlet.webp',
             width: 1024,
             height: 576,
             alt: 'Detailaufnahme der warm ausgeleuchteten Weinflaschen im Holzregal',
@@ -1207,7 +1258,7 @@ export const UI_COPY: Record<Locale, UiDictionary> = {
             variant: 'standard',
           },
           {
-            src: '/terep/vilagitas-allo.jpg',
+            src: '/terep/vilagitas-allo.webp',
             width: 576,
             height: 1024,
             alt: 'Hochformat-Ansicht der mehrstöckigen beleuchteten Regale',
@@ -1241,6 +1292,8 @@ export const UI_COPY: Record<Locale, UiDictionary> = {
       items: [
         {
           name: 'VoltDesk',
+          image: '/terep/vilagitas-polc.webp',
+          imageAlt: 'Dreiteiliges Weinregal mit warmweißer Einbau-LED-Beleuchtung',
           audience: 'Montage- & Elektrobetriebe',
           status: 'Fertig',
           text: 'Auftrags-CRM und Baustellentagebuch für Solar- und Elektrofachbetriebe: Projekte, Tagesberichte und mobile Fotodokumentation.',
@@ -1252,6 +1305,8 @@ export const UI_COPY: Record<Locale, UiDictionary> = {
         },
         {
           name: 'QR Pincér',
+          image: '/terep/checkin.webp',
+          imageAlt: 'Touchscreen-Terminals an einer Hoteltheke',
           audience: 'Gastronomie',
           status: 'In Arbeit',
           text: 'Gäste scannen den Tisch-QR-Code, sehen die Speisekarte und bestellen direkt – der Service behält alle Tische im Blick.',
@@ -1264,6 +1319,7 @@ export const UI_COPY: Record<Locale, UiDictionary> = {
         {
           name: 'KőszegEats',
           audience: 'Lokale Essensbestellung',
+          monogram: 'KE',
           status: 'Demo',
           demo: 'https://koszegeats.hu/',
           text: 'Zentrale Bestellplattform für lokale Restaurants: Gäste wählen Tagesmenüs, bestellen online und verfolgen den Status live.',
@@ -1275,6 +1331,8 @@ export const UI_COPY: Record<Locale, UiDictionary> = {
         },
         {
           name: 'TheTicket',
+          image: '/work/theticket-desktop.webp',
+          imageAlt: 'Screenshot der TheTicket-Ticketoberfläche',
           audience: 'Veranstalter',
           status: 'Demo',
           demo: 'https://theticket.hu/',
