@@ -7,6 +7,7 @@ import { DEFAULT_LOCALE, type Locale } from '@/lib/i18n/config'
 import { localePath } from '@/lib/i18n/routes'
 import { UI_COPY } from '@/lib/i18n/ui'
 import { CONSENT_EVENT, CONSENT_KEY, PRIVACY_VERSION, VISITOR_KEY } from '@/lib/privacy'
+import { uuid } from '@/lib/uuid'
 
 // Követés csak akkor van, ha van adatbázis (fejlesztéskor a sáv próbaként látszik).
 const ENABLED = !!process.env.NEXT_PUBLIC_SUPABASE_URL || process.env.NODE_ENV === 'development'
@@ -63,7 +64,7 @@ export function Consent({ lang = DEFAULT_LOCALE }: { lang?: Locale }) {
     if (!choice) return
     let visitorId = storage.get(VISITOR_KEY)
     if (!visitorId) {
-      visitorId = crypto.randomUUID()
+      visitorId = uuid()
       storage.set(VISITOR_KEY, visitorId)
     }
     const params = new URLSearchParams(window.location.search)

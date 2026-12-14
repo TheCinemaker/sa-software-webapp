@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from 'react'
 import { day } from '@/lib/crm/format'
+import { uuid } from '@/lib/uuid'
 import { RENTAL_STATUSES, type Rental, type RentalWork } from '@/lib/crm/types'
 import { huf, nextUnpaidMonth, RENTAL, rentalDue, rentalLoyalty, rentalWork } from '@/lib/rental'
 import { Field, Panel, Select, useAdmin, useUnsaved } from './ui'
@@ -68,7 +69,7 @@ function Work({ rental }: { rental: Rental }) {
     event.preventDefault()
     const form = event.currentTarget
     const f = Object.fromEntries(new FormData(form)) as Record<string, string>
-    const entry: RentalWork = { key: crypto.randomUUID(), date: f.date, kind: f.kind as RentalWork['kind'], minutes: Number(f.minutes), text: f.text.trim() }
+    const entry: RentalWork = { key: uuid(), date: f.date, kind: f.kind as RentalWork['kind'], minutes: Number(f.minutes), text: f.text.trim() }
     if (await save([...rental.work, entry])) {
       form.reset()
       setMonth(entry.date.slice(0, 7))

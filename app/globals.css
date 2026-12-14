@@ -3169,3 +3169,38 @@ em {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* telefonon rögzített bemutató: egy kártya egy képernyő, a görgetés lapoz */
+@media (max-width: 899px) {
+  .hw-section[data-pinned] .hw-sticky { position: sticky; top: 0; height: 100svh; gap: 0.75rem; padding-block: 5rem 0.9rem; overflow: hidden; }
+  .hw-section[data-pinned] .hw-head { gap: 0.6rem; }
+  .hw-section[data-pinned] .hw-head-copy h2 { font-size: clamp(1.5rem, 6.5vw, 2rem); }
+  .hw-section[data-pinned] .hw-lead,
+  .hw-section[data-pinned] .hw-arrows,
+  .hw-section[data-pinned] .hw-foot,
+  .hw-section[data-pinned] .hw-tags,
+  .hw-section[data-pinned] .hw-kiosk-pill { display: none; }
+  .hw-section[data-pinned] .hw-viewport { overflow: hidden; align-items: stretch; }
+  .hw-section[data-pinned] .hw-card { grid-template-rows: auto minmax(0, 1fr); align-content: start; }
+  .hw-section[data-pinned] .hw-card-stage { min-height: 0; padding: 0.7rem; }
+  .hw-section[data-pinned] .hw-mobile-frame { right: 0.6rem; bottom: 0.5rem; width: 3.6rem; }
+  .hw-section[data-pinned] .hw-stat-pill { left: 0.6rem; bottom: 0.5rem; padding: 0.3rem 0.5rem; }
+  .hw-section[data-pinned] .hw-stat-pill span { display: none; }
+  .hw-section[data-pinned] .hw-card-body { justify-content: flex-start; gap: 0.5rem; min-height: 0; padding: 0.85rem 0.9rem; overflow: hidden; }
+  .hw-section[data-pinned] .hw-card-body h3 { font-size: 1.35rem; }
+  .hw-section[data-pinned] .hw-card-body > p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; flex-shrink: 0; font-size: 0.82rem; line-height: 1.5; }
+  .hw-section[data-pinned] .hw-facts li { padding-block: 0.28rem; font-size: 0.74rem; }
+  .hw-section[data-pinned] .hw-facts li::before { top: 0.75rem; }
+  .hw-section[data-pinned] .hw-card-foot { padding-top: 0; }
+}
+/* alacsonyabb telefonon a felsorolás helyét a kép és a gomb kapja */
+@media (max-width: 899px) and (max-height: 740px) {
+  .hw-section[data-pinned] .hw-facts { display: none; }
+}
+
+/* keskeny telefonon a logó mellett a felirat kiszorította a Menü gombot */
+@media (max-width: 430px) {
+  .header .sa-brand span { display: none; }
+}
+/* a nem törő jogi linksor tágította szét a telefonos oldalt, ettől lógott le a Menü gomb */
+.footer .footer-legal p { flex-wrap: wrap; }

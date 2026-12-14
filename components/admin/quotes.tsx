@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { calculate, changeCurrency, DEFAULT_TAX_NOTE, money, nextQuoteNumber, priceOf, RATES, SURCHARGES } from '@/lib/crm/quote'
+import { uuid } from '@/lib/uuid'
 import { huf, RENTAL } from '@/lib/rental'
 import { QUOTE_STATUSES, type Currency, type Quote, type QuoteData, type QuoteLine } from '@/lib/crm/types'
 import { QuoteSend } from './quote-send'
@@ -58,7 +59,7 @@ export function QuoteEditor({ id, contactId }: { id?: string; contactId?: string
   const change = (patch: Partial<QuoteData>) => { setData((d) => ({ ...d, ...patch })); setDirty(true) }
   const changeHead = (patch: Partial<typeof head>) => { setHead((h) => ({ ...h, ...patch })); setDirty(true) }
   const setLine = (key: string, patch: Partial<QuoteLine>) => change({ lines: data.lines.map((l) => (l.key === key ? { ...l, ...patch } : l)) })
-  const addLine = (line: Omit<QuoteLine, 'key'>) => change({ lines: [...data.lines, { ...line, key: crypto.randomUUID() }] })
+  const addLine = (line: Omit<QuoteLine, 'key'>) => change({ lines: [...data.lines, { ...line, key: uuid() }] })
   const moveLine = (index: number, step: number) => {
     const lines = [...data.lines]
     const [line] = lines.splice(index, 1)
@@ -69,7 +70,7 @@ export function QuoteEditor({ id, contactId }: { id?: string; contactId?: string
   // a bérlés két díja tételként, a feltételek a megjegyzésbe
   const addRental = () => {
     const terms = `A havidíj havi 1 óra karbantartást tartalmaz. Fejlesztés és átalakítás: ${huf(RENTAL.hourly)} minden megkezdett órára. Hűségidő: legalább ${RENTAL.minMonths} hónap. A weboldal és a domain az ajánlatadó tulajdona, a megrendelő a használatukat bérli.`
-    const line = (name: string, unit: string, price: number) => ({ key: crypto.randomUUID(), kind: 'other' as const, name, unit, qty: 1, price })
+    const line = (name: string, unit: string, price: number) => ({ key: uuid(), kind: 'other' as const, name, unit, qty: 1, price })
     change({
       lines: [...data.lines,
         line(`${RENTAL.service}: belépő díj (domain regisztrációval)`, 'egyszer', RENTAL.setup),

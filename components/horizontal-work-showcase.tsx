@@ -30,10 +30,15 @@ export function HorizontalWorkShowcase({ lang }: { lang: Locale }) {
     const desktopQuery = window.matchMedia('(min-width: 900px)')
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
     let raf = 0
+    // telefonon is a görgetés viszi a kártyákat; fekvő (alacsony) kijelzőn nem férne ki, ott kézzel lapozható
+    const isPinned = () => !motionQuery.matches && (desktopQuery.matches || window.innerHeight >= 560)
 
     const measure = () => {
-      const pinned = desktopQuery.matches && !motionQuery.matches
+      const pinned = isPinned()
       setIsPinnedMode(pinned)
+      // a stílus ettől függ, ezért még a szélesség mérése előtt kell beállítani
+      runway.parentElement?.toggleAttribute('data-pinned', pinned)
+      if (pinned) viewport.scrollLeft = 0
 
       if (!pinned) {
         maxTranslateRef.current = 0
@@ -49,8 +54,7 @@ export function HorizontalWorkShowcase({ lang }: { lang: Locale }) {
 
     const updatePinnedScroll = () => {
       raf = 0
-      const pinned = desktopQuery.matches && !motionQuery.matches
-      if (!pinned) return
+      if (!isPinned()) return
 
       const maxTranslate = maxTranslateRef.current
       const rect = runway.getBoundingClientRect()
@@ -74,7 +78,7 @@ export function HorizontalWorkShowcase({ lang }: { lang: Locale }) {
     }
 
     const onMobileScroll = () => {
-      if (desktopQuery.matches && !motionQuery.matches) return
+      if (isPinned()) return
       const maxScroll = Math.max(1, viewport.scrollWidth - viewport.clientWidth)
       const ratio = Math.min(1, Math.max(0, viewport.scrollLeft / maxScroll))
       if (progressEl) {
