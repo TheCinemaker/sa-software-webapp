@@ -76,7 +76,100 @@ export function HorizontalWorkShowcase({ lang }: { lang: Locale }) {
       setActiveIndex((prev) => (prev === nextIndex ? prev : nextIndex))
     }
 
+    // Egy mozdulat = egy kártya. A telefon lendülete és a görgő különben több
+    // kártyát is átugrana, ezért a rögzített szakaszon belül mi léptetünk.
+    let gestureScroll = false // ujj vagy görgő mozgatja az oldalt (nem link vagy gomb)
+    let lastY = window.scrollY
+    let touch: { x: number; y: number; own: boolean | null } | null = null
+    let wheelAt = 0
+    let wheelSize = 0
+    let steppedAt = 0
+
+    const zone = () => {
+      const max = maxTranslateRef.current
+      if (!isPinned() || count < 2 || max <= 0) return null
+      const top = runway.getBoundingClientRect().top + window.scrollY
+      const step = max / (count - 1)
+      const offset = window.scrollY - top
+      return { top, step, offset, index: Math.round(offset / step), inside: offset > -2 && offset < max + 2 }
+    }
+    const goTo = (z: { top: number; step: number }, index: number) => {
+      window.scrollTo({ top: Math.ceil(z.top + index * z.step), behavior: 'instant' })
+    }
+    // az első kártyán felfelé és az utolsón lefelé az oldal megy tovább
+    const leaves = (z: { index: number }, dir: number) =>
+      (dir < 0 && z.index <= 0) || (dir > 0 && z.index >= count - 1)
+
+    const onWheel = (e: WheelEvent) => {
+      gestureScroll = true
+      const z = zone()
+      if (!z || !z.inside || e.ctrlKey || !e.deltaY) return
+      const dir = Math.sign(e.deltaY)
+      const now = performance.now()
+      const size = Math.abs(e.deltaY)
+      // új mozdulat: szünet volt, új lökés jött, vagy egérgörgő kattan tovább
+      const fresh = now - wheelAt > 180 || size > wheelSize * 1.5 || size >= 100
+      wheelAt = now
+      wheelSize = size
+      if (now - steppedAt < 900) { e.preventDefault(); return }
+      if (leaves(z, dir)) return
+      e.preventDefault()
+      if (!fresh) return
+      steppedAt = now
+      goTo(z, z.index + dir)
+    }
+
+    const onTouchStart = (e: TouchEvent) => {
+      gestureScroll = false
+      touch = e.touches.length === 1
+        ? { x: e.touches[0].clientX, y: e.touches[0].clientY, own: null }
+        : null
+    }
+    const onTouchMove = (e: TouchEvent) => {
+      gestureScroll = true
+      const z = zone()
+      if (!touch || !z || !z.inside) return
+      const dx = touch.x - e.touches[0].clientX
+      const dy = touch.y - e.touches[0].clientY
+      if (touch.own === null) {
+        const d = Math.abs(dx) > Math.abs(dy) ? dx : dy
+        if (!d) return
+        touch.own = !leaves(z, Math.sign(d))
+      }
+      if (touch.own && e.cancelable) e.preventDefault()
+    }
+    const onTouchEnd = (e: TouchEvent) => {
+      const t = touch
+      touch = null
+      const z = zone()
+      if (!t?.own || !z) return
+      const dx = t.x - e.changedTouches[0].clientX
+      const dy = t.y - e.changedTouches[0].clientY
+      const d = Math.abs(dx) > Math.abs(dy) ? dx : dy
+      if (Math.abs(d) < 30) return
+      goTo(z, Math.min(count - 1, Math.max(0, z.index + Math.sign(d))))
+    }
+    const onClick = () => { gestureScroll = false }
+
+    // ha lendülettel érkezik valaki, az első (alulról az utolsó) kártyánál megáll
+    const catchEntry = () => {
+      const z = zone()
+      const previous = lastY
+      lastY = window.scrollY
+      if (!z || !gestureScroll) return
+      const max = z.step * (count - 1)
+      if (previous < z.top && z.offset > z.step * 0.5) goTo(z, 0)
+      else if (previous > z.top + max && z.offset < max - z.step * 0.5) goTo(z, count - 1)
+    }
+
+    window.addEventListener('wheel', onWheel, { passive: false })
+    window.addEventListener('touchstart', onTouchStart, { passive: true })
+    window.addEventListener('touchmove', onTouchMove, { passive: false })
+    window.addEventListener('touchend', onTouchEnd, { passive: true })
+    window.addEventListener('click', onClick, true)
+
     const onWindowScroll = () => {
+      catchEntry()
       if (!raf) raf = window.requestAnimationFrame(updatePinnedScroll)
     }
 
@@ -114,6 +207,11 @@ export function HorizontalWorkShowcase({ lang }: { lang: Locale }) {
     return () => {
       ro.disconnect()
       window.removeEventListener('scroll', onWindowScroll)
+      window.removeEventListener('wheel', onWheel)
+      window.removeEventListener('touchstart', onTouchStart)
+      window.removeEventListener('touchmove', onTouchMove)
+      window.removeEventListener('touchend', onTouchEnd)
+      window.removeEventListener('click', onClick, true)
       window.removeEventListener('resize', handleResize)
       viewport.removeEventListener('scroll', onMobileScroll)
       desktopQuery.removeEventListener('change', handleResize)

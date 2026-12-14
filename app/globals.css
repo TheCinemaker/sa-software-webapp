@@ -3473,4 +3473,4 @@ em {
   /* a jobb alsó sarok a "vissza a tetejére" gombé */
   .hw-section[data-pinned] .hw-live-link { width: calc(100% - 3.4rem); }
 }
-.hw-section[data-pinned] .hw-track { transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.hw-section[data-pinned] .hw-track { transition: transform 0.9s cubic-bezier(0.45, 0.05, 0.25, 1); }
