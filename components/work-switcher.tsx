@@ -119,7 +119,7 @@ export function WorkSwitcher({ lang = DEFAULT_LOCALE }: { lang?: Locale }) {
                       <span>KIOSK · 1080×1920</span>
                     </div>
                     <Image
-                      src="/work/kiosk.jpg"
+                      src="/work/kiosk.webp"
                       alt={`${p.name}: ${ui.kioskLabel}`}
                       width={1080}
                       height={1920}

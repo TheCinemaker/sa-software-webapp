@@ -2,6 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { HorizontalWorkShowcase } from '@/components/horizontal-work-showcase'
 import { Products, SideProject } from '@/components/products'
+import { Faults } from '@/components/field-work'
 import { RackCompare } from '@/components/rack-compare'
 import type { Locale } from '@/lib/i18n/config'
 import { HOME_COPY } from '@/lib/i18n/home'
@@ -16,35 +17,41 @@ export function HomePage({ lang }: { lang: Locale }) {
   return (
     <main className="ql-home">
       <section className="ql-hero">
-        <Image
-          className="ql-hero-image"
-          src="/visuals/hero-architecture.jpg"
-          alt={copy.hero.imageAlt}
-          fill
-          priority
-          sizes="100vw"
-        />
-        <div className="ql-hero-shade" />
         <div className="ql-hero-inner wrap">
-          <div className="ql-eyebrow">
-            <span className="ql-live-dot" aria-hidden="true" />
-            {copy.hero.eyebrow}
-          </div>
-          <h1>
-            {copy.hero.titleLine1}
-            <br />
-            <span>{copy.hero.titleAccent}</span>
-          </h1>
-          <div className="ql-hero-foot">
-            <p>{copy.hero.subtitle}</p>
-            <div className="ql-hero-actions">
-              <Link href={quoteHref} className="ql-button ql-button-accent">
-                {copy.hero.primaryCta} <span aria-hidden="true">↗</span>
-              </Link>
-              <a href="#szakteruletek" className="ql-scroll-link">
-                {copy.hero.secondaryCta} <span aria-hidden="true">↓</span>
-              </a>
+          <div className="ql-hero-grid">
+            <div className="ql-hero-copy">
+              <div className="ql-eyebrow">
+                <span className="ql-live-dot" aria-hidden="true" />
+                {copy.hero.eyebrow}
+              </div>
+              <h1>
+                {copy.hero.titleLine1}
+                <br />
+                <span>{copy.hero.titleAccent}</span>
+              </h1>
+              <p className="ql-hero-sub">{copy.hero.subtitle}</p>
+              <div className="ql-hero-actions">
+                <Link href={quoteHref} className="ql-button ql-button-accent">
+                  {copy.hero.primaryCta} <span aria-hidden="true">↗</span>
+                </Link>
+                <a href="#szakteruletek" className="ql-scroll-link">
+                  {copy.hero.secondaryCta} <span aria-hidden="true">↓</span>
+                </a>
+              </div>
+              <ul className="ql-proof">
+                {copy.hero.proof.map((item) => (
+                  <li key={item.label}>
+                    <strong>{item.value}</strong>
+                    <span>{item.label}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
+            <figure className="ql-hero-compare">
+              <span className="ql-hero-stamp">{copy.hero.stamp}</span>
+              <RackCompare lang={lang} />
+              <figcaption>{copy.hero.compareCaption}</figcaption>
+            </figure>
           </div>
           <div className="ql-hero-index">
             <span>{copy.hero.indexLeft}</span>
@@ -146,33 +153,35 @@ export function HomePage({ lang }: { lang: Locale }) {
       </section>
 
       <section className="ql-field">
-        <div className="wrap ql-field-grid">
-          <div className="ql-field-copy">
-            <div className="ql-kicker">{copy.field.kicker}</div>
-            <h2>
-              {copy.field.title}
-              <br />
-              <em>{copy.field.titleAccent}</em>
-            </h2>
-            <p className="ql-field-lead">{copy.field.lead}</p>
-            <p className="ql-field-hint">{copy.field.hint}</p>
-
-            <div className="ql-hotel-strip">
-              <span>{copy.field.hotelLabel}</span>
-              <ul>
-                {copy.field.hotels.map((hotel) => (
-                  <li key={hotel}>{hotel}</li>
-                ))}
-              </ul>
+        <div className="wrap">
+          <div className="ql-field-grid">
+            <div className="ql-field-copy">
+              <div className="ql-kicker">{copy.field.kicker}</div>
+              <h2>
+                {copy.field.title}
+                <br />
+                <em>{copy.field.titleAccent}</em>
+              </h2>
+              <p className="ql-field-lead">{copy.field.lead}</p>
+              <p className="ql-field-hint">{copy.field.hint}</p>
             </div>
-
-            <Link href={networkHref} className="ql-button ql-button-light">
-              {copy.field.cta} <span aria-hidden="true">↗</span>
-            </Link>
+            <div className="ql-field-side">
+              <div className="ql-hotel-strip">
+                <span>{copy.field.hotelLabel}</span>
+                <ul>
+                  {copy.field.hotels.map((hotel) => (
+                    <li key={hotel}>{hotel}</li>
+                  ))}
+                </ul>
+              </div>
+              <Link href={networkHref} className="ql-button ql-button-light">
+                {copy.field.cta} <span aria-hidden="true">↗</span>
+              </Link>
+            </div>
           </div>
-
-          <div className="ql-field-compare">
-            <RackCompare lang={lang} />
+          <div className="ql-field-faults">
+            <div className="ql-kicker">{copy.field.faultsKicker}</div>
+            <Faults lang={lang} />
           </div>
         </div>
       </section>
@@ -200,10 +209,32 @@ export function HomePage({ lang }: { lang: Locale }) {
         </div>
       </section>
 
+      <section className="ql-founder">
+        <div className="wrap ql-founder-grid">
+          <div>
+            <div className="ql-kicker">{copy.founder.kicker}</div>
+            <h2 className="ql-founder-name">Avar Szilveszter</h2>
+            <p className="ql-founder-role">{copy.founder.role}</p>
+          </div>
+          <div className="ql-founder-copy">
+            <p>{copy.founder.sentence}</p>
+            <span className="ql-c16-chip" aria-hidden="true">
+              LOAD &quot;SA&quot;,8,1 · RUN
+            </span>
+            <div className="ql-founder-foot">
+              <Link href={aboutHref} className="ql-inline-link">
+                {copy.founder.cta} <span aria-hidden="true">↗</span>
+              </Link>
+              <span className="ql-founder-meta">{copy.founder.meta}</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="ql-contact" id="kapcsolat">
         <Image
           className="ql-contact-image"
-          src="/visuals/contact-atmosphere.jpg"
+          src="/terep/vilagitas-ter.webp"
           alt={copy.contact.imageAlt}
           fill
           sizes="100vw"

@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import { DEFAULT_LOCALE, type Locale } from '@/lib/i18n/config'
 import { localePath } from '@/lib/i18n/routes'
@@ -11,6 +12,20 @@ export function Products({ lang = DEFAULT_LOCALE }: { lang?: Locale }) {
     <div className="products">
       {items.map((p) => (
         <article key={p.name}>
+          <div className="products-visual">
+            {p.image ? (
+              <Image
+                src={p.image}
+                alt={p.imageAlt ?? ''}
+                fill
+                sizes="(max-width: 960px) 100vw, 25vw"
+              />
+            ) : (
+              <span className="products-monogram" aria-hidden="true">
+                {p.monogram ?? p.name.slice(0, 2)}
+              </span>
+            )}
+          </div>
           <p className="products-audience">
             {p.audience}
             <span>{p.status}</span>

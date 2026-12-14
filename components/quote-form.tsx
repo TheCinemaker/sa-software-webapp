@@ -120,7 +120,7 @@ export function QuoteForm({ lang = DEFAULT_LOCALE }: { lang?: Locale }) {
 
       <label className="field wide">
         {ui.messageLabel}
-        <textarea name="message" rows={6} required maxLength={5000} />
+        <textarea name="message" rows={6} required maxLength={5000} placeholder={ui.messagePlaceholder} />
       </label>
 
       <label className="field">

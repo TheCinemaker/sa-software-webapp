@@ -13,7 +13,7 @@ export function RackCompare({ lang = DEFAULT_LOCALE }: { lang?: Locale }) {
   return (
     <figure className="compare" style={{ '--pos': `${position}%` } as CSSProperties}>
       <Image
-        src="/terep/rack-utana.jpg"
+        src="/terep/rack-utana.webp"
         alt={ui.afterAlt}
         width={413}
         height={690}
@@ -21,7 +21,7 @@ export function RackCompare({ lang = DEFAULT_LOCALE }: { lang?: Locale }) {
       />
       <div className="compare-before">
         <Image
-          src="/terep/rack-elotte.jpg"
+          src="/terep/rack-elotte.webp"
           alt={ui.beforeAlt}
           width={413}
           height={690}

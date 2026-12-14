@@ -93,7 +93,7 @@ export function FounderStory({ lang = DEFAULT_LOCALE }: { lang?: Locale }) {
             <div className="about-photos">
               <figure>
                 <Image
-                  src="/terep/kamera-kiepites.jpg"
+                  src="/terep/kamera-kiepites.webp"
                   alt={copy.photo1Alt}
                   width={1545}
                   height={869}
@@ -103,7 +103,7 @@ export function FounderStory({ lang = DEFAULT_LOCALE }: { lang?: Locale }) {
               </figure>
               <figure>
                 <Image
-                  src="/terep/checkin.jpg"
+                  src="/terep/checkin.webp"
                   alt={copy.photo2Alt}
                   width={1280}
                   height={520}
